@@ -1,84 +1,95 @@
 ---
 type: Reference
 title: "Local Project Workspace Inventory"
-description: "Summary-only project inventory for source checkouts kept outside the Homelab repo"
-timestamp: 2026-09-16T00:00:00+07:00
+description: "Source checkout map for projects kept outside the Homelab repository"
+timestamp: 2026-10-24T00:00:00+07:00
 ---
 
 # Local Project Workspace Inventory
 
-Homelab keeps only the project inventory, notes, local folder paths, and remote
-origin links. Project source checkouts live directly under:
+Application source checkouts live under:
 
 ```text
 /Users/dungxbuif/workspace/projects/
 ```
 
-Do not commit independent application source trees into the Homelab
-infrastructure repository. Use this file as the map from Homelab documentation
-to the source checkouts.
+The Homelab and second-brain vaults remain under
+`/Users/dungxbuif/workspace/vaults/`. `NoteVault` and TOEIC data remain outside
+the application source directory.
 
 ## Layout Policy
 
-- Keep Homelab operations, diagnostics, and infrastructure docs in this repo.
-- Keep independent project source repositories under `/Users/dungxbuif/workspace/projects/<project>/`.
-- Keep remote origin links here when available.
-- Leave projects with no recorded `origin` as local-only until a remote is added.
-- `MyPocket` remains outside this inventory unless explicitly added later:
-  `/Users/dungxbuif/workspace/projects/MyPocket/`.
+- Keep infrastructure operations and Homelab documentation in this repo.
+- Keep application source repositories under
+  `/Users/dungxbuif/workspace/projects/<project>/`.
+- Keep credentials out of Git. Tracked `.env` files require manual rotation
+  and history review before any push.
+- Do not force-push branches that diverge from their remotes.
+- Upstream/reference checkouts are not personal release targets and must be
+  reviewed separately.
 
-## Project Inventory
+## Top-level project directories
 
-| Project | Local folder | Remote origin | Notes |
-| --- | --- | --- | --- |
-| `99tech_code-challenge` | `/Users/dungxbuif/workspace/99tech_code-challenge/` | `git@github.com:harrybui-dev/99tech_code-challenge.git` | Git checkout |
-| `BrowserBridge` | `/Users/dungxbuif/workspace/projects/BrowserBridge/` | `git@github.com:dungxbuif/browserbridge.git` | Git checkout |
-| `Flotsam` | `/Users/dungxbuif/workspace/Flotsam/` | none recorded | Git checkout without origin |
-| `GraphQL_Real-time-Digital-Auction-Hub` | `/Users/dungxbuif/workspace/GraphQL_Real-time-Digital-Auction-Hub/` | `git@github.com:dungxbuif/GraphQL_Real-time-Digital-Auction-Hub.git` | Git checkout |
-| `Knowledgebase` | `/Users/dungxbuif/workspace/Knowledgebase/` | `git@github.com:dungxbuif/Knowledgebase.git` | Git checkout |
-| `MezonDong` | `/Users/dungxbuif/workspace/MezonDong/` | none recorded | Local directory |
-| `NoteVault` | `/Users/dungxbuif/workspace/NoteVault/` | none recorded | Local directory |
-| `PocketNode` | `/Users/dungxbuif/workspace/PocketNode/` | `git@github.com:dungxbuif/PocketNode.git` | Git checkout |
-| `QnOffice` | `/Users/dungxbuif/workspace/QnOffice/` | `git@github.com:tiennguyenvan-ncc/QnOffice.git` | Git checkout |
-| `RuntimeRoasters` | `/Users/dungxbuif/workspace/RuntimeRoasters/` | `git@github.com:dungxbuif/RuntimeRoasters.git` | Git checkout |
-| `bds-ngoctinh` | `/Users/dungxbuif/workspace/projects/bds-ngoctinh/` | `git@github.com:dungxbuif/bds-ngoctinh.git` | Git checkout |
-| `code-challenge` | `/Users/dungxbuif/workspace/code-challenge/` | `git@github.com:dungxbuif/code-challenge.git` | Git checkout |
-| `cortex` | `/Users/dungxbuif/workspace/cortex/` | `git@github.com:dungxbuif/cortex.git` | Git checkout |
-| `couchloom` | `/Users/dungxbuif/workspace/projects/couchloom/` | `git@github.com:dungxbuif/couchloom.git` | Git checkout |
-| `datcom-clone` | `/Users/dungxbuif/workspace/datcom-clone/` | `git@github.com:dungxbuif/komu-foward.git` | Git checkout |
-| `devtool` | `/Users/dungxbuif/workspace/devtool/` | none recorded | Git checkout without origin |
-| `doino` | `/Users/dungxbuif/workspace/doino/` | `git@github-dungxbuif:dungxbuif/mezon-doino.git` | Git checkout |
-| `donation` | `/Users/dungxbuif/workspace/donation/` | `git@github.com:dungxbuif/donate.git` | Git checkout |
-| `fox-spirit` | `/Users/dungxbuif/workspace/fox-spirit/` | none recorded | Local directory |
-| `go-study` | `/Users/dungxbuif/workspace/go-study/` | `git@github.com:dungxbuif/go-study.git` | Git checkout |
-| `goclaw` | `/Users/dungxbuif/workspace/projects/goclaw/` | `git@github.com:dungxbuif/goclaw.git` | Git checkout |
-| `harness` | `/Users/dungxbuif/workspace/harness/` | `git@github.com:dungxbuif/harness.git` | Git checkout |
-| `harness-experimental` | `/Users/dungxbuif/workspace/harness-experimental/` | `https://github.com/hoangnb24/harness-experimental.git` | Git checkout |
-| `homelab-ops` | `/Users/dungxbuif/workspace/vaults/homelab-ops/` | `ssh://gitlab.dungxbuif.com:2222/dungxbuif/homelab-ops.git` | Git checkout |
-| `homelab-tunnel` | `/Users/dungxbuif/workspace/vaults/homelab-tunnel/` | none recorded | Local directory |
-| `homepage` | `/Users/dungxbuif/workspace/projects/homepage/` | `ssh://gitlab.dungxbuif.com:2222/dungxbuif/homepage.git` | Git checkout |
-| `learn` | `/Users/dungxbuif/workspace/learn/` | none recorded | Git checkout without origin |
-| `mac-ocr` | `/Users/dungxbuif/workspace/projects/mac-ocr/` | `git@github.com:dungxbuif/mac-ocr.git` | Git checkout |
-| `mezon` | `/Users/dungxbuif/workspace/projects/mezon/` | `https://github.com/mezonai/mezon.git` | Git checkout |
-| `mezon-desktop` | `/Users/dungxbuif/workspace/projects/mezon-desktop/` | `git@github.com:dungxbuif/mezon-desktop.git` | Git checkout |
-| `mezon-go-sdk` | `/Users/dungxbuif/workspace/projects/mezon-sdk-go/` | see `mezon-sdk-go` | Compatibility symlink |
-| `mezon-sdk-go` | `/Users/dungxbuif/workspace/projects/mezon-sdk-go/` | `git@github.com:dungxbuif/mezon-sdk-go.git` | Git checkout |
-| `mezonhook` | `/Users/dungxbuif/workspace/projects/mezonhook/` | `git@github.com:dungxbuif/mezonhook.git` | Git checkout |
-| `my-cv` | `/Users/dungxbuif/workspace/my-cv/` | `git@github.com:dungxbuif/my-cv.git` | Git checkout |
-| `my_family_tree` | `/Users/dungxbuif/workspace/my_family_tree/` | `git@github.com:dungxbuif/my_family_tree.git` | Git checkout |
-| `open-design` | `/Users/dungxbuif/workspace/open-design/` | `https://github.com/nexu-io/open-design.git` | Git checkout |
-| `project-learn` | `/Users/dungxbuif/workspace/project-learn/` | none recorded | Local directory |
-| `random-template-code` | `/Users/dungxbuif/workspace/random-template-code/` | `git@github.com:dungxbuif/random-template-code.git` | Git checkout |
-| `selfhost` | `/Users/dungxbuif/workspace/selfhost/` | `git@github-dungxbuif:dungxbuif/selfhost.git` | Git checkout |
-| `speedydd` | `/Users/dungxbuif/workspace/speedydd/` | none recorded | Local directory |
-| `study` | `/Users/dungxbuif/workspace/study/` | none recorded | Local directory |
-| `test-clone` | `/Users/dungxbuif/workspace/test-clone/` | none recorded | Local directory |
-| `toeic` | `/Users/dungxbuif/workspace/toeic/` | none recorded | Local directory |
-| `urbanx-sample` | `/Users/dungxbuif/workspace/urbanx-sample/` | `https://github.com/daohainam/urbanx-sample.git` | Git checkout |
+| Project | Local folder | Remote / status |
+| --- | --- | --- |
+| `99tech_code-challenge` | `projects/99tech_code-challenge/` | `harrybui-dev/99tech_code-challenge` |
+| `BrowserBridge` | `projects/BrowserBridge/` | `dungxbuif/browserbridge` |
+| `Flotsam` | `projects/Flotsam/` | local-only Git repository |
+| `GraphQL_Real-time-Digital-Auction-Hub` | `projects/GraphQL_Real-time-Digital-Auction-Hub/` | `dungxbuif/GraphQL_Real-time-Digital-Auction-Hub` |
+| `Knowledgebase` | `projects/Knowledgebase/` | `dungxbuif/Knowledgebase` |
+| `MezonDong` | `projects/MezonDong/` | grouped projects; see nested repos |
+| `MyPocket` | `projects/MyPocket/` | `dungxbuif/MyPocket`; local main is far ahead and needs reconciliation |
+| `PocketNode` | `projects/PocketNode/` | `dungxbuif/PocketNode` |
+| `QnOffice` | `projects/QnOffice/` | `tiennguyenvan-ncc/QnOffice` |
+| `RelayHub` | `projects/RelayHub/` | `dungxbuif/RelayHub`; local main diverges from remote |
+| `RuntimeRoasters` | `projects/RuntimeRoasters/` | `dungxbuif/RuntimeRoasters` |
+| `bds-ngoctinh` | `projects/bds-ngoctinh/` | `dungxbuif/bds-ngoctinh`; local branch diverges |
+| `code-challenge` | `projects/code-challenge/` | `dungxbuif/code-challenge` |
+| `cortex` | `projects/cortex/` | `dungxbuif/cortex` |
+| `couchloom` | `projects/couchloom/` | `dungxbuif/couchloom`; feature branch pushed |
+| `datcom-clone` | `projects/datcom-clone/` | `dungxbuif/komu-foward` |
+| `devtool` | `projects/devtool/` | `dungxbuif/whiteboard`; references are reviewed separately |
+| `doino` | `projects/doino/` | `dungxbuif/mezon-doino` |
+| `donation` | `projects/donation/` | `dungxbuif/donate` |
+| `fox-spirit` | `projects/fox-spirit/` | grouped checkout; see nested repo |
+| `go-study` | `projects/go-study/` | `dungxbuif/go-study` |
+| `goclaw` | `projects/goclaw/` | `dungxbuif/goclaw` |
+| `harness` | `projects/harness/` | `dungxbuif/harness`; references are upstream |
+| `harness-experimental` | `projects/harness-experimental/` | `hoangnb24/harness-experimental` |
+| `homelab-ops` | `projects/homelab-ops/` | internal GitLab remote |
+| `homelab-tunnel` | `projects/homelab-tunnel/` | local-only Git repository |
+| `homepage` | `projects/homepage/` | internal GitLab remote |
+| `k8s-syntax` | `projects/k8s-syntax/` | `dungxbuif/k8s-syntax` |
+| `learn` | `projects/learn/` | local checkout without origin |
+| `llm-flashcard` | `projects/llm-flashcard/` | `dungxbuif/llm-flashcard`; workflow scope blocks push |
+| `mac-ocr` | `projects/mac-ocr/` | `dungxbuif/mac-ocr` |
+| `mezon` | `projects/mezon/` | upstream `mezonai/mezon`; tracked chat env requires review |
+| `mezon-desktop` | `projects/mezon-desktop/` | `dungxbuif/mezon-desktop`; far behind remote |
+| `mezon-sdk-go` | `projects/mezon-sdk-go/` | `dungxbuif/mezon-sdk-go` |
+| `mezonhook` | `projects/mezonhook/` | `dungxbuif/mezonhook` |
+| `my-cv` | `projects/my-cv/` | `dungxbuif/my-cv` |
+| `my_family_tree` | `projects/my_family_tree/` | `dungxbuif/my_family_tree` |
+| `n8n-nodes-mezon` | `projects/n8n-nodes-mezon/` | local-only Git repository |
+| `obsidian-livesync` | `projects/obsidian-livesync/` | upstream checkout with local changes |
+| `project-learn` | `projects/project-learn/` | grouped upstream checkouts |
+| `random-template-code` | `projects/random-template-code/` | `dungxbuif/random-template-code`; branch recreated |
+| `selfhost` | `projects/selfhost/` | `dungxbuif/selfhost`; local nested checkout pending review |
+| `speedydd` | `projects/speedydd/` | grouped services; thousands of local changes |
+| `test-clone` | `projects/test-clone/` | grouped/standalone checkout |
+| `urbanx-sample` | `projects/urbanx-sample/` | external remote; local note uncommitted |
 
-## Migration Note
+## Nested and recovered repositories
 
-On 2026-09-16, project source directories were moved out of
-`/Users/dungxbuif/workspace/vaults/homelab/projects/` and back to
-`/Users/dungxbuif/workspace/`. This keeps Homelab focused on infrastructure
-documentation while preserving local and remote references for future work.
+Nested repositories under `MezonDong`, `devtool`, `fox-spirit`, `harness`,
+`project-learn`, `selfhost`, and `speedydd` keep their own Git history. The
+recovered Knowledge Hub checkout is at
+`projects/knowledge-hub-recovered/` on branch
+`codex/knowledge-hub-runtime-crypto`.
+
+## Migration note
+
+On 2026-10-24, source checkouts were moved from the old workspace/vault
+locations into `workspace/projects`. Empty worktree folders were removed and
+registered Homelab worktrees were released. Historical documents may still
+mention old paths; those references are retained as historical context unless
+they are active runtime configuration.
