@@ -858,7 +858,7 @@ timestamp: 2026-07-03T15:14:00Z
   changelog entries. n8n was later redeployed on VM100 on 2026-09-12; GoClaw
   remains removed.
 - **Explicit exceptions:** MyPocket remains outside VM100 migration and stays at
-  `/Users/dungxbuif/workspace/MyPocket/`; `money.dungxbuif.com` may remain a
+  `/Users/dungxbuif/workspace/projects/MyPocket/`; `money.dungxbuif.com` may remain a
   known 502 while the app is under development.
 
 ## v3.2 — 2026-09-06 · GoClaw LAN SSRF allowlist for homelab OCR
