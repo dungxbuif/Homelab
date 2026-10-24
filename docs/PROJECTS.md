@@ -11,7 +11,7 @@ Homelab keeps only the project inventory, notes, local folder paths, and remote
 origin links. Project source checkouts live directly under:
 
 ```text
-/Users/dungxbuif/workspace/
+/Users/dungxbuif/workspace/projects/
 ```
 
 Do not commit independent application source trees into the Homelab
@@ -21,7 +21,7 @@ to the source checkouts.
 ## Layout Policy
 
 - Keep Homelab operations, diagnostics, and infrastructure docs in this repo.
-- Keep independent project source repositories under `/Users/dungxbuif/workspace/<project>/`.
+- Keep independent project source repositories under `/Users/dungxbuif/workspace/projects/<project>/`.
 - Keep remote origin links here when available.
 - Leave projects with no recorded `origin` as local-only until a remote is added.
 - `MyPocket` remains outside this inventory unless explicitly added later:
