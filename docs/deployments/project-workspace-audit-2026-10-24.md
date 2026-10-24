@@ -50,6 +50,6 @@ remotes remain pending network/SSH recovery. No force-push or history rewrite
 was performed.
 
 Repositories requiring manual review include MyPocket (large local lead),
-Mezon Desktop (local branch far behind remote), speedydd, dirty devtool
-references, upstream Docmost/LiveSync checkouts, and random-template-code
-whose configured upstream branch was deleted.
+Mezon Desktop (local branch far behind remote), dirty devtool references,
+upstream Docmost/LiveSync checkouts, and random-template-code whose configured
+upstream branch was deleted.

@@ -74,14 +74,13 @@ the application source directory.
 | `project-learn` | `projects/project-learn/` | grouped upstream checkouts |
 | `random-template-code` | `projects/random-template-code/` | `dungxbuif/random-template-code`; branch recreated |
 | `selfhost` | `projects/selfhost/` | `dungxbuif/selfhost`; local nested checkout pending review |
-| `speedydd` | `projects/speedydd/` | grouped services; thousands of local changes |
 | `test-clone` | `projects/test-clone/` | grouped/standalone checkout |
 | `urbanx-sample` | `projects/urbanx-sample/` | external remote; local note uncommitted |
 
 ## Nested and recovered repositories
 
 Nested repositories under `MezonDong`, `devtool`, `fox-spirit`, `harness`,
-`project-learn`, `selfhost`, and `speedydd` keep their own Git history. The
+`project-learn` and `selfhost` keep their own Git history. The
 recovered Knowledge Hub checkout is at
 `projects/knowledge-hub-recovered/` on branch
 `codex/knowledge-hub-runtime-crypto`.
