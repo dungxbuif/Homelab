@@ -69,7 +69,8 @@ application readiness.
 | OpenClaw | VM100 `openclaw` | `openclaw.dungxbuif.com` -> `tasks.openclaw:18789` | Healthy task; do not confuse with retired GoClaw |
 | n8n | VM100 `n8n` | `n8n.dungxbuif.com` -> `tasks.n8n:5678` | Healthy task; public health probe 200 |
 | MyPocket | VM100 `mypocket-api`, `mypocket-worker` 1/1; `mypocket-web` 0/0 | `money.dungxbuif.com` -> `tasks.mypocket-api:8080` | API/worker `registry.dungxbuif.com/mypocket-api:release-20261016-7846945`; web image retained but service stopped. API health and Swagger UI return 200; root no longer serves web UI. See [API-only deployment](./deployments/mypocket-api-only-2026-10-13.md), [AI config sync](./deployments/mypocket-ai-config-2026-09-24.md), and [feedback/API-key rollout](./deployments/mypocket-feedback-api-key-2026-09-29.md) |
-| NetBird | VM100 `netbird_netbird-server`, `netbird_netbird-dashboard`; VPS `netbird-relay`; VM100 client prepared | `netbird.dungxbuif.com`; relay `netbird-relay.dungxbuif.com` / `3478/udp` | Control plane running, dashboard public 200; external relay/STUN active; Mac CLI currently needs reconnect/refresh; VM100 routing peer client installed but `NeedsLogin` until setup key enrollment |
+| NetBird | VM100 `netbird_netbird-server`, `netbird_netbird-dashboard`; VPS `netbird-relay`; enrolled VM100 routing peer | `netbird.dungxbuif.com`; relay `netbird-relay.dungxbuif.com` / `3478/udp` | Verified 2026-10-23: dashboard 200; relay Available via ws and STUN available on Mac/VM100; native Let's Encrypt renewal; VM100 `100.69.183.252` reports `10.10.0.0/24`, Mac `100.69.16.144`; LAN P2P verified, external-network access untested |
+| RustDesk OSS | VPS gateway `/root/rustdesk`: `hbbs` + `hbbr` with persistent `/root/rustdesk/data` | TCP `21115-21117`, UDP `21116`; browser WebSockets `21118-21119` blocked | Deployed 2026-10-23 with image digest `sha256:8ecdab65…`; P2P preferred, `hbbr` fallback; generated client key is gateway-local; external desktop session not yet tested |
 | RelayHub | VM100 Compose `relayhub-api`, `relayhub-worker`, `relayhub-nats`, `relayhub-redis`; old Swarm `relayhub` scaled to `0/0`; Pi5 local Compose now keeps only PostgreSQL running | `relayhub.dungxbuif.com` -> `relayhub-api:8080` | Production image live on VM100; public docs, OpenAPI, Admin UI and email/password login verified |
 | GitLab CE | VM100 `gitlab_gitlab` | `gitlab.dungxbuif.com`, Git SSH VPS `:2222` | Healthy Omnibus task; public web 200; Pi5 PostgreSQL/Redis |
 | GitLab tunnel clients | VM100 `gitlab-ssh-tunnel_client`, `gitlab-https-tunnel_client`, `gitlab-registry-trial_client` | Docker DNS GitLab `:22`, `:80`, `:5005` | All running; independent outbound Noise pairs to VPS |
@@ -137,8 +138,9 @@ Swarm labels. VPS GitLab labels belong to its local Docker provider only.
 GitLab Web/Registry TLS currently terminates on VPS; normal shared-edge TLS
 terminates on Pi5. VPS GitLab private backend ports `8085/8086` are
 not published. Public SSH `2222`, GitLab/Rathole control ports `7000-7003`,
-and NetBird STUN `3478/udp` are intentional transport listeners, not VM100 app
-publications.
+NetBird STUN `3478/udp`, and RustDesk signaling/relay ports
+`21115-21117/tcp` plus `21116/udp` are intentional transport listeners, not
+VM100 app publications.
 
 NetBird management stays on VM100 behind the Pi5 edge. NetBird relay/STUN is
 the one deliberate VPS-side NetBird runtime: TCP `443` is routed by a dedicated

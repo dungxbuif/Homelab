@@ -54,8 +54,8 @@ to the source checkouts.
 | `goclaw` | `/Users/dungxbuif/workspace/goclaw/` | `git@github.com:dungxbuif/goclaw.git` | Git checkout |
 | `harness` | `/Users/dungxbuif/workspace/harness/` | `git@github.com:dungxbuif/harness.git` | Git checkout |
 | `harness-experimental` | `/Users/dungxbuif/workspace/harness-experimental/` | `https://github.com/hoangnb24/harness-experimental.git` | Git checkout |
-| `homelab-ops` | `/Users/dungxbuif/workspace/homelab-ops/` | `ssh://gitlab.dungxbuif.com:2222/dungxbuif/homelab-ops.git` | Git checkout |
-| `homelab-tunnel` | `/Users/dungxbuif/workspace/homelab-tunnel/` | none recorded | Local directory |
+| `homelab-ops` | `/Users/dungxbuif/workspace/vaults/homelab-ops/` | `ssh://gitlab.dungxbuif.com:2222/dungxbuif/homelab-ops.git` | Git checkout |
+| `homelab-tunnel` | `/Users/dungxbuif/workspace/vaults/homelab-tunnel/` | none recorded | Local directory |
 | `homepage` | `/Users/dungxbuif/workspace/homepage/` | `ssh://gitlab.dungxbuif.com:2222/dungxbuif/homepage.git` | Git checkout |
 | `learn` | `/Users/dungxbuif/workspace/learn/` | none recorded | Git checkout without origin |
 | `mac-ocr` | `/Users/dungxbuif/workspace/mac-ocr/` | `git@github.com:dungxbuif/mac-ocr.git` | Git checkout |
@@ -79,6 +79,6 @@ to the source checkouts.
 ## Migration Note
 
 On 2026-09-16, project source directories were moved out of
-`/Users/dungxbuif/workspace/homelab/projects/` and back to
+`/Users/dungxbuif/workspace/vaults/homelab/projects/` and back to
 `/Users/dungxbuif/workspace/`. This keeps Homelab focused on infrastructure
 documentation while preserving local and remote references for future work.

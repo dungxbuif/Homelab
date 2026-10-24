@@ -1,7 +1,7 @@
 # Homelab Infrastructure
 
 Current architecture: **v3.3, VM100 compute + Pi5 edge/datastore + Mac service tunnel**.
-Canonical repository: `/Users/dungxbuif/workspace/homelab`.
+Canonical repository: `/Users/dungxbuif/workspace/vaults/homelab`.
 Documentation audited on 2026-09-16; verification coverage is recorded in
 [the audit report](./docs/research/docs-stack-audit-2026-09-16.md).
 
