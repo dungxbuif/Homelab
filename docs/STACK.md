@@ -1,6 +1,6 @@
 # Current Homelab Stack
 
-Audit baseline: 2026-10-21, reconciled by dated records through 2026-10-21.
+Audit baseline: 2026-10-216, reconciled by dated records through 2026-10-216.
 This is the current navigation/catalog surface, not a claim that every
 application workflow passed. See the
 [audit evidence and limits](./research/docs-stack-audit-2026-09-16.md).
@@ -8,6 +8,11 @@ The point-in-time runtime and image-version source of truth is the
 [2026-10-13 runtime inventory](./deployments/runtime-inventory-2026-10-13.md),
 the [2026-10-15 catalog reconciliation](./deployments/runtime-catalog-reconciliation-2026-10-15.md),
 and the [current status page](./STATUS.md).
+
+The latest consolidated live verification is [Homelab Runtime Verification —
+2026-10-26](./deployments/2026-10-26-homelab-runtime-verification.md). It is
+authoritative for repository ownership and the db-management/CloudBeaver/
+Databasus acceptance boundary; older dated records remain rollback history.
 
 ## Current corrections, 2026-10-21
 
@@ -52,6 +57,19 @@ and the [current status page](./STATUS.md).
 | Proxmox | `10.10.0.20` | Production hypervisor for VM100 and DB-operations VM110; each has a separate IAC state/lifecycle |
 | VM110 DB operations | `10.10.0.32` | Backup/restore and database-operations worker; no public ports; Pi5 remains the production data host |
 
+### DB-management delivery boundary
+
+`db-management` is the database-operations project deployed on VM110 and
+routed through the Pi5 LAN edge. It owns PostgreSQL and CouchDB/Couchloom
+payload backups through adapters and the Google Drive SDK; it does not own
+Redis backup, general host configuration, GitLab/RustFS payloads, or the old
+Restic/Semaphore retirement. CloudBeaver is the PostgreSQL tool boundary and
+Databasus is a separate UI/provider boundary.
+
+The observed deployment, backup receipts, CI pipeline and remaining acceptance
+gates are recorded in the [2026-10-25 DB-management project context](./deployments/2026-10-25-db-management-project-context.md)
+and [core audit](./deployments/2026-10-25-db-management-core-audit.md).
+
 ## Runtime Catalog
 
 VM100, Pi5, and VPS inventories were observed through direct SSH on the audit
@@ -82,7 +100,14 @@ application readiness.
 | KubeKosh LAN training app | VM100 standalone Docker Compose | LAN-only `kubekosh.dungxbuif.com` -> Pi5 Traefik -> `kubekosh:80` | Isolated training application only; not a managed Kubernetes cluster; no VM100 host port and no VPS HostSNI route |
 | Semaphore control plane | Pi5 Swarm `semaphore_semaphore` + `homelab-provisioner_provisioner` | LAN-only `semaphore.dungxbuif.com` -> Pi5 Traefik -> `tasks.semaphore_semaphore:3000`; provisioner stays internal on `homelab-net:8787` | Private DB/user provisioning and backup-catalog enrollment; no host ports; backup scheduling remains owned by VM100 systemd |
 
+### Automation control plane| DB-management | VM110 Swarm worker `db-management` stack; Pi5 manager/data/edge | `db-management.dungxbuif.com`, `cloudbeaver.dungxbuif.com`, `databasus.dungxbuif.com` via Pi5 LAN routing | API/worker/web, CloudBeaver and Databasus observed 1/1; backup path has fresh Drive evidence; protected release, isolated restore and Databasus provider gates remain open |
+
 ### Automation control plane
+
+Operational implementation code belongs in the separate `homelab-ops`
+repository. This vault records topology, runtime evidence, deployment
+receipts, resource limits, and rollback notes; do not add a parallel Ansible,
+OpenTofu, CI, or service implementation here.
 
 The active operator boundary is the private Semaphore UI. Its versioned
 resource and template contract is in

@@ -2,7 +2,7 @@
 type: Reference
 title: "Homelab Backlog"
 description: "Consolidated open work from the 2026-10-19/21 audit and network-hardening rollout, ordered by priority"
-timestamp: 2026-10-21T00:00:00+07:00
+timestamp: 2026-10-29T00:00:00+07:00
 ---
 
 # Homelab Backlog
@@ -11,6 +11,40 @@ Sources: [network, workload and automation audit](./research/network-workload-au
 [network hardening rollout](./deployments/network-hardening-2026-10-19.md),
 [backup runbook](./runbooks/backup-restore.md), and the 2026-10-21 operating session.
 Status values: `open`, `ready` (script prepared, not run), `blocked`, `decision`.
+
+## Reconciliation — 2026-10-29
+
+- **R3 / CloudBeaver:** confirmed complete on 2026-10-28: the clean persistent
+  workspace, operator login, private PostgreSQL connection and database explorer
+  were verified.
+- **R4 / Databasus:** the operational backup gate is now evidenced: admin access,
+  Google Drive storage, 15 PostgreSQL jobs, successful artifacts and the Mezon
+  test notification were verified on 2026-10-28. Restore verification remains a
+  separate open gate because no verification agent is registered.
+- **R6 / documentation:** active indexes, status references and the external OKF
+  v0.2 reference were reconciled on 2026-10-29; broader documentation
+  organization remains open.
+
+## Requested work — 2026-10-28
+
+These items were added from the latest operating request. They are intentionally
+backlog entries; production changes require a separate verification pass.
+
+| ID | Item | Scope / acceptance gate | Status |
+|---|---|---|---|
+| R1 | Audit and normalize all Pi databases | Inventory PostgreSQL, CouchDB, Redis, RustFS metadata and service-owned stores; document owner, host, backup class and retention. | open |
+| R2 | Move stray databases to Pi5 | Identify DBs outside the Pi5 data boundary, migrate one engine at a time, and pass application/read-only restore checks before cleanup. | partial (2026-10-28; legacy Pi5 RelayHub PostgreSQL was empty, production already used common Pi5 PostgreSQL, archived, validated, and removed after approval) |
+| R3 | CloudBeaver as the DB coordination UI | Configure CloudBeaver with least-privilege app connections, no public database exposure, and one smoke query per registered connection. | done |
+| R4 | Verify Databasus-to-Drive backups | Check every configured provider, recent artifacts, checksum/restore evidence, retention and alert path; close only after a real restore. | partial (2026-10-28; auth, Drive storage, 15 successful PostgreSQL jobs, artifacts and Mezon test verified; restore verification remains open) |
+| R5 | Clean VM100 state | Inventory persistent volumes, runtime state and rollback artifacts; move state to the approved data/backup host, then remove only verified orphans. | open |
+| R6 | Homelab documentation organization | Reconcile `INDEX`, `PROJECTS`, `STACK`, `STATUS`, runbooks and dated deployment evidence after the workspace split; keep project docs, exclude source checkouts. | partial (2026-10-29; active index/status/OKF references reconciled; broader organization remains open) |
+| R7 | Dual publication for project code | For each active project, create/verify one GitHub remote and one GitLab mirror, push a dedicated branch first, and record the result. | open |
+| R8 | SSH/API key migration | Inventory consumers, move keys to the approved password-manager boundary, rotate and revoke one key at a time, then verify each consumer. | open |
+| R9 | Keep source code out of the homelab vault | Confirm project checkouts live under `/workspace/projects`, LiveSync is `docs/**` only, and no `node_modules`/build output is in the vault or DB. | in progress |
+| R10 | GitLab/RustFS write-path review | Measure file growth and write frequency, classify durable data, and decide whether each workload can safely use a database without weakening restoreability. | open |
+| R11 | Review every sync mechanism | Map Obsidian LiveSync, CouchLoom changes feed, backups and any remaining replication; verify source of truth, delete propagation, auth and rollback. | open |
+| R12 | Fix n8n Mezon delivery path | Restored `daily-gold-fuel-mezon` from the verified pipeline backup. Its terminal node is `n8n-nodes-mezon.mezonWebhook` and the public endpoint host is `webhook.mezon.ai`; no bot node is in this workflow. | done (2026-10-28; Knowledge Hub bot workflows remain separate) |
+| R13 | Rotate Homelab Mezon notifications into a Swarm secret | The requested Homelab channel webhook is now stored in 1Password as `Homelab Secret/Mezon - Homelab channel webhook`. The live `db-management_mezon_webhook` secret does not match it yet; replace it through the release path, verify sanitized delivery, then remove the old secret. | open |
 
 ## P0 Security
 
@@ -47,6 +81,8 @@ Status values: `open`, `ready` (script prepared, not run), `blocked`, `decision`
 | B9 | Make Pi5 passive for backups | Pi5 runs export, restic upload, check and prune and holds restic and Drive secrets | VM100 now owns RustFS export/upload/retention: private `s3-net` endpoint, bucket-scoped read-only key, 7-bucket native export, 3,115 checksum entries, no missing key/size object against the latest Pi5 run, scratch restore of 62 `mac-ocr` objects, and an official systemd run passed with snapshot `d8a444b2ebad0046ad40c72c5e4145be10e830bbf48c3482cc62066323c94d92`. PostgreSQL native pull is verified. CouchDB's private GET-only proxy is deployed; `obsidian_vault` exported/restored with 49,210 documents. The experimental stream path now has a per-page free-space guard, durable metadata snapshot, remote post-check, and a manual two-snapshot restore orchestrator; the full `homelab` comparison was stopped at 83% VM100 disk usage and the scheduled `databases` class remains on Pi5. Source/contract coverage is included in the Linux backup suite (`136` pass, `1` skipped). Evidence: [native pull transport](./deployments/backup-native-pull-transport-2026-10-21.md), [RustFS cutover](./deployments/rustfs-native-pull-cutover-2026-10-21.md), [RustFS upgrade](./deployments/rustfs-upgrade-2026-10-21.md), [CouchDB proxy deployment](./deployments/couchdb-backup-proxy-2026-10-21.md), and [streaming research](./research/couchdb-restic-streaming-2026-10-21.md). | partial (RustFS/PostgreSQL done; CouchDB pending) |
 | B10 | Cap any remaining Pi5 backup job | Protect the data server's latency | Root-owned class wrapper and argument-specific sudoers rules now enforce transient systemd scopes with `CPUQuota=100%`, `MemoryMax=1G`, and `IOWeight=50`; a real `configs` probe exited 0 with output suppressed. Portable mode remains the explicit rollback path. Evidence: [Pi5 resource cap](./deployments/pi5-backup-resource-cap-2026-10-21.md) | done 2026-10-21 (observe next scheduled classes) |
 | B11 | CouchDB about 80 percent CPU, 1.2 M requests in 72 h from two LiveSync clients | Data server should be quiet | The VictoriaMetrics baseline showed average 0.094 core, P95 0.086 core, max 0.682 core and max 145.9 MiB working set; the 2026-10-21 live spot check found 0.40% CPU, 123.3 MiB RSS, no active tasks, 14 `_changes` log mentions, no 5xx and no evidence of tight polling. No rate limit or client change is justified. Evidence: [Pi5 runtime audit](./deployments/pi5-runtime-audit-2026-10-21.md) | done (continue passive monitoring) |
+| B12 | Restore GitLab backup schedule after local purge | Local GitLab native payloads and staging archives were removed on VM100 on 2026-10-28, leaving only manifest/checksum/remote snapshot receipts. Re-enable the off-host GitLab backup timer, run one fresh backup, verify the remote snapshot and restore marker, then set retention. | open |
+| B13 | Cap VM100 Docker logs | GitLab and an exited n8n container have about 4.9 GiB of Docker JSON logs. Configure service-level `json-file` rotation (target `100m` x `5`), redeploy safely, and verify the old logs are no longer growing. | open |
 
 ## P2 Exposure and routing
 
@@ -67,6 +103,28 @@ Status values: `open`, `ready` (script prepared, not run), `blocked`, `decision`
 | A5 | Trim Semaphore | Stop expanding it | Done 2026-10-21: removed 14 retired Knowledge Hub templates through the authenticated API, retained seven operational templates, and preserved all 68 task-history records. Evidence: [template trim](./deployments/semaphore-template-trim-2026-10-21.md). | done (recheck after future experiments) |
 | A6 | Reduce non-data workloads on Pi5 | Semaphore, provisioner, monitoring, registry, pgAdmin, LibreSpeed share data-host resources | VM100 task `#150` baseline was reconciled one service at a time. All running VM100 containers now have non-zero CPU and memory limits. App canaries, worker/control-plane caps, Whiteboard, CouchLoom dependencies and Knowledge Hub Search were verified; AdGuard, edge Traefik and Rathole remain on Pi5 by operator decision. The orphan BDS tunnel was removed because no BDS origin exists on VM100. Evidence: [VM100 resource inventory closeout](./deployments/vm100-resource-inventory-2026-10-21.md). | done 2026-10-21 (continue high-water observation) |
 | A7 | Remove retired VM100 host alias | `/etc/hosts` still named the VM `k8s-cp-1`, causing `sudo` resolution warnings after Kubernetes retirement | Done 2026-10-21: replaced it with `127.0.1.1 vm100-prod`; preserved a timestamped host-file backup and verified systemd/container health | done |
+
+## Update candidates — 2026-10-29
+
+These are planning items only. No image pull, restart or production rollout was performed
+during the audit. Every rollout must first capture the current digest, back up the relevant
+configuration/data, deploy one service at a time, run the listed canaries, and keep a bounded
+rollback to the previous digest.
+
+| ID | Service / current image | Compatibility assessment and decision | Pre-deployment plan | Status |
+|---|---|---|---|---|
+| U1 | n8n — `docker.n8n.io/n8nio/n8n:stable` (current digest `a8c95f75…`) | A newer registry manifest was observed, but `stable` is mutable and n8n is a critical workflow path. Keep current until workflow export, runner compatibility and a canary execution pass. Decision: **do not roll out yet**. | Export/verify workflows and credentials references; pin candidate digest; verify `n8n-runners` compatibility; deploy one task with health check; run gold-price and Mezon webhook canaries; rollback to recorded digest on any failure. | decision |
+| U2 | Knowledge Hub Search / SearXNG — `ghcr.io/searxng/searxng` (current `ad273460…`) | GHCR manifest differs and Diun reported an update. Search is isolated from the core data plane. Decision: **should roll out after a search smoke test**. | Pin candidate digest; record config and engine settings; deploy replacement; test public search, timeout handling and result formatting; rollback to `ad273460…` if degraded. | ready |
+| U3 | NetBird dashboard — current digest `3d6adfee…` | A newer official registry digest was observed. Dashboard/server must stay version-compatible. Decision: **update together with U4, not independently**. | Record server/dashboard versions and backup control-plane config; stage both candidate digests; update server first with health/API/auth checks, then dashboard; verify client login and route status; rollback both as a pair. | ready |
+| U4 | NetBird server — current digest `541ecef7…` | A newer official registry digest was observed. This is control-plane infrastructure, so compatibility and rollback matter more than recency. Decision: **update together with U3 after a maintenance window**. | Export/verify control-plane state; pin matching server/dashboard candidates; deploy server with API, peer and management checks; update dashboard; verify existing peers and DNS/routes; rollback both if any control-plane regression appears. | ready |
+| U5 | Databasus — `databasus/databasus:v3.60.0` | Official releases include `v3.64.0`; current backups are healthy, so the upgrade must preserve job metadata, Drive storage and Mezon notifications. Decision: **should roll out**. | Snapshot/export Databasus metadata and capture all 15 jobs; pin `v3.64.0`; deploy; verify login, all jobs, latest-success markers, Drive target and failure notifier; run one controlled backup/restore check; rollback to `v3.60.0` if metadata or notifier checks fail. | ready |
+| U6 | CloudBeaver — `dbeaver/cloudbeaver:25.3.5` | Official upstream has newer `26.2.x`; connection profiles and auth are persistent configuration. Decision: **should roll out after connection smoke tests**. | Back up CloudBeaver metadata/config; pin candidate release; deploy; test admin login and one read-only query for every registered DB connection; verify no public exposure; rollback to `25.3.5` if connections or permissions change unexpectedly. | ready |
+| U7 | Semaphore — `semaphoreui/semaphore:v2.19.12` | Official stable `v2.19.17` exists; beta releases are excluded. Existing templates/task history must remain intact. Decision: **should roll out stable only**. | Export templates and inspect active task; pin `v2.19.17`; deploy; verify login, template listing, runner connection and one no-op task; confirm task history; rollback to `v2.19.12` on migration or runner failure. | ready |
+| U8 | Family Tree — `oven/bun:1-slim` | Mutable tag and Diun signal, but no trusted deployed digest comparison. Bun runtime changes can break the application. Decision: **do not roll out until the tag is pinned and app tests pass**. | Resolve current/candidate digests; build or stage with lockfile; run application health and representative CRUD tests; deploy one task; verify logs and persistence; rollback to the recorded digest. | blocked |
+| U9 | RelayHub Redis — `redis:7.4-alpine` | Diun reported a tag update, but remote comparison was not independently completed. Redis is stateful and shared with RelayHub. Decision: **do not roll out yet**. | Confirm exact candidate digest and Redis 7.4 patch notes; snapshot/verify persistence; test API/worker reconnect and queue behavior in staging; deploy with health and latency checks; rollback only with persistence verification. | blocked |
+| U10 | Backup relay Nginx — three `nginx@sha256:56168782…` containers | Diun produced repeated signals, but the observed digest was also the deployed digest; no pending update is proven. Decision: **no rollout**. | Reconcile Diun state with registry manifest; if a real candidate exists, test PostgreSQL/CouchDB/CouchLoom relay downloads and backup checksums before one-at-a-time replacement. | blocked |
+| U11 | Diun — pinned `crazymax/diun@sha256:e324…` | Diun is healthy but has 15–16 registry failures per scan, so its update decisions are incomplete. Decision: **do not update Diun; fix observability first**. | Repair authenticated/private registry access without exposing credentials; verify public registry checks and notifier delivery; only then assess a Diun image update with a pinned digest and health check. | blocked |
+| U12 | Private/local application images — MyPocket, Homepage, Provisioner, Semaphore Runner, RelayHub, CouchLoom, macOCR, OpenClaw, K8s Syntax, Mezonhook, Whiteboard | Registry authentication/403/502 and local image tags prevent a trustworthy compatibility assessment. Decision: **no update decision yet**. | Repair registry visibility; generate current-vs-candidate digest inventory from source commits; run service-specific smoke tests and backup checks; create one follow-up backlog item per confirmed candidate before rollout. | blocked |
 
 ## P3 Later
 
@@ -100,3 +158,4 @@ for VMs plus Backrest or Kopia over restic for files and dumps, with native dump
 - Done in this rollout: legacy tunnel ports blocked, SSH key-only, coturn limits, `pg-net` and
   `s3-net`, pgadmin and `couchdb.` LAN-only, `sync-db` path-restricted, pgbouncer, whiteboard and
   GitLab moved to `pg-net`.
+---
