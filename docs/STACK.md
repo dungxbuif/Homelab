@@ -98,6 +98,7 @@ application readiness.
 | Pi5 HTTP backends | RustFS, pgAdmin, CouchDB, LibreSpeed | `storage`, `cdn`, `pgadmin`, `couchdb`, `sync-db`, `speed` under `dungxbuif.com` | Deployment inventory; see Pi5 runbook for exact upstreams |
 | KubeKosh LAN training app | VM100 standalone Docker Compose | LAN-only `kubekosh.dungxbuif.com` -> Pi5 Traefik -> `kubekosh:80` | Isolated training application only; not a managed Kubernetes cluster; no VM100 host port and no VPS HostSNI route |
 | Semaphore control plane | Pi5 Swarm `semaphore_semaphore` + `homelab-provisioner_provisioner` | LAN-only `semaphore.dungxbuif.com` -> Pi5 Traefik -> `tasks.semaphore_semaphore:3000`; provisioner stays internal on `homelab-net:8787` | Private DB/user provisioning and backup-catalog enrollment; no host ports; backup scheduling remains owned by VM100 systemd |
+| Portainer CE | Pi5 Swarm `portainer_portainer` + global `portainer_agent` | LAN-only `portainer.dungxbuif.com` -> Pi5 Traefik -> `tasks.portainer_portainer:9000` | Server pinned to Pi5; agent covers current Ready Swarm nodes; no published host ports |
 
 ### Automation control plane| DB-management | VM110 Swarm worker `db-management` stack; Pi5 manager/data/edge | `db-management.dungxbuif.com`, `cloudbeaver.dungxbuif.com`, `databasus.dungxbuif.com` via Pi5 LAN routing | API/worker/web, CloudBeaver and Databasus observed 1/1; backup path has fresh Drive evidence; protected release, isolated restore and Databasus provider gates remain open |
 

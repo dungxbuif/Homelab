@@ -176,6 +176,12 @@ services:
     class: learning_app
     lifecycle: active
     networks: [homelab-net]
+  - id: portainer
+    runtime_service: portainer_portainer
+    host: pi5
+    class: control_plane
+    lifecycle: active
+    networks: [homelab-net, portainer_agent_network]
   - id: family-tree
     runtime_service: family-tree
     host: vm100
@@ -405,6 +411,10 @@ routes:
     service: kubekosh
     exposure: lan
     owner: learning
+  - id: portainer
+    service: portainer
+    exposure: lan
+    owner: platform
 
 backup_classes:
   - id: databases

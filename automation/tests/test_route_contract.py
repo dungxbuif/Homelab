@@ -36,8 +36,9 @@ class RouteContractTest(unittest.TestCase):
     def test_current_router_set_and_observed_tunnel_are_present(self):
         catalog = render_routes.load_catalog(CATALOG)
         routes = {route['id']: route for route in catalog['routes']}
-        self.assertEqual(len(routes), 25)
+        self.assertEqual(len(routes), 26)
         self.assertNotIn('llm', routes)
+        self.assertEqual(routes['portainer']['exposure'], 'lan')
         for route in ('semaphore', 'kubekosh'):
             self.assertEqual(routes[route]['exposure'], 'lan')
         self.assertEqual(routes['k8s-syntax']['backend']['url'], 'http://tasks.k8s-syntax:80')

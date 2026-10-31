@@ -97,6 +97,14 @@ http:
       - websecure
       service: ocr
       tls: *id001
+    portainer:
+      rule: Host(`portainer.dungxbuif.com`)
+      entryPoints:
+      - websecure
+      service: portainer
+      tls: *id001
+      middlewares:
+      - lan-only
     money:
       rule: Host(`money.dungxbuif.com`)
       entryPoints:
@@ -236,6 +244,10 @@ http:
         servers:
         - url: http://tasks.macocr-proxy:8080
         passHostHeader: true
+    portainer:
+      loadBalancer:
+        servers:
+        - url: http://tasks.portainer_portainer:9000
     money:
       loadBalancer:
         servers:
