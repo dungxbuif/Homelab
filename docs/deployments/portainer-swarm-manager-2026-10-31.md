@@ -35,3 +35,11 @@ Portainer Agent runs globally to observe all Linux Swarm nodes.
 - Portainer services: Agent `4/4`, Server `1/1`, Portainer CE `2.45.3`.
 - LAN checks: `/api/status` and `/` return HTTP 200 through the Pi5 route.
 - Public-path check: the VPS address does not expose the Portainer route.
+
+## Redeploy evidence — 2026-10-31
+
+The Portainer Server task was redeployed from the committed stack manifest
+without deleting `portainer_portainer_data`. The replacement task is Running
+on `rpivn`; three consecutive LAN probes returned HTTP 200 in under 0.1s, and
+all four Agent tasks remained Running. No startup error, timeout, or connection
+failure appeared in the recent service logs.
