@@ -53,7 +53,7 @@ Databasus acceptance boundary; older dated records remain rollback history.
 | Orange Pi Zero 3 | `10.10.0.2` | Former Traefik/Rathole/AdGuard edge; currently unavailable and scaled out of active edge duty |
 | Pi5 | `10.10.0.5` | Swarm manager, active Traefik/Rathole/AdGuard edge, PostgreSQL/PgBouncer, Redis, RustFS, CouchDB and persistent backend services |
 | VM100 | `10.10.0.31` | Production compute, Swarm worker, BDS Compose runtime, persistent GitLab filesystem |
-| Mac | `10.10.0.6` documented LAN; roaming via VPS Rathole | Native OCR and LM Studio; separate local development checkouts |
+| Mac | `10.10.0.6` documented LAN; OCR uses outbound WSS/443 | Native OCR; separate local development checkouts |
 | Proxmox | `10.10.0.20` | Production hypervisor for VM100 and DB-operations VM110; each has a separate IAC state/lifecycle |
 | VM110 DB operations | `10.10.0.32` | Backup/restore and database-operations worker; no public ports; Pi5 remains the production data host |
 
@@ -96,7 +96,6 @@ application readiness.
 | BDS app / connector | VM100 Compose `bds-app`, `bds-cloudflared` | Dedicated Cloudflare tunnel -> `http://bds-app:3000` | Both running; connector only on `bds-tunnel-net`, never `homelab-net` |
 | Pi5 production Registry | Pi5 `docker-registry` | `registry.dungxbuif.com` -> `registry:5000` | Production retained; selected public challenge 401 |
 | Pi5 HTTP backends | RustFS, pgAdmin, CouchDB, LibreSpeed | `storage`, `cdn`, `pgadmin`, `couchdb`, `sync-db`, `speed` under `dungxbuif.com` | Deployment inventory; see Pi5 runbook for exact upstreams |
-| Native LLM | Mac LM Studio through Mac Rathole client | `llm.dungxbuif.com` -> VPS `:18123` -> Mac `host.docker.internal:1234` | Tunnel established; backend must be started on Mac port `1234` |
 | KubeKosh LAN training app | VM100 standalone Docker Compose | LAN-only `kubekosh.dungxbuif.com` -> Pi5 Traefik -> `kubekosh:80` | Isolated training application only; not a managed Kubernetes cluster; no VM100 host port and no VPS HostSNI route |
 | Semaphore control plane | Pi5 Swarm `semaphore_semaphore` + `homelab-provisioner_provisioner` | LAN-only `semaphore.dungxbuif.com` -> Pi5 Traefik -> `tasks.semaphore_semaphore:3000`; provisioner stays internal on `homelab-net:8787` | Private DB/user provisioning and backup-catalog enrollment; no host ports; backup scheduling remains owned by VM100 systemd |
 
@@ -150,8 +149,7 @@ flowchart LR
   Apps -->|Private Docker DNS| Data[Pi5 PostgreSQL / PgBouncer / Redis]
   GitLab -->|postgres:5432 / redis-prod:6379| Data
   Edge -->|tasks.macocr-proxy:8080| OCRProxy[VM100 macocr-proxy]
-  Mac[Mac OCR / LM Studio] -->|OCR outbound WSS/443| OCRProxy
-  Edge -->|Mac LLM via VPS :18123| Mac
+  Mac[Mac OCR] -->|OCR outbound WSS/443| OCRProxy
   Edge -->|LAN-only Host kubekosh.dungxbuif.com| KubeKosh[VM100 KubeKosh training app]
   CF[Cloudflare] --> BDSConnector[BDS connector]
   BDSConnector -->|bds-tunnel-net only| BDS[BDS app]
@@ -176,11 +174,10 @@ published directly for STUN. Pi5 AdGuard has a specific rewrite for
 GitLab trial DNS publicly targets VPS, but lab split DNS targets the Pi5 edge,
 whose direct GitLab/trial Registry routes are not deployed (previous 404
 observations). No domain cutover or service migration was performed here.
-Mac LLM no longer depends on the Mac LAN address for its public route. Mac OCR
-keeps the VM100 `macocr-proxy` layer for auth/docs/API behavior; only the
-native transport moved to app-owned outbound WSS on 2026-10-06. No Mac OCR port or tunnel mapping remains. A local container in `/Users/dungxbuif/dev-env/mac-service-tunnel`
-dials the VPS Rathole server and forwards only LLM traffic to Mac port `1234`. The tunnel config uses local
-secrets and is intentionally not committed.
+Mac OCR keeps the VM100 `macocr-proxy` layer for auth/docs/API behavior; its
+native transport moved to app-owned outbound WSS on 2026-10-06. No Mac OCR
+port or tunnel mapping remains. The former public Mac LLM route, VPS Rathole
+listener, and dedicated local tunnel project were retired on 2026-10-31.
 
 RelayHub went live on VM100 on 2026-09-20 and currently runs image
 `homelab/relayhub:prod-eee9e7c`. Its API is attached to `homelab-net`

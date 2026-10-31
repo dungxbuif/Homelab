@@ -15,8 +15,8 @@ timestamp: 2026-10-21T00:00:00+07:00
 > **VM100** (`10.10.0.31`); the **Pi5** (`10.10.0.5`) is the active home edge
 > (Traefik+Rathole+AdGuard), datastore backend, and Swarm manager while the
 > **Orange Pi Zero 3** (`10.10.0.2`) is unavailable; the **Mac mini**
-> (`10.10.0.6` documented LAN) provides native OCR, LM Studio, and local
-> MyPocket development support through the Mac service tunnel; the **Cloud VPS**
+> (`10.10.0.6` documented LAN) provides native OCR and local MyPocket
+> development support; the **Cloud VPS**
 > (`103.82.21.202`) is the public boundary; the **Proxmox** host
 > (`10.10.0.20`) hosts production VM100. No Kubernetes cluster, node, or Kubernetes VM is part of the current lab; old design docs are historical only in [`archived/k8s-v2/`](./archived/k8s-v2/).
 
@@ -51,13 +51,12 @@ Datastores:
   VM100 -> Pi5 PostgreSQL/PgBouncer/Redis over homelab-net
 Native dependencies:
   Mac OCR apps -> outbound WSS/443 -> OCR proxy (no local OCR tunnel or listener)
-  LLM route -> Mac Rathole tunnel :18123 -> LM Studio :1234
 ```
 
 No VM100 application host ports `18080/18081/18084/18085` remain as current
 upstreams. The diagram below describes the shared-edge path; GitLab and BDS
-exceptions are in [the complete catalog](./STACK.md). Mac OCR/LLM public
-roaming uses the Mac Rathole client. NetBird's VM100 control plane and VPS
+exceptions are in [the complete catalog](./STACK.md). Mac OCR uses outbound
+WSS/443 to its public proxy. NetBird's VM100 control plane and VPS
 relay are active; private LAN routing still depends on peer enrollment and
 policy assignment.
 
@@ -76,7 +75,6 @@ graph TD
         RatholeClient --> EdgeTraefik["edge-traefik-pi5 wildcard TLS (Cloudflare DNS-01)"]
         EdgeTraefik -->|Swarm overlay homelab-net| Pi5Backends["Pi5 HTTP backends"]
         EdgeTraefik -->|Swarm overlay homelab-net| VM100Swarm["tasks.homepage:80<br/>tasks.macocr-proxy:8080<br/>tasks.mezonhook:8080<br/>tasks.family-tree:3000<br/>tasks.openclaw:18789<br/>tasks.n8n:5678"]
-        EdgeTraefik -->|VPS :18123| MacDeps["Mac LM Studio :1234"]
         EdgeTraefik -->|approved routes| Pi5Apps["RustFS, Registry, LibreSpeed,<br/>pgAdmin, CouchDB"]
         SplitDNS["edge-adguardhome-pi5 split DNS"] --> EdgeTraefik
     end
@@ -87,12 +85,9 @@ graph TD
     end
 
     subgraph Mac ["Mac mini - 10.10.0.6 (dependencies)"]
-        MacTunnel["mac-service-tunnel"]
         NativeOCR["Mac OCR outbound app"]
-        LMStudio["LM Studio :1234"]
     end
     NativeOCR -.->|WSS/443 public OCR domain| VM100Swarm
-    MacTunnel --> LMStudio
 
     Modem["Viettel Modem (bridge)"] --> MikroTik["MikroTik hEX S 10.10.0.1"]
     MikroTik --> Pi5
@@ -125,7 +120,7 @@ graph TD
 | Orange Pi Zero 3 | `10.10.0.2` (LAN) | Former home edge; currently unavailable/retired from active edge duty until deliberately restored. |
 | Raspberry Pi 5 | `10.10.0.5` (LAN) | **Active edge + manager/datastore**: `edge-traefik-pi5`, `edge-rathole-pi5`, `edge-adguardhome-pi5`, Postgres+PgBouncer, Redis-prod, RustFS, production Docker Registry, LibreSpeed, pgAdmin, CouchDB. |
 | VM100 | `10.10.0.31` | **Production compute / Swarm worker**: homepage, macocr-proxy, Family Tree, MezonHook, OpenClaw, n8n, MyPocket, Batdongsan, RelayHub bootstrap, and GitLab CE (public SSH, temporary VPS-terminated HTTPS, and a separate bundled Registry trial). |
-| Mac mini | `10.10.0.6` documented LAN; OCR connects outbound via public domain | Universal OCR app connects WSS/443 to production; only LM Studio (`:1234`) uses `/Users/dungxbuif/dev-env/mac-service-tunnel`. |
+| Mac mini | `10.10.0.6` documented LAN; OCR connects outbound via public domain | Universal OCR app connects WSS/443 to production; no public LLM tunnel remains. |
 | Cloud VPS | `103.82.21.202` (public) | **Public boundary**. `gateway-traefik`, production Rathole `7000`, isolated GitLab SSH `7001`/`:2222`, temporary GitLab HTTP `7002`, and Registry trial `7003` Rathole servers; no GitLab app/database/registry storage container. Batdongsan app/database containers and source were removed from the VPS on 2026-09-13; SQL snapshots remain under `/root/backup-bds`. Headscale, the old VPS-hosted NetBird stack, Coturn, RustDesk, node-exporter, and Tailscale were removed the same day. |
 | Proxmox VE | `10.10.0.20` (LAN) | **Production hypervisor for VM100**; no Kubernetes VM/cluster is active. Old VM100-102 IaC is historical and must not destroy or recreate VM100. |
 | Mesh WiFi | dynamic `10.10.0.x` | AP / bridge mode; DHCP centralized on MikroTik. |
@@ -135,7 +130,7 @@ graph TD
 * 📖 **[VM100.md](./VM100.md)** — VM100 production stack: homepage,
   macocr-proxy, Family Tree, MezonHook, OpenClaw, n8n, MyPocket, Batdongsan,
   NetBird, RelayHub bootstrap and GitLab with Registry trial.
-* 📖 **[MAC.md](./MAC.md)** — Mac mini native OCR and LM Studio dependencies.
+* 📖 **[MAC.md](./MAC.md)** — Mac mini native OCR dependency.
 * PostgreSQL + Redis live on the Pi5 (not on the Mac). See [PI.md](./PI.md).
 * S3 object storage for macocr is the Pi5 RustFS bucket `mac-ocr`.
 
@@ -256,8 +251,8 @@ routes to Pi5 HTTP services over the declared Swarm edge overlay and to
 portless VM100 services including
 Homepage (`tasks.homepage:80`), macocr-proxy (`tasks.macocr-proxy:8080`),
 OpenClaw, and n8n. No VM100 HTTP host port remains in this cutover.
-The Mac mini remains a dependency host for LM Studio and native OCR through
-the Mac service tunnel, not direct public/LAN upstreams.
+The Mac mini remains a dependency host for native OCR through outbound WSS,
+not a public/LAN upstream.
 
 ### 2. Admin Remote Access
 Headscale is no longer active. The old VPS-hosted NetBird stack was removed,
@@ -430,7 +425,7 @@ configuration assertions. Current verification scope is in [STACK.md](./STACK.md
 
 ### 7. macOS Docker `network_mode: host` does not reach native services (v3)
 * **Symptom:** a container launched with `network_mode: host` could not reach
-  the Mac-host native OCR (`:8787`) or LM Studio (`:1234`) — connection refused.
+  the Mac-host native OCR (`:8787`) — connection refused.
 * **Root cause:** on Docker Desktop for macOS, `--network host` operates inside
   the Linux VM; the VM namespace is not the macOS host namespace, so host
   services are invisible.

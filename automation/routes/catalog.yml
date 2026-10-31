@@ -107,15 +107,6 @@ routes:
       url: http://couchdb:5984
     health_path: /
     rollback_version: current
-  - id: llm
-    hostnames: [llm.dungxbuif.com]
-    exposure: public
-    owner: mac-services
-    backend:
-      kind: tunnel
-      url: http://103.82.21.202:18123
-    health_path: /v1/models
-    rollback_version: current
   - id: ocr
     hostnames: [ocr.dungxbuif.com]
     exposure: public

@@ -70,11 +70,6 @@ http:
       entryPoints: [websecure]
       service: couchdb
       tls: *wildcard-tls
-    llm:
-      rule: Host(`llm.dungxbuif.com`)
-      entryPoints: [websecure]
-      service: llm
-      tls: *wildcard-tls
     ocr:
       rule: Host(`ocr.dungxbuif.com`)
       entryPoints: [websecure]
@@ -174,10 +169,6 @@ http:
       loadBalancer:
         servers:
           - url: http://couchdb:5984
-    llm:
-      loadBalancer:
-        servers:
-          - url: http://10.10.0.6:1234
     ocr:
       loadBalancer:
         passHostHeader: true

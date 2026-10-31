@@ -170,11 +170,6 @@ services:
     class: native_dependency
     lifecycle: active
     networks: [outbound-wss]
-  - id: mac-llm
-    host: mac-native
-    class: native_dependency
-    lifecycle: active
-    networks: [outbound-tunnel]
   - id: kubekosh
     runtime_container: kubekosh
     host: vm100
@@ -396,10 +391,6 @@ routes:
     owner: platform
   - id: ocr
     service: mac-ocr
-    exposure: public
-    owner: mac-services
-  - id: llm
-    service: mac-llm
     exposure: public
     owner: mac-services
   - id: storage

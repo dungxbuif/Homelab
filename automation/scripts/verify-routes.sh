@@ -31,7 +31,8 @@ import yaml
 data = yaml.safe_load(Path(sys.argv[1]).read_text(encoding="utf-8"))
 routers = data.get("http", {}).get("routers", {})
 services = data.get("http", {}).get("services", {})
-if not routers or set(routers) != set(services):
+router_services = {router.get("service") for router in routers.values()}
+if not routers or router_services != set(services):
     raise SystemExit("route verification failed: router/service sets differ")
 for name, service in services.items():
     for server in service.get("loadBalancer", {}).get("servers", []):

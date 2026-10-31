@@ -1,6 +1,6 @@
 # Homelab Infrastructure
 
-Current architecture: **v3.3, VM100 compute + Pi5 edge/datastore + Mac service tunnel**.
+Current architecture: **v3.3, VM100 compute + Pi5 edge/datastore + native Mac OCR**.
 Canonical repository: `/Usershome/dungxbuif/workspace/vaults/homelab`.
 Documentation audited on 2026-09-16; verification coverage is recorded in
 [the audit report](./docs/research/docs-stack-audit-2026-09-16.md).
@@ -45,15 +45,14 @@ Git SSH -> VPS :2222 -> isolated Rathole -> VM100 GitLab :22
 
 BDS -> dedicated Cloudflare connector -> bds-app (private bds-tunnel-net)
 VM100 apps -> Pi5 PostgreSQL/PgBouncer and Redis (private Docker DNS)
-OCR -> VM100 macocr-proxy -> Mac Rathole tunnel -> native OCR :8787
-LLM -> Mac Rathole tunnel -> LM Studio :1234
+OCR -> VM100 macocr-proxy <- outbound WSS/443 <- native Mac OCR app
 ```
 
 VM100 app host ports `18080/18081/18084/18085` are retired, not current
 upstreams. The GitLab Registry is **trial-only**; the Pi5 registry remains
-production. Mac OCR/LLM roaming uses the local Rathole client in
-`/Users/dungxbuif/dev-env/mac-service-tunnel`; NetBird remains proposed for
-private administration and ACL-based access.
+production. The Mac LLM Rathole tunnel was retired on 2026-10-31; Mac OCR
+continues via outbound WSS/443. NetBird remains the private administration and
+ACL-based access path.
 
 ## Operational Constraints
 

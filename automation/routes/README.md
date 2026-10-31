@@ -15,9 +15,8 @@ automation/scripts/verify-routes.sh \
 
 Every route declares exposure, owner, backend kind, health path, and rollback
 version. Raw PostgreSQL, Redis, PgBouncer, and backup endpoints are rejected.
-The Mac address `10.10.0.6` is allowed only for the explicit `mac_exception`
-backend used by the native LLM service. LAN routes automatically receive the
-`lan-only` middleware.
+The Mac address `10.10.0.6` is not an active public route backend. LAN routes
+automatically receive the `lan-only` middleware.
 
 The generated file must be validated and smoke-tested on Pi5 and through the
 VPS Rathole path before it replaces `migration/traefik/dynamic.yml`. The

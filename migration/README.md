@@ -100,7 +100,6 @@ See [trial evidence](../docs/deployments/gitlab-registry-trial-2026-09-16.md).
 - `pgadmin.dungxbuif.com`
 - `couchdb.dungxbuif.com`
 - `sync-db.dungxbuif.com`
-- `llm.dungxbuif.com`
 - `ocr.dungxbuif.com`
 - `money.dungxbuif.com`
 - `mezonhook.dungxbuif.com`

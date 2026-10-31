@@ -91,12 +91,6 @@ http:
       middlewares:
       - lan-only
       priority: 100
-    llm:
-      rule: Host(`llm.dungxbuif.com`)
-      entryPoints:
-      - websecure
-      service: llm
-      tls: *id001
     ocr:
       rule: Host(`ocr.dungxbuif.com`)
       entryPoints:
@@ -237,10 +231,6 @@ http:
       loadBalancer:
         servers:
         - url: http://couchdb:5984
-    llm:
-      loadBalancer:
-        servers:
-        - url: http://103.82.21.202:18123
     ocr:
       loadBalancer:
         servers:

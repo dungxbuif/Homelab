@@ -43,8 +43,8 @@ summary inventory and remote origins. `MyPocket` intentionally remains at
 - Mesh Wi-Fi: AP / bridge mode, DHCP delegated to MikroTik.
 - VM100: `10.10.0.31`, production compute for homepage, OCR proxy, Family Tree,
   and MezonHook.
-- Mac mini: documented LAN `10.10.0.6`, native OCR and LM Studio dependency
-  host exposed through the Mac Rathole service tunnel. MyPocket dev checkout
+- Mac mini: documented LAN `10.10.0.6`, native OCR dependency using outbound
+  WSS/443. MyPocket dev checkout
   remains local/unmoved, but production runtime is on VM100. NetBird private
   admin access is proposed, not deployed.
 - Proxmox VE Host: `10.10.0.20`, production hypervisor for VM100; optional

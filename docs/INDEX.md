@@ -20,7 +20,7 @@ timestamp: 2026-10-21T00:00:00+07:00
 * [System Context & Playbook](./MAIN.md) — current VPS `gateway-traefik` -> Rathole -> Pi5 `edge-traefik-pi5` topology, Pi5 split DNS, service-export playbook, and bug registry.
 * [Raspberry Pi 5 Datastore Spec](./PI.md) — Pi5 **active edge + manager/datastore node**: Traefik/Rathole/AdGuard, Postgres+PgBouncer, Redis-prod, RustFS, Registry, LibreSpeed, pgAdmin, and CouchDB.
 * [VM100 Production Compute](./VM100.md) — production apps including MyPocket, n8n, OpenClaw, NetBird, RelayHub bootstrap and GitLab; portless Swarm plus isolated BDS Compose connector.
-* [Mac Mini Runtime Dependencies](./MAC.md) — native OCR connects outbound over WSS; only LM Studio remains on the Mac Rathole tunnel; includes the installed app and manual artifact locations.
+* [Mac Mini Runtime Dependencies](./MAC.md) — native OCR connects outbound over WSS; the retired LLM tunnel is documented as removed; includes the installed app and manual artifact locations.
 * [MacOCR Outbound Worker Release](./deployments/macocr-outbound-2026-10-06.md) — production image, Universal app artifacts, admin routes, verification, account cleanup, and rollback boundary.
 * [MyPocket API-only Runtime](./deployments/mypocket-api-only-2026-10-13.md) — production web shutdown, direct API route, service state, verification and rollback.
 * [MikroTik Router Hardening](./MIKROTIK.md) — PPPoE, local DHCP, WireGuard return-path routing, security hardening.
