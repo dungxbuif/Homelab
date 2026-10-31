@@ -8,6 +8,28 @@
     "catalog_name": {"type": "string", "minLength": 1},
     "middlewares": {"type": "object", "additionalProperties": {"type": "object"}},
     "entrypoints": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "tcp_routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "entrypoints", "rule", "backend"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "entrypoints": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "rule": {"type": "string", "minLength": 1},
+          "backend": {
+            "type": "object",
+            "required": ["kind", "address"],
+            "properties": {
+              "kind": {"const": "service_dns"},
+              "address": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*:[0-9]+$"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
     "tls": {
       "type": "object",
       "required": ["cert_resolver", "wildcard_domain", "root_domain"],

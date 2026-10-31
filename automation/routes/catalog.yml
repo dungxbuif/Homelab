@@ -6,6 +6,13 @@ tls:
   wildcard_domain: '*.dungxbuif.com'
   root_domain: dungxbuif.com
 entrypoints: [websecure]
+tcp_routes:
+  - id: gitlab-ssh
+    entrypoints: [gitlab-ssh]
+    rule: HostSNI(`*`)
+    backend:
+      kind: service_dns
+      address: tasks.gitlab_gitlab:22
 middlewares:
   storage-cors:
     headers:

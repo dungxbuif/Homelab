@@ -316,3 +316,15 @@ http:
       loadBalancer:
         servers:
         - url: http://tasks.k8s-syntax:80
+tcp:
+  routers:
+    gitlab-ssh:
+      entryPoints:
+      - gitlab-ssh
+      rule: HostSNI(`*`)
+      service: gitlab-ssh
+  services:
+    gitlab-ssh:
+      loadBalancer:
+        servers:
+        - address: tasks.gitlab_gitlab:22

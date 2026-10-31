@@ -32,6 +32,11 @@ class RouteContractTest(unittest.TestCase):
         self.assertIn("lan-only", rendered["http"]["routers"]["pgadmin"]["middlewares"])
         self.assertNotIn("llm", rendered["http"]["routers"])
         self.assertNotIn("llm", rendered["http"]["services"])
+        self.assertEqual(rendered["tcp"]["routers"]["gitlab-ssh"]["entryPoints"], ["gitlab-ssh"])
+        self.assertEqual(
+            rendered["tcp"]["services"]["gitlab-ssh"]["loadBalancer"]["servers"],
+            [{"address": "tasks.gitlab_gitlab:22"}],
+        )
 
     def test_current_router_set_and_observed_tunnel_are_present(self):
         catalog = render_routes.load_catalog(CATALOG)

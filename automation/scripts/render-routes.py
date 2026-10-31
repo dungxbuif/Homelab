@@ -134,6 +134,8 @@ def render(data: dict) -> dict:
     middlewares = dict(data.get("middlewares", {}))
     routers: dict = {}
     services: dict = {}
+    tcp_routers: dict = {}
+    tcp_services: dict = {}
     tls = {
         "certResolver": data["tls"]["cert_resolver"],
         "domains": [
@@ -171,7 +173,25 @@ def render(data: dict) -> dict:
         if route_id in PASS_HOST_ROUTES:
             load_balancer["passHostHeader"] = True
         services[service_name] = service
-    return {"http": {"middlewares": middlewares, "routers": routers, "services": services}}
+    for route in data.get("tcp_routes", []):
+        route_id = route["id"]
+        service = {
+            "loadBalancer": {
+                "servers": [{"address": route["backend"]["address"]}]
+            }
+        }
+        if route_id in tcp_services and tcp_services[route_id] != service:
+            fail(f"{route_id}: duplicate TCP service has conflicting backends")
+        tcp_routers[route_id] = {
+            "entryPoints": list(route["entrypoints"]),
+            "rule": route["rule"],
+            "service": route_id,
+        }
+        tcp_services[route_id] = service
+    rendered = {"http": {"middlewares": middlewares, "routers": routers, "services": services}}
+    if tcp_routers:
+        rendered["tcp"] = {"routers": tcp_routers, "services": tcp_services}
+    return rendered
 
 
 def main() -> int:
