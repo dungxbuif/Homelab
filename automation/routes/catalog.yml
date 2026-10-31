@@ -18,7 +18,7 @@ middlewares:
         Access-Control-Allow-Private-Network: 'true'
   lan-only:
     ipAllowList:
-      sourceRange: [10.10.0.0/24, 10.66.66.0/24, 10.0.0.0/24]
+      sourceRange: [10.10.0.0/24, 10.66.66.0/24, 10.0.0.0/24, 100.69.0.0/16]
 routes:
   - id: homepage
     hostnames: [dungxbuif.com, www.dungxbuif.com]
