@@ -26,7 +26,7 @@ not need Docker for AWS practice. Class `lab`, status `lab`; data may be lost.
 |---|---|
 | Upstream | https://github.com/localstack/localstack |
 | Pinned version | `localstack/localstack:3.8.1@sha256:b279c01f…` (Community/Hobby; no auth token) |
-| Deploy source | `homelab-ops/automation/stacks/localstack/docker-compose.yml` → `/opt/apps/localstack/` on VM100 |
+| Deploy source | `homelab-ops/automation/stacks/localstack/docker-compose.yml` → `/opt/apps/localstack/` on VM100. **Deployed by hand on 2026-11-02 (rsync + `docker compose up`); not enrolled in the stacks catalog / CI apply yet — see `docs/research/2026-11-02-iac-route-and-stack-apply.md`** |
 
 ## Runtime
 

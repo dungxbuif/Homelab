@@ -28,7 +28,7 @@ Sunday mock and both killer.sh sessions. Class `lab`.
 |---|---|
 | Upstream | https://github.com/linuxserver/docker-webtop |
 | Pinned version | `lscr.io/linuxserver/webtop:ubuntu-xfce@sha256:432475b9…` (2026-10-27 build) |
-| Deploy source | `homelab-ops/automation/stacks/exam-desk/` (compose + `custom-cont-init.d/10-k8s-tools.sh`) → `/opt/apps/exam-desk/` on VM100 |
+| Deploy source | `homelab-ops/automation/stacks/exam-desk/` (compose + `custom-cont-init.d/10-k8s-tools.sh`) → `/opt/apps/exam-desk/` on VM100. **Deployed by hand on 2026-11-02 (rsync + `docker compose up`); not enrolled in the stacks catalog / CI apply yet — see `docs/research/2026-11-02-iac-route-and-stack-apply.md`** |
 
 ## Runtime
 
@@ -49,11 +49,12 @@ Sunday mock and both killer.sh sessions. Class `lab`.
 - Verified 2026-11-02: HTTP 200 with basic auth; `kubectl v1.37.0`, helm, yq, vim present; `get nodes` OK on both contexts (kind 3 nodes v1.37.0, KubeKosh).
 - Reset desktop state: `docker compose down && rm -rf config/* && docker compose --env-file .env up -d` (keep `config/.kube/config`).
 
-## Publish the HTTPS route (owner, on Pi5)
+## Publish the HTTPS route
 
-Render with `render-routes.py`, review the diff for only the `exam-desk` router
-and service, then publish with the inode-preserving
-`publish-traefik-file.py` per `docs/standards/private-service-routes.md`; then
+Must go through homelab-ops automation, not a hand edit on Pi5 (owner rule,
+2026-11-02; a manual publish attempt was stopped before writing). The catalog
+entry exists; the apply path is analysed in
+`docs/research/2026-11-02-iac-route-and-stack-apply.md`. Once published,
 `curl -k --resolve exam-desk.dungxbuif.com:443:10.10.0.5 https://exam-desk.dungxbuif.com/` from the LAN expects 401 (basic auth).
 
 ## Gate status
