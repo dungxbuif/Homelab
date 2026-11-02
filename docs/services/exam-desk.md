@@ -40,13 +40,13 @@ Sunday mock and both killer.sh sessions. Class `lab`.
 | Limits | 2 CPU / 2 GiB, `shm_size` 1 GiB |
 | Privileged | no |
 | Network | `edge-http-net` alias `exam-desk` (reaches `kubekosh:6443`) |
-| Kubeconfig | `/config/.kube/config` → context `kubekosh` (K3s v1.36.2 in KubeKosh, `tls-server-name: k8s-lab`). TODO: add context `ckad` for the kind cluster on the Mac once kind listens on the LAN |
+| Kubeconfig | `/config/.kube/config` with two contexts: **`ckad`** (default; kind on the Mac, `https://10.10.0.10:6443`, `tls-server-name: localhost`, K8s v1.37.0, 3 nodes) and `kubekosh` (K3s v1.36.2, `tls-server-name: k8s-lab`). The kind cluster must be running on the Mac (`kind get clusters`) and the Mac Ethernet IP must stay `10.10.0.10` |
 
 ## Operations
 
 - First start installs tools (~1 min); watch `docker logs exam-desk | grep exam-desk`.
 - Inside: terminal → `k get nodes` must list `k8s-lab Ready`. Copy/paste from the host browser uses the KasmVNC clipboard side panel; over plain HTTP the browser clipboard API is restricted, which is one reason to publish the HTTPS route.
-- Verified 2026-11-02: HTTP 200 with basic auth; `kubectl v1.37.0`, helm, yq, vim present; `get nodes` OK via KubeKosh.
+- Verified 2026-11-02: HTTP 200 with basic auth; `kubectl v1.37.0`, helm, yq, vim present; `get nodes` OK on both contexts (kind 3 nodes v1.37.0, KubeKosh).
 - Reset desktop state: `docker compose down && rm -rf config/* && docker compose --env-file .env up -d` (keep `config/.kube/config`).
 
 ## Publish the HTTPS route (owner, on Pi5)
