@@ -201,8 +201,8 @@ run and isolated restore rehearsal are recorded in
 VM100 systemd timers now own the schedule and Pi5 remains the online
 datastore/object executor. The latest database, RustFS, and GitLab success
 markers plus remote snapshot IDs are in the [runtime inventory](./deployments/runtime-inventory-2026-10-13.md).
-Redis and NATS remain excluded. The combined Semaphore health check passed as
-task 57 on 2026-10-15 with free space, lock state, and all three class markers
+Redis and NATS remain excluded. The combined health check passed on
+2026-10-15 with free space, lock state, and all three class markers
 within policy; remote Drive restore acceptance is recorded in the [restore-drill acceptance](./deployments/backup-restore-drill-acceptance-2026-10-21.md); monthly execution remains an operational observation item.
 
 ---

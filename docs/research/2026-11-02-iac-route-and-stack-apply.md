@@ -21,7 +21,7 @@ Owner rule (2026-11-02): every change to Pi5 Traefik routes and VM100 services i
 | Item | In Git | Live | Gap |
 |---|---|---|---|
 | Route `exam-desk.dungxbuif.com` (`exposure: lan`) | `automation/routes/catalog.yml:275-283` (commit `9ae97e3`) | Pi5 `/home/dungxbuif/edge/traefik/dynamic.yml` unchanged | no apply path for `lan` routes; generated artifact not re-rendered |
-| Stacks `automation/stacks/localstack/`, `automation/stacks/exam-desk/` | committed in `9ae97e3` | deployed by hand (`rsync` + `docker compose up`) to `/opt/apps/<id>` on VM100 | not in `automation/stacks/catalog.yml`; no CI/Semaphore apply for third-party Compose images |
+| Stacks `automation/stacks/localstack/`, `automation/stacks/exam-desk/` | committed in `9ae97e3` | deployed by hand (`rsync` + `docker compose up`) to `/opt/apps/<id>` on VM100 | not in `automation/stacks/catalog.yml`; no CI apply for third-party Compose images |
 
 All paths below are relative to `/Users/dungxbuif/workspace/projects/homelab-ops` unless prefixed `vault:` (= `/Users/dungxbuif/workspace/vaults/homelab/docs`). No host was contacted; the live Pi5 file was **not** read.
 
@@ -36,14 +36,14 @@ All paths below are relative to `/Users/dungxbuif/workspace/projects/homelab-ops
 | Verify artifact | `automation/scripts/verify-routes.sh` | renders then checks every router targets a service and no DB/cache backend (`:26-42`) | CI `validate:automation-ee` (`.gitlab-ci.yml:78`), branch pipelines only (`:47-50`) |
 | Checked-in artifact | `automation/routes/generated/pi5-traefik.yml` | must equal `render(catalog)` (`test_route_contract.py:49-53`) | CI test only |
 | Publish primitive | `automation/scripts/publish-traefik-file.py` | refuses empty `http.routers/services` (`:13-16`), no-op when bytes equal (`:17`), writes in place with `O_TRUNC` so the single-file bind-mount inode survives (`:19-24`). **No** hash-of-last-applied check, **no** backup, **no** rollback, **no** verify | `automation/ansible/playbooks/gitlab-registry-lan.yml:66-71, 83-87` |
-| Only end-to-end Pi5 publish | `automation/ansible/playbooks/gitlab-registry-lan.yml` | approval var + host pin (`:8-12`), slurp live file and keep a 0600 backup (`:14-39`), merge **one** router/service into the live document (`:41-61`), publish via the primitive (`:66-71`), LAN HTTPS probe with retries (`:73-81`), restore on failure (`:82-90`). Hard-coded to `gitlab-registry`; run by hand with Ansible, not from CI/Semaphore | inventory `automation/ansible/inventories/production/hosts.yml:15-20` (`pi5`, user `dungxbuif`) |
+| Only end-to-end Pi5 publish | `automation/ansible/playbooks/gitlab-registry-lan.yml` | approval var + host pin (`:8-12`), slurp live file and keep a 0600 backup (`:14-39`), merge **one** router/service into the live document (`:41-61`), publish via the primitive (`:66-71`), LAN HTTPS probe with retries (`:73-81`), restore on failure (`:82-90`). Hard-coded to `gitlab-registry`; run by hand with Ansible, not from CI | inventory `automation/ansible/inventories/production/hosts.yml:15-20` (`pi5`, user `dungxbuif`) |
 | One-off enrollment | `automation/routes/enroll_db_management_route.py` + `db-management-enrollment.md` | same shape (lock, inode, hash, private backup, probe, exact rollback) for one fixed route; notes the **live shared `lan-only` has an additional range not in the catalog** (`db-management-enrollment.md:15-17`) | manual, on Pi5 |
 | VPS side | `automation/scripts/vps-hostsni-edit.py` | **remove** one `HostSNI` term only (`:48-74`), hash-guarded (`:181-184`), isolated Traefik start check (`:91-132`), backup/restore (`:135-157`). Cannot add names | manual |
 | Legacy | `edge-registrar/scripts/edge-publish.sh` | Caddy-era: edits a Pi5 **Caddyfile** (`:18, :61-106`) and appends a VPS `HostSNI` with awk (`:114-141`); exposure `public|internal` only (`:46`); replaces the file with `mv` (`:94, :139`) which would break a bind-mounted inode. Obsolete | nothing |
 
 CI has no route-publish job: the job list is `validate:*`, `build:*`, and per-app `validate/deploy/verify` (`.gitlab-ci.yml:31-455`), all on runner tags `homelab-vm100` / `homelab-vm100-deploy` (`:212, :227`). The only job that ever reaches Pi5 is `deploy:homepage-legacy` (`:187-207`, `when: never` at `:197`) via `automation/scripts/gitlab-homepage-release.sh:36-44`: SSH as `homelab-homepage-release@10.10.0.5` with protected file variables for key and pinned `known_hosts` (`:6-7`) and a forced command. That is the reusable pattern for a Pi5 apply from CI.
 
-Semaphore: `route-publish` is a **design-only** spec that stages a rendered artifact and asserts `published: False` (`automation/semaphore/specs/route-publish.yaml:1, :92-93`; `specs/README.md:3-11`). It appears in the role catalog (`project-resources.yaml:33, :41`) and the approval policy requires LAN **and** public smoke for `route_publish` (`automation/policies/approvals.yml:14-17`), but no live template exists (`templates/` holds only `backup-client-release`, `db-provision`, `host-audit`).
+There is no route-publish apply path outside GitLab CI: the approval policy requires LAN **and** public smoke for `route_publish` (`automation/policies/approvals.yml:14-17`), but no CI job implements it yet. GitLab CI on the protected VM100 runner (`homelab-vm100-deploy`) is the only apply path.
 
 ### 1.2 What the standard intends vs. what is "migration" state
 
@@ -62,7 +62,7 @@ Not byte-for-byte, and not even semantically. Findings from rendering the catalo
 
 | Comparison | Result |
 |---|---|
-| `migration/traefik/dynamic.yml` vs `render(catalog)` | snapshot has 21 routers, render has 30. Missing in snapshot: `cloudbeaver, databasus, db-management, exam-desk, k8s-syntax, kubekosh, semaphore, sync-db, whiteboard`. Differences on shared routers: `couchdb` rule (`Host(couchdb) \|\| Host(sync-db)` vs split `sync-db` router with paths) and no `lan-only`; `pgadmin` no `lan-only`; `passHostHeader: true` on `gitlab-registry`, `netbird-*` services in the snapshot only; `llm` backend `http://10.10.0.6:1234` (snapshot) vs `http://103.82.21.202:18123` (catalog `:116`) |
+| `migration/traefik/dynamic.yml` vs `render(catalog)` | snapshot has 21 routers, render has 29. Missing in snapshot: `cloudbeaver, databasus, db-management, exam-desk, k8s-syntax, kubekosh, sync-db, whiteboard`. Differences on shared routers: `couchdb` rule (`Host(couchdb) \|\| Host(sync-db)` vs split `sync-db` router with paths) and no `lan-only`; `pgadmin` no `lan-only`; `passHostHeader: true` on `gitlab-registry`, `netbird-*` services in the snapshot only; `llm` backend `http://10.10.0.6:1234` (snapshot) vs `http://103.82.21.202:18123` (catalog `:116`) |
 | `migration/traefik/dynamic.yml` validity | **not valid YAML**: `- url:` at column 0 on lines 230 and 235 (`git blame`: `ccd55fa`, 2026-10-24). It cannot serve as a rollback source as `automation/routes/README.md:23-25` claims |
 | `automation/routes/generated/pi5-traefik.yml` (HEAD) vs `render(HEAD catalog)` | generated is **stale**: it lacks the `exam-desk` router and service (the only diff). Commit `9ae97e3` changed the catalog without re-rendering |
 | working tree | `catalog.yml` also flips `k8s-syntax` `public → lan` and `health_path / → /readyz` (`:266-274`) and reorders exam-desk; `generated/pi5-traefik.yml` was hand-edited to add `lan-only` to `k8s-syntax` (`:204-206`) but still lacks exam-desk |
@@ -89,7 +89,7 @@ Smallest safe change: generalise `gitlab-registry-lan.yml` into `automation/ansi
 | `docs/standards/gitlab-swarm-gitops.md:7-26, :83-89` | app repo builds on `homelab-mac`, writes a digest commit to `homelab-ops/main` and pushes `<app>-prod-<semver>`; the ops pipeline on the protected `homelab-vm100-deploy` runner validates and runs `docker service update` with rollback settings; Portainer is not in the path |
 | `.gitlab-ci.yml` | per-app triplets gated on the promotion tag: homepage `:209-267`, mezonhook `:269-326`, k8s-syntax `:328-397` (uses `automation/swarm/deploy-service.sh`), db-management `:400-455` (`automation/swarm/db_management_release.py`); rootful socket + Swarm-manager check (`:237-240`); registry creds `LAB_REGISTRY_PULL_*` (`:242-246`) |
 | `environments/prod/<app>.yaml` | desired digest, service name, health, migration (`k8s-syntax.yaml:1-16`) |
-| Semaphore | `app-deploy` / `rollback` are design-only; executors `deploy-service`, `smoke-service`, `rollback-service` do not exist (`automation/semaphore/specs/README.md:10-11`, `README.md:65-71`); Homepage template 6 is the only enrolled release (`README.md:75`), via Pi5 helper `automation/scripts/homepage-release.py` |
+| Legacy release path | Homepage is the only enrolled release outside the per-app CI triplets, via Pi5 helper `automation/scripts/homepage-release.py`; generic `deploy-service`, `smoke-service`, `rollback-service` executors do not exist |
 | Contract test | `automation/tests/test_swarm_gitops_contract.py:22` asserts the pipeline never contains `docker stack deploy` |
 
 ### 2.2 What "enrolled" / `deployable: true` requires
@@ -99,7 +99,7 @@ Smallest safe change: generalise `gitlab-registry-lan.yml` into `automation/ansi
 | Requirement | Check |
 |---|---|
 | `deployable: true` | `verify-deploy.sh:45` |
-| `release_template_id` positive int (Semaphore template) | `:47-49` |
+| `release_template_id` positive int (legacy release id) | `:47-49` |
 | `image.digest` equals the requested `sha256:` | `:24-27, :50` |
 | `networks` non-empty | `:52-53` |
 | `published_ports` empty (catalog default `automation/stacks/catalog.yml:6`) | `:54-55` |
@@ -145,7 +145,7 @@ Total ≈ 23 h. Steps 1-6 (route) and 7-8 (stacks) are independent; 9-10 can fol
 
 - **Inode:** the Pi5 file is a single-file bind mount. Only `publish-traefik-file.py` (`O_TRUNC` in place, `:19-24`) or `vps-hostsni-edit.py:_write_in_place` may touch it; never `ansible.builtin.copy`/`template` on the live path (atomic rename), never `mv` as `edge-publish.sh:94` does. Write once with `fsync`; Traefik's watcher may observe the truncation window, so the probe + restore in step 3 is mandatory.
 - **Do not overwrite the live file** until §7 reconciliation: the live `lan-only` has an extra range (`db-management-enrollment.md:15-17`) and `gitlab-registry` has `passHostHeader`; `llm` backends differ. A full-file publish would narrow access and change `llm`. Merge per route; reconcile the catalog first (add the range or decide to drop it, explicitly).
-- **VPS HostSNI must never receive LAN names.** Keep the job `lan`-only and VPS-free; `semaphore` is already guarded in the renderer (`render-routes.py:79-84`) and `README.md:145` of Semaphore repeats the rule. Adding `public` routes later needs the §6 `gateway-publish` wrapper, which does not exist; `vps-hostsni-edit.py` can only remove.
+- **VPS HostSNI must never receive LAN names.** Keep the job `lan`-only and VPS-free; LAN-only routes are enforced by the `lan-only` middleware check in the renderer (`render-routes.py`). Adding `public` routes later needs the §6 `gateway-publish` wrapper, which does not exist; `vps-hostsni-edit.py` can only remove.
 - **Unrelated uncommitted change:** the working-tree catalog also flips `k8s-syntax` to `lan` (`catalog.yml:266-274`, backlog D3, `docs/standards/private-service-routes.md` untracked). That change requires removing `k8s-syntax.dungxbuif.com` from the VPS HostSNI list first (`private-service-routes.md:24-25`) and would be applied by the same job; keep it in its own commit and run. `verify:k8s-syntax-production` curls from VM100 (`.gitlab-ci.yml:396-397`), which stays inside `10.10.0.0/24`, so that job keeps working.
 - **CI is red on `main`** (stale artifact + route count pin) since `9ae97e3`; step 1 must land before any publish job can be trusted.
 - **`migration/traefik/dynamic.yml` is invalid YAML** and 9 routers behind; stop calling it the rollback source (`automation/routes/README.md:22-25`, `automation/README.md:75-77`). The pre-publish backup on Pi5 is the rollback.

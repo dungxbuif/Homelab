@@ -60,10 +60,10 @@ rejects it. Do not disable SSL validation for Python/Ansible tasks; plan a
 separate PKI correction if those clients need the API. Provider-generated
 planning and live runner acceptance still remain unverified.
 
-Run through the pinned execution image and Semaphore `tofu-plan` template:
+Run through the pinned execution image in the GitLab CI `tofu-plan` job:
 
 ```bash
-export TF_VAR_proxmox_api_token='provided by Semaphore only'
+export TF_VAR_proxmox_api_token='provided by protected CI variables only'
 export TF_VAR_vm_name='k8s-cp-1'
 # The executor must also inject TF_VAR_state_encryption_passphrase.
 tofu init

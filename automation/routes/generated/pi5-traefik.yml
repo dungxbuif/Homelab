@@ -183,14 +183,6 @@ http:
       service: netbird-dashboard
       tls: *id001
       priority: 1
-    semaphore:
-      rule: Host(`semaphore.dungxbuif.com`)
-      entryPoints:
-      - websecure
-      service: semaphore
-      tls: *id001
-      middlewares:
-      - lan-only
     kubekosh:
       rule: Host(`kubekosh.dungxbuif.com`)
       entryPoints:
@@ -304,10 +296,6 @@ http:
       loadBalancer:
         servers:
         - url: http://tasks.netbird_netbird-dashboard:80
-    semaphore:
-      loadBalancer:
-        servers:
-        - url: http://tasks.semaphore_semaphore:3000
     kubekosh:
       loadBalancer:
         servers:

@@ -38,30 +38,6 @@ class EnrollmentTests(unittest.TestCase):
         self.assertFalse(task['diff'])
         self.assertEqual(task['ansible.builtin.copy']['mode'], '0600')
 
-    def test_release_playbook_requires_task_identity_and_sends_allowlisted_receipt(self):
-        play = yaml.safe_load((ROOT.parent / 'semaphore/playbooks/homepage-release.yml').read_text())[0]
-        tasks = play['tasks']
-        guard = next(t for t in tasks if 'Require Semaphore task identity' in t['name'])
-        assertions = guard['ansible.builtin.assert']['that']
-        self.assertIn('semaphore_vars is mapping', assertions)
-        self.assertIn('semaphore_vars.task_details is mapping', assertions)
-        self.assertIn('semaphore_vars.task_details.id | int > 0', assertions)
-        self.assertIn("lookup('env', 'HOMELAB_MEZON_WEBHOOK_URL') | length > 0", assertions)
-        notify = next(t for t in tasks if t['name'] == 'Send the validated release receipt to Mezon')
-        command = notify['ansible.builtin.command']
-        self.assertEqual(command['argv'][:3], ['python3', 'automation/scripts/notify-homepage-release.py', '--task-id'])
-        self.assertEqual(command['argv'][3], '{{ semaphore_vars.task_details.id }}')
-        self.assertEqual(command['chdir'], '{{ playbook_dir }}/../../..')
-        self.assertEqual(command['stdin'], '{{ homepage_release_report | to_json }}')
-        self.assertEqual(notify['delegate_to'], 'localhost')
-        self.assertEqual(notify['connection'], 'local')
-        self.assertEqual(notify['register'], 'homepage_notification_result')
-        self.assertFalse(notify['changed_when'])
-        self.assertFalse(notify['failed_when'])
-        self.assertTrue(notify['no_log'])
-        require = next(t for t in tasks if t['name'] == 'Require an accepted Mezon release notification')
-        self.assertIn('homepage_notification_result.rc == 0', require['ansible.builtin.assert']['that'])
-
 
 if __name__ == '__main__':
     unittest.main()

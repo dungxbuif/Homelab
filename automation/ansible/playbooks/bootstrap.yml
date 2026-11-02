@@ -14,7 +14,7 @@
         that:
           - automation_apply_baseline | bool or ansible_check_mode | bool
         fail_msg: >-
-          Refusing to mutate hosts. Run a reviewed Semaphore apply with
+          Refusing to mutate hosts. Run a reviewed GitLab CI apply with
           automation_apply_baseline=true, or use Ansible check mode.
   roles:
     - role: base

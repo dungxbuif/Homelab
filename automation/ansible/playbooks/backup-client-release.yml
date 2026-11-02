@@ -86,7 +86,7 @@
           delegate_to: localhost
           when: inventory_hostname == ansible_play_hosts_all[0]
 
-        - name: Write sanitized release evidence for the Semaphore post-check
+        - name: Write sanitized release evidence for the CI post-check
           ansible.builtin.copy:
             content: "{{ client_release_result.stdout | trim }}\n"
             dest: artifacts/backup-client-release.json

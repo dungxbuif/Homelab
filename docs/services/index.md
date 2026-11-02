@@ -15,7 +15,6 @@ Internal docs for platform and third-party services we run but do not develop, p
 - [OpenClaw](/docs/services/openclaw.md) — OpenClaw AI agent gateway (Telegram bot), locally built image as a Swarm service on VM100 at openclaw.dungxbuif.com
 - [relayhub-internals](/docs/services/relayhub-internals.md) — 
 - [relayhub-product-docs](/docs/services/relayhub-product-docs.md) — 
-- [Semaphore](/docs/services/semaphore.md) — Semaphore UI (Ansible runner) on the Pi5 with a remote runner on VM100; retiring in IaC plan P1
 - [Stirling PDF](/docs/services/stirling-pdf.md) — Stirling PDF toolkit, Swarm service on VM100 at stirling.dungxbuif.com
 - [LocalStack](localstack.md) — AWS emulator for SAA-C03 labs, VM100 LAN `10.10.0.31:4566` (lab)
 - [Exam Desk](exam-desk.md) — PSI-like XFCE desktop for CKAD mocks, VM100 LAN (lab)

@@ -111,18 +111,6 @@ services:
     class: registry
     lifecycle: active
     networks: [homelab-net, edge-http-net, proxy_net]
-  - id: semaphore
-    runtime_service: semaphore_semaphore
-    host: pi5
-    class: control_plane
-    lifecycle: active
-    networks: [homelab-control-net]
-  - id: semaphore-executor
-    runtime_service: semaphore-executor_runner
-    host: vm100
-    class: control_plane
-    lifecycle: active
-    networks: [homelab-control-net]
   - id: provisioner
     runtime_service: homelab-provisioner_provisioner
     host: pi5
@@ -402,10 +390,6 @@ routes:
   - id: storage
     service: rustfs
     exposure: public
-    owner: platform
-  - id: semaphore
-    service: semaphore
-    exposure: lan
     owner: platform
   - id: kubekosh
     service: kubekosh

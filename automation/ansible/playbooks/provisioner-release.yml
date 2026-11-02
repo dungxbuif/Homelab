@@ -12,7 +12,7 @@
       ansible.builtin.assert:
         that:
           - provisioner_release_approved | default(false) | bool
-          - semaphore_tasks_idle_verified | default(false) | bool
+          - provisioner_tasks_idle_verified | default(false) | bool
           - ansible_user == 'dungxbuif'
           - >-
             provisioner_image is match('^registry-gitlab[.]dungxbuif[.]com/dungxbuif/homelab-automation/provisioner@sha256:[a-f0-9]{64}$')

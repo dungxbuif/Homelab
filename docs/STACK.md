@@ -17,7 +17,7 @@ Databasus acceptance boundary; older dated records remain rollback history.
 ## Current corrections, 2026-10-21
 
 - Automation source is now reconciled on private GitLab `main` at commit
-  `9ab809d`; main pipeline 267 passed Semaphore validation, execution-environment
+  `9ab809d`; main pipeline 267 passed execution-environment
   validation, automation-ee publication, and provisioner publication. This
   proves the source/CI boundary, not live OpenTofu import or broad app/route
   apply.
@@ -33,10 +33,9 @@ Databasus acceptance boundary; older dated records remain rollback history.
 - Homepage release template 6 is the only enrolled application release path.
   Its dedicated Mezon notification boundary passed live task 56. The generic
   `app-deploy` contract remains design-only.
-- The restricted VM100/Pi5 observers and GitLab CI runner are active. Semaphore
-  project 2 (`Homelab Audit`) now provides a separate owner-only read-only
-  boundary for host and backup audits. OpenTofu VM100 import, broad route/app
-  apply and fine-grained non-admin RBAC remain unverified or unenrolled.
+- The restricted VM100/Pi5 observers and GitLab CI runner are active.
+  OpenTofu VM100 import and broad route/app apply remain unverified or
+  unenrolled.
 - On 2026-10-16, the shared Pi5 Redis container was recreated after a stale
   overlay-network ID caused GitLab HTTP 500 and MyPocket Redis DNS failures.
   Redis data/AOF were retained; GitLab recovered to sign-in 200 and runner
@@ -63,7 +62,7 @@ Databasus acceptance boundary; older dated records remain rollback history.
 routed through the Pi5 LAN edge. It owns PostgreSQL and CouchDB/Couchloom
 payload backups through adapters and the Google Drive SDK; it does not own
 Redis backup, general host configuration, GitLab/RustFS payloads, or the old
-Restic/Semaphore retirement. CloudBeaver is the PostgreSQL tool boundary and
+Restic retirement. CloudBeaver is the PostgreSQL tool boundary and
 Databasus is a separate UI/provider boundary.
 
 The observed deployment, backup receipts, CI pipeline and remaining acceptance
@@ -97,7 +96,7 @@ application readiness.
 | Pi5 production Registry | Pi5 `docker-registry` | `registry.dungxbuif.com` -> `registry:5000` | Production retained; selected public challenge 401 |
 | Pi5 HTTP backends | RustFS, pgAdmin, CouchDB, LibreSpeed | `storage`, `cdn`, `pgadmin`, `couchdb`, `sync-db`, `speed` under `dungxbuif.com` | Deployment inventory; see Pi5 runbook for exact upstreams |
 | KubeKosh LAN training app | VM100 standalone Docker Compose | LAN-only `kubekosh.dungxbuif.com` -> Pi5 Traefik -> `kubekosh:80` | Isolated training application only; not a managed Kubernetes cluster; no VM100 host port and no VPS HostSNI route |
-| Semaphore control plane | Pi5 Swarm `semaphore_semaphore` + `homelab-provisioner_provisioner` | LAN-only `semaphore.dungxbuif.com` -> Pi5 Traefik -> `tasks.semaphore_semaphore:3000`; provisioner stays internal on `homelab-net:8787` | Private DB/user provisioning and backup-catalog enrollment; no host ports; backup scheduling remains owned by VM100 systemd |
+| Provisioner | Pi5 Swarm `homelab-provisioner_provisioner` | Internal on `homelab-net:8787`; no route | Private DB/user provisioning and backup-catalog enrollment; no host ports; backup scheduling remains owned by VM100 systemd |
 | Portainer CE | Pi5 Swarm `portainer_portainer` + global `portainer_agent` | LAN-only `portainer.dungxbuif.com` -> Pi5 Traefik -> `tasks.portainer_portainer:9000` | Server pinned to Pi5; agent covers current Ready Swarm nodes; no published host ports |
 
 ### Automation control plane| DB-management | VM110 Swarm worker `db-management` stack; Pi5 manager/data/edge | `db-management.dungxbuif.com`, `cloudbeaver.dungxbuif.com`, `databasus.dungxbuif.com` via Pi5 LAN routing | API/worker/web, CloudBeaver and Databasus observed 1/1; backup path has fresh Drive evidence; protected release, isolated restore and Databasus provider gates remain open |
@@ -109,18 +108,16 @@ repository. This vault records topology, runtime evidence, deployment
 receipts, resource limits, and rollback notes; do not add a parallel Ansible,
 OpenTofu, CI, or service implementation here.
 
-The active operator boundary is the private Semaphore UI. Its versioned
-resource and template contract is in
-[`automation/semaphore/`](../automation/semaphore/). Host audits, Ansible
-check mode, and OpenTofu plans are non-mutating. Host/app changes, route
-publication, rollback, and OpenTofu apply require a reviewed artifact and
-`Manager` approval. Semaphore has no Docker socket mount and no public route.
+The active operator boundary is the GitLab CI job on the protected VM100
+runner (`homelab-vm100-deploy`). Host audits, Ansible check mode, and OpenTofu
+plans are non-mutating. Host/app changes, route publication, rollback, and
+OpenTofu apply require a reviewed artifact and a protected, manual job.
 
 The job executor is the pinned image described in
 [`automation/execution-environment/`](../automation/execution-environment/).
 Jobs resolve it by registry digest via `AUTOMATION_EE_IMAGE_DIGEST`; no
 production template may use `latest` or a free-form image tag. The existing
-systemd backup runner remains the owner of backup schedules, so Semaphore does
+systemd backup runner remains the owner of backup schedules, so CI jobs do
 not duplicate or reschedule backup jobs.
 
 ## Network and Ingress
@@ -230,10 +227,9 @@ without auditing those consumers.
   administration and network segmentation. The backup design and post-check
   contract are documented in [the backup runbook](./runbooks/backup-restore.md),
   and the scheduler is now active on VM100 with class-specific success markers
-  and remote snapshots. The combined health gate passed through Semaphore task
-  57; restore acceptance is recorded in the dated restore evidence. Semaphore's private control
-  plane is documented in [the deployment record](./deployments/semaphore-backup-ui-2026-10-04.md)
-  and the [runtime inventory](./deployments/runtime-inventory-2026-10-13.md);
+  and remote snapshots. The combined health gate passed on 2026-10-15;
+  restore acceptance is recorded in the dated restore evidence. The private
+  provisioner is documented in the [runtime inventory](./deployments/runtime-inventory-2026-10-13.md);
   it provisions databases/users and enrolls them in the catalog, but remains
   separate from the backup scheduler.
 - Lab-only: KubeKosh, if retained, is a single isolated training application

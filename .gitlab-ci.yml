@@ -11,7 +11,6 @@ workflow:
 variables:
   EE_IMAGE: '$CI_REGISTRY_IMAGE/automation-ee'
   EE_TAG: '$CI_COMMIT_SHA'
-  SEMAPHORE_RUNNER_IMAGE: '$CI_REGISTRY_IMAGE/semaphore-runner'
   DOCKER_TLS_CERTDIR: '/certs'
   DOCKER_HOST: 'tcp://docker:2376'
   DOCKER_DRIVER: overlay2
@@ -28,17 +27,6 @@ variables:
   before_script:
     - docker info
 
-validate:semaphore-bootstrap:
-  extends: .docker-job
-  stage: validate
-  rules:
-    - if: '$EXPERIMENTAL_EE_ONLY == "true"'
-      when: never
-    - if: '$CI_COMMIT_BRANCH'
-    - if: '$CI_COMMIT_TAG'
-  script:
-    - docker run --rm --volume "$CI_PROJECT_DIR:/workspace:ro" --workdir /workspace node:24.0.2-alpine sh -c 'node --test automation/semaphore/tests/*.test.mjs'
-
 validate:automation-ee:
   extends: .docker-job
   stage: validate
@@ -52,20 +40,19 @@ validate:automation-ee:
     - docker run --rm "$EE_IMAGE:$EE_TAG"
     - docker run --rm --volume "$CI_PROJECT_DIR:/workspace:ro" --entrypoint sh "$EE_IMAGE:$EE_TAG" -c 'python -c "import pathlib, yaml; root=pathlib.Path(\"/workspace\"); files=[root/\".gitlab-ci.yml\"]+list((root/\"automation\").rglob(\"*.yml\"))+list((root/\"automation\").rglob(\"*.yaml\")); [list(yaml.safe_load_all(p.read_text())) for p in files]"'
     - docker run --rm --volume "$CI_PROJECT_DIR:/workspace:ro" --entrypoint sh "$EE_IMAGE:$EE_TAG" -c 'find /workspace/automation /workspace/backup -name "*.sh" -type f -print0 | xargs -0 -r shellcheck --severity=error'
-    - docker run --rm --env ANSIBLE_CONFIG=/workspace/automation/ansible/ansible.cfg --volume "$CI_PROJECT_DIR:/workspace:ro" --entrypoint sh "$EE_IMAGE:$EE_TAG" -c 'ansible-lint /workspace/automation/ansible /workspace/automation/semaphore/playbooks'
+    - docker run --rm --env ANSIBLE_CONFIG=/workspace/automation/ansible/ansible.cfg --volume "$CI_PROJECT_DIR:/workspace:ro" --entrypoint sh "$EE_IMAGE:$EE_TAG" -c 'ansible-lint /workspace/automation/ansible'
     # Tests are discovered, not listed: add test_*.py / test_*.sh / test-*.sh / test_*.rb files
     # under the directories below and they run automatically. Every runner executes all tests
-    # and the job fails if any failed. test-runner-image.sh (needs a built runner image) runs in
-    # build:semaphore-runner-candidate; execution-environment/tests/test-toolchain.sh is the image
+    # and the job fails if any failed. execution-environment/tests/test-toolchain.sh is the image
     # entrypoint run above.
     - |
       docker run --rm --env ANSIBLE_CONFIG=/workspace/automation/ansible/ansible.cfg --volume "$CI_PROJECT_DIR:/workspace:ro" --workdir /workspace --entrypoint sh "$EE_IMAGE:$EE_TAG" -c '
         rc=0
-        for dir in automation/tests automation/ansible/tests automation/semaphore/tests backup/tests automation/tofu/proxmox/tests; do
+        for dir in automation/tests automation/ansible/tests backup/tests automation/tofu/proxmox/tests; do
           echo "== python unittest discover $dir"
           python -m unittest discover -s "$dir" -p "test_*.py" || rc=1
         done
-        for file in $(find automation backup -type f \( -name "test_*.sh" -o -name "test-*.sh" \) -not -path "automation/execution-environment/*" -not -name test-runner-image.sh | sort); do
+        for file in $(find automation backup -type f \( -name "test_*.sh" -o -name "test-*.sh" \) -not -path "automation/execution-environment/*" | sort); do
           echo "== bash $file"
           bash "$file" || rc=1
         done
@@ -101,14 +88,12 @@ validate:experimental-ee:
   script:
     - test-toolchain --run
     - find automation backup -name '*.sh' -type f -print0 | xargs -0 -r shellcheck --severity=error
-    - ansible-lint automation/ansible automation/semaphore/playbooks
+    - ansible-lint automation/ansible
     - python -m unittest discover -s automation/tests -p 'test_*.py'
     - python -m unittest discover -s automation/ansible/tests -p 'test_*.py'
-    - python -m unittest discover -s automation/semaphore/tests -p 'test_*.py'
     - python -m unittest discover -s backup/tests -p 'test_*.py'
     - python -m unittest discover -s automation/tofu/proxmox/tests -p 'test_*.py'
     - ruby automation/ansible/tests/test-inventory-contract.rb
-    - ruby automation/semaphore/tests/test-template-contract.rb
     - bash backup/tests/test_upload_manifest.sh
     - bash backup/tests/test_restic_contract.sh
     - bash automation/scripts/validate-proxmox-module.sh
@@ -124,7 +109,6 @@ build:automation-ee:
       - security-reports/
   needs:
     - validate:automation-ee
-    - validate:semaphore-bootstrap
   rules:
     - if: '$EXPERIMENTAL_EE_ONLY == "true"'
       when: never
@@ -137,28 +121,6 @@ build:automation-ee:
     - docker push "$EE_IMAGE:$EE_TAG"
     - docker image inspect "$EE_IMAGE:$EE_TAG" --format 'published={{index .RepoDigests 0}}'
 
-build:semaphore-runner-candidate:
-  extends: .docker-job
-  stage: build
-  artifacts:
-    when: always
-    expire_in: 14 days
-    paths:
-      - security-reports/
-  needs:
-    - validate:automation-ee
-    - validate:semaphore-bootstrap
-  rules:
-    - if: '$BUILD_SEMAPHORE_RUNNER_CANDIDATE == "true"'
-    - when: never
-  script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" --username "$CI_REGISTRY_USER" --password-stdin
-    - docker build --build-arg AUTOMATION_EE_IMAGE="$EE_IMAGE:$EE_TAG" --file automation/semaphore/runner/Containerfile --tag "$SEMAPHORE_RUNNER_IMAGE:$EE_TAG" automation/semaphore/runner
-    - sh automation/semaphore/tests/test-runner-image.sh "$SEMAPHORE_RUNNER_IMAGE:$EE_TAG"
-    - sh automation/scripts/scan-image.sh "$SEMAPHORE_RUNNER_IMAGE:$EE_TAG" semaphore-runner
-    - docker push "$SEMAPHORE_RUNNER_IMAGE:$EE_TAG"
-    - docker image inspect "$SEMAPHORE_RUNNER_IMAGE:$EE_TAG" --format 'published={{index .RepoDigests 0}}'
-
 build:provisioner:
   extends: .docker-job
   stage: build
@@ -169,7 +131,6 @@ build:provisioner:
       - security-reports/
   needs:
     - validate:automation-ee
-    - validate:semaphore-bootstrap
   rules:
     - if: '$EXPERIMENTAL_EE_ONLY == "true"'
       when: never

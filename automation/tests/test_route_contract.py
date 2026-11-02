@@ -41,11 +41,10 @@ class RouteContractTest(unittest.TestCase):
     def test_current_router_set_and_observed_tunnel_are_present(self):
         catalog = render_routes.load_catalog(CATALOG)
         routes = {route['id']: route for route in catalog['routes']}
-        self.assertEqual(len(routes), 26)
+        self.assertEqual(len(routes), 25)
         self.assertNotIn('llm', routes)
         self.assertEqual(routes['portainer']['exposure'], 'lan')
-        for route in ('semaphore', 'kubekosh'):
-            self.assertEqual(routes[route]['exposure'], 'lan')
+        self.assertEqual(routes['kubekosh']['exposure'], 'lan')
         self.assertEqual(routes['k8s-syntax']['backend']['url'], 'http://tasks.k8s-syntax:80')
         self.assertEqual(routes['whiteboard']['backend']['url'], 'http://whiteboard-frontend:80')
         self.assertIn('PathPrefix(`/obsidian_vault`)', routes['sync-db']['rule'])
@@ -84,17 +83,13 @@ class RouteContractTest(unittest.TestCase):
         router = render_routes.render(catalog)['http']['routers']['homepage']
         self.assertIn('netbird-only', router['middlewares'])
 
-    def test_invalid_private_policies_and_public_semaphore_are_rejected(self):
+    def test_invalid_private_policies_are_rejected(self):
         for value in [[], ['0.0.0.0/0'], ['::/0'], ['1.2.3.0/24'], ['bad-cidr'], [167772160]]:
             with self.subTest(value=value):
                 catalog = render_routes.load_catalog(CATALOG)
                 catalog['middlewares']['lan-only'] = {'ipAllowList': {'sourceRange': value}}
                 with self.assertRaises(ValueError):
                     render_routes.render(catalog)
-        catalog = render_routes.load_catalog(CATALOG)
-        next(r for r in catalog['routes'] if r['id'] == 'semaphore')['exposure'] = 'public'
-        with self.assertRaises(ValueError):
-            render_routes.render(catalog)
 
     def test_malformed_allowlist_fails_with_validation_error(self):
         for value in [None, [], 'bad']:
@@ -113,14 +108,14 @@ class RouteContractTest(unittest.TestCase):
     def test_private_gate_cannot_trust_route_rewritten_forwarded_headers(self):
         catalog = render_routes.load_catalog(CATALOG)
         catalog['middlewares']['rewrite-client'] = {'headers': {'customRequestHeaders': {'X-Forwarded-For': '10.10.0.1'}}}
-        route = next(r for r in catalog['routes'] if r['id'] == 'semaphore')
+        route = next(r for r in catalog['routes'] if r['id'] == 'kubekosh')
         route['middlewares'] = ['rewrite-client']
         catalog['middlewares']['lan-only']['ipAllowList']['ipStrategy'] = {'depth': 1}
         with self.assertRaises(ValueError):
             render_routes.render(catalog)
         del catalog['middlewares']['lan-only']['ipAllowList']['ipStrategy']
         rendered = render_routes.render(catalog)
-        self.assertEqual(rendered['http']['routers']['semaphore']['middlewares'], ['lan-only', 'rewrite-client'])
+        self.assertEqual(rendered['http']['routers']['kubekosh']['middlewares'], ['lan-only', 'rewrite-client'])
 
     def test_private_middleware_cannot_combine_other_behaviors(self):
         catalog = render_routes.load_catalog(CATALOG)

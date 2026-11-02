@@ -13,85 +13,63 @@ The full flow below is still a target, but seven live production templates and
 three isolated audit templates now exist. GitLab CI/registry publication,
 restricted Pi5/VM100 observers, backup health, a fixed-digest Homepage release,
 and the Homepage Mezon deployment notification boundary are installed. VM100
-OpenTofu has a tested, read-only provider preflight and a versioned Semaphore
+OpenTofu has a tested, read-only provider preflight and a versioned CI
 source contract, but no live state import/apply environment is enrolled yet.
 General route/app apply and full RBAC remain incomplete.
 Do not execute arbitrary declarative apply templates as though they were enrolled.
-The production project still has one owner membership. Project 2
-(`Homelab Audit`) is owner-only and read-only; it proves a project boundary,
-not separate Viewer/Task Runner/Manager permissions. Backup health reports
+Backup health reports
 state and markers; it does not independently restore Drive payloads.
 
-Do not grant `task_runner` in this mixed project merely to allow audits: that
-built-in role can run its mutating templates too. The separate audit project
-is live, but its denial-test requirements and a real non-admin identity remain
-open in the [RBAC boundary review](../research/semaphore-rbac-boundary-2026-10-15.md).
-No fine-grained authorization has been enabled by this document.
+## Live jobs vs design specs, 2026-10-19
 
-## Live templates vs design specs, 2026-10-19
-
-Only these are real Semaphore templates, created by `automation/semaphore/bootstrap-*.mjs`:
-`db-provision`, `host-audit` (VM100/Pi5 observers), `backup-health`,
-`homepage-release` and `backup-client-release`. Everything else that was in
-`automation/semaphore/templates/` (`ansible-check`, `ansible-apply`, `tofu-plan`,
-`tofu-apply-approved`, `route-publish`, `backup-audit`, `app-deploy`, `rollback`)
-was a design-only contract that Semaphore Community never consumes, and has moved
-to `automation/semaphore/specs/`. Semaphore Community cannot enforce the approval
-gates, per-template roles or per-template images those specs describe, and
-`app-deploy`/`rollback` reference executor scripts that do not exist. Treat the
-specs as documentation; run apply-type changes through reviewed CI/CLI procedures.
-`templates/host-audit.yaml` is still a generic design-only record
-(`availability: design_only`) and is not the live observer template.
+The live jobs are `db-provision`, `host-audit` (VM100/Pi5 observers),
+`backup-health`, `homepage-release` and `backup-client-release`, run as GitLab
+CI jobs on the protected VM100 runner (`homelab-vm100-deploy`). The former
+design-only contracts (`ansible-check`, `ansible-apply`, `tofu-plan`,
+`tofu-apply-approved`, `route-publish`, `backup-audit`, `app-deploy`,
+`rollback`) were never enforced and have been removed; run apply-type changes
+through reviewed CI/CLI procedures.
 
 CI discovers tests rather than listing them: `validate:automation-ee` runs
 `python -m unittest discover` over the test directories plus every
 `test_*.sh`/`test-*.sh`/`test_*.rb`/`test-*.rb` it finds. One-off repair and
 upgrade playbooks live in `automation/ansible/playbooks/archive/`.
 
-## What you can run in the UI
+## What you can run
 
-Open [Semaphore project 1](https://semaphore.dungxbuif.com/project/1/templates)
-from your approved LAN/NetBird access path. Select the exact template below,
-start a task and inspect its output. Keep the task ID when reporting an issue.
+Run the exact job below from GitLab CI on the protected VM100 runner
+(`homelab-vm100-deploy`) or as a reviewed local step, and inspect its output.
+Keep the job ID when reporting an issue.
 
-| Template | Purpose and boundary |
+| Job | Purpose and boundary |
 | --- | --- |
-| [1: Provision database and application owner](https://semaphore.dungxbuif.com/project/1/templates/1) | Creates a DB and owner, generates its secret and enrolls it in the backup catalog; this changes state. Follow the DB provisioning runbook. |
-| [2: Verify GitLab source and control connectivity](https://semaphore.dungxbuif.com/project/1/templates/2) | Checks the source/control path, not every app or backup. |
-| [3: Check backup health (read only)](https://semaphore.dungxbuif.com/project/1/templates/3) | Checks backup state; it does not start a backup, retention or restore. |
-| [4: Inspect VM100 runtime (read only)](https://semaphore.dungxbuif.com/project/1/templates/4) | Collects rootful Docker, networks, listeners and resource observations. |
-| [5: Inspect Pi5 runtime (read only)](https://semaphore.dungxbuif.com/project/1/templates/5) | The equivalent Pi5 observation. |
-| [6: Release approved Homepage](https://semaphore.dungxbuif.com/project/1/templates/6) | Applies only the exact root-approved Homepage digest. It is not a generic deploy form or arbitrary-image input. |
-| [7: Release backup client (Pi5)](https://semaphore.dungxbuif.com/project/1/templates/7) | Installs the reviewed five-file backup runtime bundle under the Pi5 backup lock. It is Pi5-only, requires explicit release approval, and is not an application deployer. |
+| Provision database and application owner | Creates a DB and owner, generates its secret and enrolls it in the backup catalog; this changes state. Follow the DB provisioning runbook. |
+| Verify GitLab source and control connectivity | Checks the source/control path, not every app or backup. |
+| Check backup health (read only) | Checks backup state; it does not start a backup, retention or restore. |
+| Inspect VM100 runtime (read only) | Collects rootful Docker, networks, listeners and resource observations. |
+| Inspect Pi5 runtime (read only) | The equivalent Pi5 observation. |
+| Release approved Homepage | Applies only the exact root-approved Homepage digest. It is not a generic deploy form or arbitrary-image input. |
+| Release backup client (Pi5) | Installs the reviewed five-file backup runtime bundle under the Pi5 backup lock. It is Pi5-only, requires explicit release approval, and is not an application deployer. |
 
-The source control-plane contract for template 7 is
-`automation/semaphore/templates/backup-client-release.yaml`. It deliberately
+The backup-client release deliberately
 accepts no service name, image digest, route, or arbitrary path: the only
 mutation is the reviewed five-file backup-client release on Pi5, and the live
 job remains Manager/approval-gated.
 
-Templates 3/4/5 require no application passwords or survey values. A successful
+The backup health and host audit jobs require no application passwords or job variables. A successful
 host audit means its declared collection completed, not that every application
-works. Project 2 tasks 67/68/69 are the latest successful VM100, Pi5 and backup
-health checkpoint. Rootless CI,
+works. Rootless CI,
 VPS and Mac are not included by those host observers. A failed audit must be
 investigated rather than rerun until a green result conceals missing coverage.
 
-The generic source template `host-audit` is intentionally `design_only`: it
-uses the production transport inventory, while the restricted observer
-playbook requires a per-host dynamic inventory and a forced `host-audit`
-command. The enrolled VM100/Pi5 observer templates created by
-`bootstrap-host-audit.mjs` are the authoritative audit path; do not re-enable
-the generic template without reconciling that inventory and evidence contract.
-
-Backup schedules remain systemd timers on VM100. Adding a DB through template
-1 enrolls it for the next database run; it does not start an immediate upload.
+Backup schedules remain systemd timers on VM100. Adding a DB through
+`db-provision` enrolls it for the next database run; it does not start an immediate upload.
 The guarded retention scheduler is installed. The newly enrolled dedicated
 RelayHub instance has a successful native VM100 backup and remote snapshot
 post-check; remote Drive restore acceptance remains a separate bounded gate.
-Homepage template 6 sends its validated receipt through a dedicated secret
-Variable Group; task 56 is the live notification acceptance record.
-Backup-client template 7 completed live task 65. The Pi5 canonical database
+The Homepage release sends its validated receipt through a dedicated secret
+variable; task 56 is the live notification acceptance record.
+The backup-client release completed live task 65. The Pi5 canonical database
 payload verifier then passed its full local source-run check for 29 artifacts
 and 6,915,289,967 bytes. The separate targeted remote PostgreSQL rehearsal
 passed, while full remote restore acceptance remains open. Follow-up task 66
@@ -99,14 +77,14 @@ ran the source-backed contract, produced the sanitized
 `artifacts/backup-client-release.json` post-check artifact, and returned an
 idempotent empty change set.
 
-The target normal change path is GitLab change -> Semaphore check/plan -> approved
+The target normal change path is GitLab change -> CI check/plan -> approved
 apply -> post-check -> sanitized Mezon notice. An agent does not open a host
 shell, receive a general host key, mount the Docker socket, or receive a
 database credential.
 
 ## Break-glass workstation recovery
 
-Use this only when Semaphore and the approved automation path cannot operate.
+Use this only when the approved automation path cannot operate.
 It is an operator recovery path, not a replacement for the read-only observer
 or a general agent SSH channel. Never put a private key, password, setup key or
 API token in this runbook, Git, a command line, or a remote URL.
@@ -130,12 +108,12 @@ API token in this runbook, Git, a command line, or a remote URL.
 4. Start with an identity-only, read-only command through the configured
    aliases (`pi`, `vm100`, or `gateway`). Record the host, UTC time, reason,
    command, and output in a private incident note. Do not open a shell if a
-   fixed observer or Semaphore task can answer the question.
+   fixed observer or CI job can answer the question.
 5. For an approved mutation, take the relevant backup/config snapshot first,
    execute one bounded command, and run the application, route and backup
    post-checks. Keep the rollback path and evidence with the incident note.
 6. Revoke or close the temporary operator access and return to the normal
-   GitLab -> Semaphore workflow. A break-glass session is not evidence that
+   GitLab CI workflow. A break-glass session is not evidence that
    general agent SSH should be enabled.
 
 ## Read-only checks
@@ -150,7 +128,7 @@ ansible-playbook automation/ansible/playbooks/backup-audit.yml --syntax-check
 ```
 
 The declarative audit returns `status: not_verified`, reports the active policy and marks live transport,
-resources, and backup observations as `not_run` until Semaphore executes the
+resources, and backup observations as `not_run` until the CI runner executes the
 host audit with its restricted credential. This prevents a local Git checkout
 from being mistaken for proof of live health.
 
@@ -170,17 +148,15 @@ The runtime audit and deploy-verification scripts use `python3` from the
 execution environment by default. Local contract tests may set `PYTHON_BIN` to
 the test interpreter so the same pinned dependency set is used; jobs must not
 install Python packages at runtime on production runners.
-Pi5 and VM100 now have restricted controller credentials and live Semaphore
-templates. Bootstrap administration is still used for unenrolled operations;
+Pi5 and VM100 now have restricted controller credentials and live CI
+jobs. Bootstrap administration is still used for unenrolled operations;
 general agent SSH has not been removed. Complete route/backup/remote-host
-collection remains pending. Project 2 was bootstrapped by
-`automation/semaphore/bootstrap-audit-project.mjs`; rerunning it must remain
-idempotent and must abort on resource drift rather than delete or repair it.
+collection remains pending.
 
 ## Change gates
 
 1. Edit the catalog or playbook in Git and run CI lint/policy tests.
-2. Run the live host-audit templates (4/5), then the Ansible check or OpenTofu plan
+2. Run the live host-audit jobs, then the Ansible check or OpenTofu plan
    as a reviewed local/CI step (`ansible-check` and `tofu-plan` are specs, see below).
 3. For OpenTofu, use the controlled environment contract: `vm_name` is an
    explicit input and the executor must inject the Proxmox token, state
@@ -189,8 +165,7 @@ idempotent and must abort on resource drift rather than delete or repair it.
    zero-destroy; carry the plan ID and binary hash into the approval. The
    approved apply refuses to run when either value or any saved plan view does
    not match the bundle. Application changes must use an immutable image digest.
-4. The target policy requires a Manager to approve mutating templates; that
-   separated role flow is not deployed yet. Route publication needs LAN and
+4. Mutating jobs are protected and manual. Route publication needs LAN and
    public smoke checks; application changes need a health check and rollback
    reference.
 5. Keep the task ID, commit, previous image/route hash, and post-check artifact
@@ -200,7 +175,7 @@ idempotent and must abort on resource drift rather than delete or repair it.
 
 ### Image security before publication
 
-New automation builds run a pinned Trivy scan before pushing each EE, runner or
+New automation builds run a pinned Trivy scan before pushing each EE or
 arm64 provisioner image. Open the build job's `security-reports/` artifact to
 inspect HIGH/CRITICAL findings. Reports are retained for 14 days, including
 failed jobs. Scanner errors and end-of-life OS also fail the gate; a failed

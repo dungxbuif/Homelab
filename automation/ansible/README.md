@@ -14,12 +14,12 @@ one class at a time.
 
 - `playbooks/audit.yml` is read-only and may run without an apply approval.
 - `playbooks/bootstrap.yml` fails unless `automation_apply_baseline=true` is
-  explicitly supplied by an approved Semaphore job.
+  explicitly supplied by an approved GitLab CI job.
 - Docker, Swarm membership, SSH, logging, and swap roles are disabled by
   default through `automation_manage_*` flags.
 - The inventory contains transport addresses only. Application endpoints,
-  passwords, API tokens, and SSH keys come from Semaphore credentials or the
-  approved secret broker.
+  passwords, API tokens, and SSH keys come from protected GitLab CI variables
+  or the approved secret broker.
 - The forced-command backup key remains separate from the `automation` user.
 - Inventory variables live beside `hosts.yml` in `group_vars/`, with filenames
   matching actual inventory groups. Default privilege escalation is disabled.

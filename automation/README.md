@@ -1,7 +1,8 @@
 # Homelab Automation
 
 This directory is the active automation boundary for the homelab. It is
-Git-backed and executed through the private Semaphore control plane.
+Git-backed and executed through GitLab CI on the protected VM100 runner
+(`homelab-vm100-deploy`).
 
 ## Source of truth
 
@@ -23,8 +24,8 @@ KubeKosh, if present, is not a Kubernetes cluster managed by this repository.
 
 ## Operating rule
 
-An agent proposes a Git change or starts an approved Semaphore job. The
-controlled runner performs Ansible/OpenTofu work with a restricted automation
+An agent proposes a Git change; an approved GitLab CI job on the protected
+VM100 runner (`homelab-vm100-deploy`) performs Ansible/OpenTofu work with a restricted automation
 credential, then runs post-checks and sends a sanitized status. Agents do not
 receive general host SSH keys, Docker socket access, or database credentials.
 
@@ -70,7 +71,7 @@ The read-only runtime and drift contracts are in
 [`policies/approvals.yml`](./policies/approvals.yml). The operator workflow is
 documented in [automation operations](../docs/runbooks/automation-operations.md).
 
-After exporting fresh private Semaphore artifacts for `pi5` and `vm100`,
+After exporting fresh private host-audit artifacts for `pi5` and `vm100`,
 `scripts/collect-runtime-evidence.py` can aggregate them into a single,
 machine-readable report:
 

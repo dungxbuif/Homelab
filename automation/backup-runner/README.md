@@ -20,7 +20,7 @@ without exporting or pruning. `run-retention.sh` is separate and prunes only aft
 repository checks, using the Pi class-specific restic repositories.
 
 Required runtime environment is secret-free in the repository and must be
-provided by Semaphore/Docker secrets:
+provided by Docker secrets:
 
 ```text
 RESTIC_PASSWORD_FILE

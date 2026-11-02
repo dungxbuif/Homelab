@@ -1,13 +1,13 @@
 # Homelab Provisioner
 
 `homelab-provisioner` is a private Swarm service that provides the narrow
-privileged boundary between Semaphore and the Pi5 data services.
+privileged boundary between the CI apply path and the Pi5 data services.
 
 ## Security boundary
 
-- Semaphore does not receive `/var/run/docker.sock`.
+- CI jobs do not receive `/var/run/docker.sock`.
 - The provisioner has no published port. It currently uses `homelab-control-net`
-  for Semaphore and retains `homelab-net` for legacy connectivity pending audit.
+  for the control path and retains `homelab-net` for legacy connectivity pending audit.
 - The API accepts only the fixed database request schema. Inline passwords,
   arbitrary SQL, arbitrary CouchDB request bodies, and secret values are
   rejected.
@@ -29,7 +29,7 @@ this does not provide rollback across Docker, PostgreSQL and CouchDB.
 
 The 2026-10-15 release record confirms this behavior was deployed by immutable
 digest, with live 401/409/422 probes and PostgreSQL/CouchDB create/replay/cleanup
-acceptance through Semaphore. Do not use the old `20261005` tag as current state.
+acceptance through the automation control plane. Do not use the old `20261005` tag as current state.
 See [release evidence](../../docs/deployments/provisioner-concurrency-2026-10-15.md).
 
 The deployed security release uses digest-pinned Docker CLI 29.9.0 and removes
@@ -54,8 +54,8 @@ docker secret create homelab_provisioner_token - < /path/to/private/token
 docker stack deploy -c automation/provisioner/stack.yml homelab-provisioner
 ```
 
-The secret must be created only once. Never put its value in Git, Semaphore
-survey variables, or a job argument. The stack must remain portless.
+The secret must be created only once. Never put its value in Git, CI
+variables, or a job argument. The stack must remain portless.
 
 The local command above is for isolated development only. Production release
 uses GitLab `build:provisioner`, which tests AMD64 and publishes ARM64 under
@@ -77,5 +77,5 @@ curl -fsS -X POST http://homelab-provisioner_provisioner:8787/v1/provision \
   --data @backup/provision-request.example.yaml
 ```
 
-The example request is staging-only. The real Semaphore template passes the
-request fields as survey values and never accepts a password field.
+The example request is staging-only. The real provisioning job passes the
+request fields as job variables and never accepts a password field.

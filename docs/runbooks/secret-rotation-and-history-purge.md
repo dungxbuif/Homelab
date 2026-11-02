@@ -2,7 +2,7 @@
 
 Scope: credentials that were committed to this repository (also mirrored to a public GitHub remote, `origin`). Rotation comes first: purging history does not un-leak anything that was already cloned, forked, or cached. Treat every value below as compromised until rotated.
 
-Rules: never paste secret values into chat, tickets, logs, or commit messages. Load new values from the password manager or Semaphore secret store into files outside the repo (`~/.config/homelab/*`, mode 0600).
+Rules: never paste secret values into chat, tickets, logs, or commit messages. Load new values from the password manager or protected CI variables into files outside the repo (`~/.config/homelab/*`, mode 0600).
 
 ## 1. Rotation checklist (in order)
 

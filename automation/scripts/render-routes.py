@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import ipaddress
 import json
-import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -76,12 +75,6 @@ def validate_catalog(data: dict) -> None:
         backend = route.get("backend") or {}
         kind = backend.get("kind")
         url = backend.get("url", "")
-        if exposure == 'public' and (
-            route_id == 'semaphore'
-            or 'semaphore.dungxbuif.com' in route['hostnames']
-            or re.search(r'(^|[._-])semaphore([._-]|$)', urlparse(url).hostname or '')
-        ):
-            fail('Semaphore must remain private')
         if exposure in {'lan', 'netbird'}:
             middleware = 'lan-only' if exposure == 'lan' else 'netbird-only'
             definition = middlewares.get(middleware, {})

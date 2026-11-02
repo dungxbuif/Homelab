@@ -10,7 +10,7 @@ Latest live reconciliation: [Homelab Runtime Verification — 2026-10-26](./docs
 ## Operational Code Ownership
 
 This vault is the operational documentation and evidence surface. When a task
-requires code, deployment manifests, OpenTofu, Ansible, CI/Semaphore changes,
+requires code, deployment manifests, OpenTofu, Ansible, CI changes,
 or other runtime automation, first look in the separate `homelab-ops`
 repository and make the code change there. Do not create a second implementation
 inside this vault. The canonical checkout is `/home/dungxbuif/workspace/homelab-ops`;

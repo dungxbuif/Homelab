@@ -14,7 +14,7 @@ by accident.
 | Production data | Remains on Pi5 |
 
 The first run is import-only. Inject the API token, state encryption key and
-public SSH key from Semaphore/1Password; never commit a tfvars file or private
+public SSH key from protected CI variables/1Password; never commit a tfvars file or private
 key. The first plan must show only the import and no mutation. `prevent_destroy`
 is intentional. Scheduler cutover is separate and keeps VM100 as rollback until
 remote post-check and restore acceptance pass.

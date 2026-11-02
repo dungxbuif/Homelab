@@ -10,7 +10,7 @@
       ansible.builtin.assert:
         that:
           - provisioner_safety_repair_approved | default(false) | bool
-          - semaphore_tasks_idle_verified | default(false) | bool
+          - provisioner_tasks_idle_verified | default(false) | bool
           - ansible_user == 'dungxbuif'
 
     - name: Read live module checksum

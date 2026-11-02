@@ -53,13 +53,13 @@ The active module is
 [`automation/tofu/proxmox/`](../automation/tofu/proxmox/). It models only the
 existing VM ID `100` and uses an explicit import block. The module has
 `prevent_destroy = true`; it does not contain VM IDs `101`/`102`, Kubernetes
-nodes, kube-vip, or a cluster target. The first Semaphore plan must be
+nodes, kube-vip, or a cluster target. The first CI plan must be
 import-only or a reviewed zero-destroy delta before any sizing change.
 
 The current import backend is a private local state path on the controlled
 runner. A RustFS state backend is a later change and requires bucket
 versioning, credentials, locking, and restore verification first. Proxmox API
-tokens are supplied by Semaphore variables and never stored in Git.
+tokens are supplied by protected CI variables and never stored in Git.
 
 ## Optional Practice Lab
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aggregate private Semaphore host-audit artifacts without making changes."""
+"""Aggregate private host-audit artifacts without making changes."""
 
 from __future__ import annotations
 

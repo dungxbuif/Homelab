@@ -12,9 +12,10 @@ The deploy verifier rejects tags, unknown services, non-boolean readiness,
 missing release-template IDs, missing rollback references and published ports.
 It is a metadata preflight, not proof that a template still exists or permission
 to run it. Authorization, exact digest enforcement and rollout verification
-remain responsibilities of the enrolled release helper and Semaphore.
+remain responsibilities of the enrolled release helper and the GitLab CI
+apply job.
 
 Observed services without a verified immutable digest remain in the catalog as
 `deployable: false`; they must be reconciled from the registry before a
-Semaphore apply can use them. This prevents a deployment job from silently
+CI apply can use them. This prevents a deployment job from silently
 turning a mutable `latest` or `stable` tag into production state.

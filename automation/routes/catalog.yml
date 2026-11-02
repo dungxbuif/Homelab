@@ -252,15 +252,6 @@ routes:
       url: http://tasks.netbird_netbird-dashboard:80
     health_path: /
     rollback_version: current
-  - id: semaphore
-    hostnames: [semaphore.dungxbuif.com]
-    exposure: lan
-    owner: platform
-    backend:
-      kind: service_dns
-      url: http://tasks.semaphore_semaphore:3000
-    health_path: /
-    rollback_version: current
   - id: kubekosh
     hostnames: [kubekosh.dungxbuif.com]
     exposure: lan

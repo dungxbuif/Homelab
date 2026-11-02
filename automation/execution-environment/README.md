@@ -1,7 +1,7 @@
 # Homelab automation execution environment
 
-This is the single pinned toolchain for infrastructure jobs. Semaphore and
-GitLab CI should use the image built from `Containerfile` with the immutable
+This is the single pinned toolchain for infrastructure jobs. GitLab CI
+should use the image built from `Containerfile` with the immutable
 `$CI_COMMIT_SHA` tag and the digest returned after push. A mutable tag is not a
 production executor reference.
 
@@ -16,7 +16,7 @@ Python and Galaxy dependencies are installed when building the image. The EE
 candidate removes pip afterward to avoid shipping its vulnerable bundled
 libraries. Jobs requiring additional Python packages must update the reviewed
 requirements and rebuild the image, not install packages at runtime. This
-candidate has not replaced the live Semaphore runner and still requires the
+candidate has not replaced the live executor image and still requires the
 unchanged security and compatibility gates.
 
 Build locally when Docker is available:
@@ -57,7 +57,7 @@ the source tree only when validating source-file contracts. CI explicitly loads
 the repository Ansible config and tests inventory resolution inside the image.
 
 On 2026-10-14 the local arm64 image passed its runtime check and Ansible lint;
-registry publication, amd64 validation and live Semaphore execution remain
+registry publication, amd64 validation and live runner execution remain
 separate pending gates. Do not use the local image ID as a registry digest.
 
 `ansible-builder.yml` is kept as the reproducible Ansible Builder definition

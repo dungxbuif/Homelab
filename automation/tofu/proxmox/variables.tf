@@ -6,7 +6,7 @@ variable "proxmox_endpoint" {
 
 variable "proxmox_api_token" {
   type        = string
-  description = "Proxmox API token supplied by Semaphore; never commit this value."
+  description = "Proxmox API token supplied by protected CI variables; never commit this value."
   sensitive   = true
 }
 

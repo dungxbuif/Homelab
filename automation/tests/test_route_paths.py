@@ -24,13 +24,13 @@ class RoutePathsTest(unittest.TestCase):
 
     def test_tls_failure_is_incomplete(self):
         with patch.object(self.probe.subprocess, 'run', return_value=subprocess.CompletedProcess([], 60, '000', 'SECRET')):
-            result = self.probe.probe('semaphore.dungxbuif.com', '/', '103.82.21.202')
+            result = self.probe.probe('kubekosh.dungxbuif.com', '/', '103.82.21.202')
         self.assertEqual(result['observation'], 'tls_error')
         self.assertFalse(result['transport_complete'])
 
     def test_request_is_bounded_and_has_no_proxy_config_redirects_or_credentials(self):
         with patch.object(self.probe.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, '403', '')) as run:
-            result = self.probe.probe('semaphore.dungxbuif.com', '/', '103.82.21.202')
+            result = self.probe.probe('kubekosh.dungxbuif.com', '/', '103.82.21.202')
         args = run.call_args.args[0]
         self.assertEqual(args[:2], ['curl', '--disable'])
         self.assertIn('--noproxy', args)

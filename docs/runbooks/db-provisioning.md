@@ -16,9 +16,10 @@ does not accept an inline password.
 
 ## Automatic backup enrollment
 
-The private Semaphore `db-provision` workflow is the supported creation path.
-Semaphore sends the validated request to the internal `homelab-provisioner`
-service; the UI itself has no Docker socket and no database credentials. After
+The private `db-provision` playbook, run as a GitLab CI job on the protected
+VM100 runner (`homelab-vm100-deploy`), is the supported creation path. The job
+sends the validated request to the internal `homelab-provisioner` service; the
+job itself has no Docker socket and no database credentials. After
 the native create and connectivity smoke test succeed, the provisioner
 atomically adds the resource to the canonical backup catalog. A failed
 provision will never create an inventory entry. The next database backup run
@@ -38,13 +39,11 @@ Homelab` notifier, pass the connection test, and produce a successful first
 backup in the `Homelab Backup` Drive folder. Catalog enrollment does not create
 this Databasus job automatically.
 
-The current control plane is on Pi5: open `semaphore.dungxbuif.com` from LAN or
-NetBird, choose project 1 and run **Provision database and application owner**
-(template 1). The form fields `database_name` and `target_environment` are mapped
-to API keys `name` and `environment`; this avoids Ansible's reserved variable
-names. When starting a task through the Semaphore API, pass survey values as a
-JSON string in the task `environment` field. The provisioner API itself remains
-internal and is not routed through Traefik or the VPS.
+Start the provisioning job from GitLab CI (protected, manual). The job
+variables `database_name` and `target_environment` are mapped to API keys
+`name` and `environment`; this avoids Ansible's reserved variable names. The
+provisioner API itself remains internal and is not routed through Traefik or
+the VPS.
 
 Example request:
 
@@ -60,7 +59,7 @@ Example request:
 }
 ```
 
-Validate it before a Semaphore job is allowed to run:
+Validate it before a provisioning job is allowed to run:
 
 ```bash
 python3 backup/scripts/validate_provision_request.py \
@@ -111,12 +110,11 @@ owned by the VM100 systemd runner and read the catalog after successful
 provisioning. Use a staging name for the first request; do not use a destructive
 drop/rename operation to “reset” an existing production database.
 
-## Current Semaphore form
+## Current job inputs
 
-The live template is named **Provision database and application owner**. The UI
-asks for:
+The provisioning job asks for:
 
-| UI field | Example |
+| Input | Example |
 |---|---|
 | Database engine | `PostgreSQL` or `CouchDB` |
 | Database name | `notes_staging` |
@@ -130,9 +128,9 @@ asks for:
 Do not treat Ansible `--check` as a working provisioning preview: the current
 playbook's HTTP operation is skipped in check mode and it has no dedicated
 validation-only API flow. Use the local validator above for request validation;
-normal template execution is the mutating create operation. A successful job
+normal job execution is the mutating create operation. A successful job
 prints the engine, resource name and changed flag, not the generated password
-or a full connection string. The project currently has seven templates and one
-owner membership; see the [automation UI guide](automation-operations.md).
-Old task history remains for audit. Fine-grained operator RBAC and a supported
-UI preview are still required before the full control-plane rollout is complete.
+or a full connection string. See the
+[automation operations runbook](automation-operations.md). A supported
+preview mode is still required before the full control-plane rollout is
+complete.
