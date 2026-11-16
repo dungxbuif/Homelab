@@ -1,3 +1,13 @@
+---
+type: Runbook
+title: Database Provisioning Runbook
+description: Provision a database and owner through the CI provisioning job, then enroll it in Databasus
+generated:
+  by: claude-code/opus-5.5
+  at: "2026-10-31T00:00:00+07:00"
+stale_after: "2027-01-29T00:00:00+07:00"
+---
+
 # Database Provisioning Runbook
 
 ## Contract
@@ -22,9 +32,10 @@ sends the validated request to the internal `homelab-provisioner` service; the
 job itself has no Docker socket and no database credentials. After
 the native create and connectivity smoke test succeed, the provisioner
 atomically adds the resource to the canonical backup catalog. A failed
-provision will never create an inventory entry. The next database backup run
-reads that catalog, so no backup script or schedule edit is needed for a newly
-created application.
+provision will never create an inventory entry. The restic `databases` class
+reads that catalog on its next run; note that this runner currently has **no
+schedule** (no VM100 backup timers), so the Databasus job below is the only
+scheduled backup for a new PostgreSQL database.
 
 The catalog stores the engine, resource name, application, lifecycle, policy ID,
 and secret reference only. A complete nightly live-resource drift check is a
@@ -105,9 +116,7 @@ not silently rotate a live application's password.
 The current implementation uses `swarm:<secret-name>` references. A new credential is
 generated in memory and written directly to a Swarm secret; the value is never
 returned in the API response or job log. If the secret already exists, the
-workflow will not rotate it implicitly. Production backup schedules remain
-owned by the VM100 systemd runner and read the catalog after successful
-provisioning. Use a staging name for the first request; do not use a destructive
+workflow will not rotate it implicitly. Use a staging name for the first request; do not use a destructive
 drop/rename operation to “reset” an existing production database.
 
 ## Current job inputs
@@ -132,5 +141,4 @@ normal job execution is the mutating create operation. A successful job
 prints the engine, resource name and changed flag, not the generated password
 or a full connection string. See the
 [automation operations runbook](automation-operations.md). A supported
-preview mode is still required before the full control-plane rollout is
-complete.
+preview mode does not exist yet.

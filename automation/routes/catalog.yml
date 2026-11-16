@@ -159,6 +159,15 @@ routes:
       url: http://tasks.family-tree:3000
     health_path: /
     rollback_version: current
+  - id: bds-uat
+    hostnames: [uat-bds.dungxbuif.com]
+    exposure: public
+    owner: bds-ngoctinh
+    backend:
+      kind: service_dns
+      url: http://bds-uat:3000
+    health_path: /api/health
+    rollback_version: current
   - id: whiteboard
     hostnames: [whiteboard.dungxbuif.com]
     exposure: public
