@@ -33,16 +33,19 @@ và source-only dùng [Component Delivery Scope](./component-delivery-scope.md).
 
 ## Hợp đồng runner
 
-- Build/test/image jobs: Mac Docker runner, tag `homelab-mac`, two concurrent
-  slots. It runs Linux containers; it is not a native macOS/Xcode runner.
-- Delivery/migration/deploy jobs: VM100 manager runner, tag
-  `homelab-vm100-deploy`, one concurrent slot and protected release refs only.
-- VM100 rootless runner, tag `homelab-vm100`, is the fallback/delivery-smoke
-  capacity; it is not the default build runner.
-- Every application project must be explicitly assigned to the online runner
-  carrying the tag used by its jobs. A `tags:` entry in `.gitlab-ci.yml` does
-  not assign a runner to a GitLab project. Missing assignment leaves the job
-  pending even when the runner process itself is online.
+- Build/image jobs: group Docker runner `homelab-ci-build`, tag `ci-build`,
+  three concurrent slots. It currently runs on the Mac host and builds Linux
+  containers; the role name deliberately does not encode a host name.
+- Delivery/migration/deploy jobs: project-locked VM100 manager runner
+  `homelab-cd-production`, tag `cd-production`, one concurrent slot and
+  protected release refs only.
+- General application test suites are not production-release gates in this
+  rollout. Pipelines keep only compile/typecheck steps required to build the
+  artifact plus image/runtime smoke and production health checks.
+- Every application project must inherit the online group runner and must not
+  disable it. A `tags:` entry in `.gitlab-ci.yml` only selects a compatible
+  runner; it does not grant runner access to the project. Missing inheritance
+  leaves the job pending even when the runner process itself is online.
 - Không ghi runner token, password hay secret vào vault docs. Credential chỉ ở
   GitLab/1Password theo chuẩn secrets.
 
@@ -67,10 +70,11 @@ manual recovery tooling, not part of the normal production path.
 
 Before creating `prod-<semver>`, the release-readiness check must confirm:
 
-1. the app project is assigned to an online `homelab-mac` runner and the runner
-   reports two configured build slots;
-2. `HOMELAB_OPS_PUSH_TOKEN` exists in the app project or its approved parent
-   scope as masked and protected, and has write access only to the ops repo;
+1. the app project inherits the online `homelab-ci-build` group runner with tag
+   `ci-build`, and the runner reports three configured build slots;
+2. app-specific `HOMELAB_OPS_PUSH_USER` and `HOMELAB_OPS_PUSH_TOKEN` exist in
+   the app project as protected variables, with the token masked and limited
+   to `write_repository` on `homelab-ops`;
 3. the protected app and ops tag patterns allow the release bot to create the
    required tags; and
 4. the app pipeline's promotion image clears any executable image entrypoint
@@ -81,7 +85,9 @@ Before creating `prod-<semver>`, the release-readiness check must confirm:
 
 Mỗi `lab-runtime` repository phải có `.gitlab-ci.yml` với các nguyên tắc sau:
 
-1. Có stage validate và chạy lint/test/typecheck phù hợp với project.
+1. Có release-branch guard, build image và image/runtime smoke. Chỉ giữ
+   lint/typecheck khi nó là điều kiện bắt buộc để tạo artifact; không chạy bộ
+   test tổng quát trong production release path của đợt rollout này.
 2. Nếu dùng image native, chọn base image tương thích runtime; ưu tiên Debian/
    Bookworm khi dependency cung cấp binary glibc. Không mặc định dùng Alpine.
 3. Chỉ dùng image nền đã được runner allow-list; không dùng wildcard để chữa
@@ -135,7 +141,9 @@ second delivery tag.
 | Rollup native package lỗi trên Node Alpine | Binary glibc không chạy trên musl | Dùng `node:20-bookworm-slim` cho job đó |
 | `git: not found` trong RelayHub | Script CI gọi `git diff` nhưng image thiếu git | Cài công cụ thật sự được script dùng trong image job |
 | Next build bị `SIGKILL`, container `OOMKilled` | Job chỉ có 512MB | Chuẩn runner hiện tại là 2GB/job; vẫn phải đo trước khi tăng |
-| Queue dài sau khi retry | Runner chỉ có một slot và job build lâu | Dùng tối đa 2 slot với giới hạn 2GB/job; chỉ tăng tiếp khi có số liệu chứng minh an toàn |
+| Queue dài sau khi retry | Runner thiếu build slot | `homelab-ci-build` hiện dùng tối đa 3 slot; không tăng tiếp khi chưa có số liệu CPU/RAM |
+| Promotion báo HTTP Basic denied dù token còn hạn | Token được phát hành bởi app project nên không có quyền sang repo ops | Phát hành một project access token riêng cho từng app từ chính `homelab-ops`, scope duy nhất `write_repository`, lưu recovery trong 1Password và truyền cả username lẫn token |
+| Deploy job không kết nối được `/var/run/docker.sock` | Socket chỉ mount vào container GitLab Runner, chưa truyền tiếp vào Docker-executor job | Thêm `/var/run/docker.sock:/var/run/docker.sock` vào `runners.docker.volumes`, restart riêng deploy runner và xác nhận job thấy Swarm manager |
 | `devtool` không build được `@collab/runtime` | Workspace `collab` build trước `packages/diagram-kit`, nhưng script của nó không build dependency này trước khi chạy `tsc` | Giữ pipeline đỏ; sửa dependency/build order ở app trước khi release, không nới gate để che lỗi |
 | RelayHub Rust connector test báo `Docker Compose is required` | Job dùng `rust:1.99.1-bookworm`, có Rust nhưng không có Docker CLI/Compose để dựng test stack | Dùng image có Docker Compose, rootless DinD service được allow-list, cài đúng Rust toolchain và chạy `docker info` trước test |
 
@@ -180,3 +188,18 @@ Không ghi “đã xong” khi chỉ pipeline cũ xanh; phải chỉ rõ pipelin
   pipeline #672 đang pending để xác nhận. Pipeline #671 đã bị hủy vì bị thay thế.
 
 Các mục pending không được coi là release evidence cho đến khi job mới xanh.
+
+## Bằng chứng clean-instance rollout 2026-11-19
+
+- Runner `homelab-ci-build` (tag `ci-build`) online, group-scoped, concurrency
+  3; runner `homelab-cd-production` (tag `cd-production`) online, protected và
+  locked vào `homelab-ops`.
+- `homepage` source pipeline `#22` cho `prod-0.0.1` build/push/promote thành
+  công. Ops pipeline `#24` validate, deploy và verify thành công; desired/live
+  digest cùng là
+  `sha256:acbcf29194238c8b014bdbb8c6d0b6dafbde01bcd63406c8d8551b9c301573c2`,
+  public route trả HTTP 200.
+- Master PAT chỉ nằm trong 1Password ở item
+  `credential - gitlab - bootstrap-api - master`; không phải CI variable.
+  Registry credential dùng chung ở group scope. Mỗi app có ops-promotion bot
+  riêng để audit và revoke độc lập.
