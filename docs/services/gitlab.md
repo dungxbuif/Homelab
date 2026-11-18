@@ -8,7 +8,16 @@ generated:
 stale_after: "2027-01-29T00:00:00+07:00"
 ---
 
-# GitLab on VM100
+# GitLab on VM120
+
+## Clean reset addendum — 2026-11-17
+
+The owner approved a destructive clean reset. GitLab bind-mounted config/log/data
+state was removed, PostgreSQL `gitlabhq_production` was recreated, and Redis DB2
+was flushed. The service was redeployed on node `gitlab` (`10.10.0.33`) and
+verified `1/1` with public sign-in HTTP 200, zero projects and one bootstrap
+user. See the detailed [reset receipt](/Users/dungxbuif/workspace/projects/homelab-ops/docs/deployments/2026-11-17-gitlab-clean-reset.md)
+for follow-up account, token and credential rotation tasks.
 
 ## Security patch addendum — 2026-11-05
 
@@ -56,7 +65,7 @@ Pi5 `docker-registry` remains production.
 | Public SSH | `103.82.21.202:2222`, ED25519 `SHA256:D7mj+Hm0JPxoDAuOm08h/fzj2tcCgPKYOY9u9DAUjc4` |
 | Database | Pi5 PostgreSQL 16.15, direct `postgres:5432`, DB `gitlabhq_production`, owner `gitlab` |
 | Redis | Pi5 `redis-prod:6379/2` over `gitlab-net`; see [Redis runbook](../runbooks/gitlab-redis-network.md) |
-| VM100 data | `/opt/apps/gitlab/{config,logs,data}` (repos, uploads, registry layers) |
+| VM120 data | `/opt/apps/gitlab/{config,logs,data}` (repos, uploads, registry layers) |
 | Resources | limit 10 GiB / 4 CPU, reservation 2 GiB / 1 CPU, `/dev/shm` 256 MiB |
 | Swarm secrets | `gitlab_db_password`, `gitlab_redis_password`, `gitlab_root_password`, `gitlab_ssh_tunnel_client`, `gitlab_https_tunnel_client`, `gitlab_registry_trial_client`; sources mode 0600 in Pi5 `/ssd-data/infra/gitlab/secrets/` |
 | Sign-up / email / S3 | disabled / disabled (no password-reset mail) / not enabled |
@@ -150,7 +159,7 @@ enough.
 service: gitlab_gitlab
 status: healthy_public_via_vps_temporary_tunnels
 image: gitlab/gitlab-ce:18.11.14-ce.0
-node: vm100-prod
+node: gitlab
 networks: [gitlab-net, pg-net, edge-http-net]
 http_upstream: tasks.gitlab_gitlab:80
 ssh_upstream: tasks.gitlab_gitlab:22
