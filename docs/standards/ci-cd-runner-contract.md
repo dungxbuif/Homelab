@@ -85,7 +85,11 @@ Before creating `prod-<semver>`, the release-readiness check must confirm:
 
 Mỗi `lab-runtime` repository phải có `.gitlab-ci.yml` với các nguyên tắc sau:
 
-1. Có release-branch guard, build image và image/runtime smoke. Chỉ giữ
+1. Pipeline ứng dụng là **tag-only**. `workflow: rules` chỉ tạo pipeline khi
+   ref là protected source tag `prod-<semver>`; push/merge vào `main`, branch
+   khác, merge request, schedule và Web/API pipeline không được tạo pipeline.
+   Rule cuối cùng bắt buộc là `when: never` để job mới không vô tình chạy trên
+   branch. Có release-branch guard, build image và image/runtime smoke. Chỉ giữ
    lint/typecheck khi nó là điều kiện bắt buộc để tạo artifact; không chạy bộ
    test tổng quát trong production release path của đợt rollout này.
 2. Nếu dùng image native, chọn base image tương thích runtime; ưu tiên Debian/
@@ -106,12 +110,29 @@ Mỗi `lab-runtime` repository phải có `.gitlab-ci.yml` với các nguyên t�
    release; CI chỉ được ghi promotion digest vào `homelab-ops/main` và deploy
    qua protected ops pipeline. Không mở MR cho promotion commit theo policy lab.
 
+Mẫu `workflow` bắt buộc cho application repository:
+
+```yaml
+workflow:
+  rules:
+    - if: >-
+        $CI_COMMIT_REF_PROTECTED == "true" &&
+        $CI_COMMIT_TAG =~ /^prod-(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/
+    - when: never
+```
+
+`homelab-ops` cũng không chạy pipeline khi promotion bot ghi digest vào
+`main`. Pipeline ops chỉ được tạo từ protected receipt tag đúng app
+`<app>-prod-<semver>`, rồi mỗi job phải lặp lại rule tag đúng app của nó. Việc
+commit desired state và push receipt tag là một promotion transaction; receipt
+tag là ref duy nhất kích hoạt delivery.
+
 ### Pipeline isolation
 
-The ops repository contains shared automation validation for branch pipelines,
-but an app delivery tag must instantiate only the validate/deploy/verify jobs
-for the app named by that tag. Shared `automation-ee` and `provisioner` jobs
-must not use a bare `if: $CI_COMMIT_TAG` rule. Otherwise a Homepage release can
+The ops repository must not create branch or merge-request pipelines. An app
+delivery tag must instantiate only the validate/migrate/deploy/verify jobs for
+the app named by that tag. Shared `automation-ee` and `provisioner` jobs must
+not use a bare `if: $CI_COMMIT_TAG` rule. Otherwise a Homepage release can
 become pending or fail behind unrelated work and falsely appear to need a
 second delivery tag.
 
@@ -121,7 +142,8 @@ second delivery tag.
 2. Thêm project vào runner scope; không mở rộng quyền runner chung.
 3. Kiểm tra toàn bộ image trong pipeline với allow-list trên VM100. Nếu thiếu,
    thêm đúng image/version rồi restart runner có backup config.
-4. Chạy pipeline trên branch riêng, sửa đến khi validate xanh.
+4. Validate YAML/rules và build local trên branch riêng; không tạo branch/MR
+   pipeline. CI thật chỉ bắt đầu sau khi protected release tag được tạo.
 5. Chỉ sau khi protected branch có commit hợp lệ và release-readiness pass mới
    tạo release tag; build, promotion, deploy và verify health chạy theo flow
    tự động đã chốt.
@@ -135,7 +157,7 @@ second delivery tag.
 | Job pending dù runner online | Project chưa được gán runner có đúng tag | Gán đúng project vào runner, kiểm tra online/idle và retry pipeline cũ; không đổi flow tag |
 | Promotion fail với `git: 'sh' is not a git command` | Image `alpine/git` giữ entrypoint mặc định là `git` | Khai báo image dạng mapping và `entrypoint: [""]` trước khi chạy shell script |
 | Promotion fail với `HOMELAB_OPS_PUSH_TOKEN is required` | Secret chưa được truyền vào project app | Tạo masked/protected CI variable theo 1Password; không hard-code hoặc dùng token registry |
-| Ops delivery tag chạy job của app khác | Shared job dùng rule bare `CI_COMMIT_TAG` | Chỉ app-specific tag rule được chạy trên release tag; shared toolchain chỉ chạy branch hoặc tag riêng của chính nó |
+| Ops delivery tag chạy job của app khác | Shared job dùng rule bare `CI_COMMIT_TAG` | Chỉ app-specific tag rule được chạy trên release tag; shared toolchain không chạy trên branch và chỉ được có tag riêng nếu contract định nghĩa rõ |
 | Protected VM100 runner không nhận ops tag | Runner protected nhưng internal ops tag chưa nằm trong protected-tag pattern | Bảo vệ wildcard `*-prod-*` trên `homelab-ops`, cho release bot quyền tạo, rồi retry/tạo lại pipeline |
 | `disallowed image` | Allow-list runner không có image job dùng | Thêm đúng image/version, không wildcard |
 | Rollup native package lỗi trên Node Alpine | Binary glibc không chạy trên musl | Dùng `node:20-bookworm-slim` cho job đó |
