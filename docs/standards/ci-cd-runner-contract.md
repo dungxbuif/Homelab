@@ -23,13 +23,15 @@ GitLab Runner của lab. Không chạy build/test/deploy nặng trên máy đi�
 
 Runner CI áp dụng cho các app đang chạy trong lab:
 
-`homepage`, `db-management`, `homelab-ops`, `relayhub`, `couchloom`, `devtool`,
-`k8s-syntax`, `mac-ocr`, `mezonhook`, `my-family-tree` và
-`homelab-automation`.
+`homepage`, `bds-ngoctinh`, `relayhub`, `couchloom`, `devtool`, `k8s-syntax`,
+`mac-ocr`, `mezonhook`, `my-family-tree` và `mypocket`.
 
-`mypocket` không thuộc đợt này vì đang phát triển dở. `flotsam`, `doino` và
-các project không còn deploy không được đưa vào runner scope. Client ngoài lab
-và source-only dùng [Component Delivery Scope](./component-delivery-scope.md).
+`finance-assistant` đã được owner đóng và không thuộc release scope.
+`db-management`, `homelab-ops` và `homelab-automation` là platform/tooling;
+chúng dùng runner theo công việc vận hành riêng nhưng không được coi là app
+runtime thông thường trong ma trận rollout. `flotsam`, `doino` và các project
+không còn deploy không được đưa vào runner scope. Client ngoài lab và
+source-only dùng [Component Delivery Scope](./component-delivery-scope.md).
 
 ## Hợp đồng runner
 
@@ -213,6 +215,10 @@ Các mục pending không được coi là release evidence cho đến khi job m
 
 ## Bằng chứng clean-instance rollout 2026-11-19
 
+Ma trận authoritative sau rollout nằm tại [Application CI/CD rollout
+completion](../deployments/2026-11-19-app-cicd-rollout-completion.md). Bằng
+chứng bên dưới giữ lại các mốc trung gian và bài học lịch sử.
+
 - Runner `homelab-ci-build` (tag `ci-build`) online, group-scoped, concurrency
   3; runner `homelab-cd-production` (tag `cd-production`) online, protected và
   locked vào `homelab-ops`.
@@ -221,6 +227,14 @@ Các mục pending không được coi là release evidence cho đến khi job m
   digest cùng là
   `sha256:acbcf29194238c8b014bdbb8c6d0b6dafbde01bcd63406c8d8551b9c301573c2`,
   public route trả HTTP 200.
+- `homepage` `prod-0.0.3` đã chạy đủ ba job app và ba job ops. VM100
+  chạy digest `sha256:9de118811ffaed799859b4c697611b0a4bb862a003f7a3749380fbb2bf8b6be0`
+  và cả hai hostname trả HTTP 200 với nội dung khớp source.
+  Docker có thể bỏ qua stop grace và restart policy mặc định trong
+  `PreviousSpec`; khi đối chiếu toàn bộ spec, Homepage chỉ bổ sung hai giá
+  trị mặc định nếu thiếu và vẫn kiểm tra mọi giá trị cấu hình tường minh.
+  [Pipeline app #97](https://gitlab.dungxbuif.com/homelab/homepage/-/pipelines/97),
+  [pipeline ops #98](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/98).
 - Master PAT chỉ nằm trong 1Password ở item
   `credential - gitlab - bootstrap-api - master`; không phải CI variable.
   Registry credential dùng chung ở group scope. Mỗi app có ops-promotion bot

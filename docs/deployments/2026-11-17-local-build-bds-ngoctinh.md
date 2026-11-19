@@ -29,3 +29,13 @@ health startup, never a production credential or database.
 - `/api/health` returned HTTP `200`.
 - Registry push, release tag, and production delivery remain intentionally
   unconfigured until the owner selects the first CI/CD project.
+
+## Production delivery verified on 2026-11-19
+
+The GitOps release `prod-0.0.7` supersedes the local readiness status above.
+The Mac runner built and smoked the DB-free Linux amd64 image, then created the
+internal `bds-ngoctinh-prod-0.0.7` receipt through the app pipeline. The
+protected VM100 ops runner passed validation, both Prisma migration paths and
+production checks. `bds-app` and `bds-content-crawler` ran healthy at the
+promoted digest, and the public homepage and database-backed health returned
+HTTP 200. [App pipeline #93](https://gitlab.dungxbuif.com/homelab/bds-ngoctinh/-/pipelines/93), [ops pipeline #96](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/96), [deployment note](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/blob/main/docs/deployments/2026-11-19-bds-ops-enrollment.md).
