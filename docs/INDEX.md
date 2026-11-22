@@ -1,25 +1,49 @@
----
-type: Dashboard
-title: "Homelab Core Documentation Index"
-description: "Centralized table of contents for Homelab core files, workloads, and services (v3 — Mac-centric production)"
-timestamp: 2026-08-17T00:00:00Z
----
+# Homelab documentation map
 
-# Homelab Core Infrastructure (v3)
+Read in this order: overview → STATUS → STACK → host, project or service doc → runbook.
 
-* [System Context & Playbook](./MAIN.md) — v3 topology (Mac mini production + Orange Pi edge + VPS boundary + Proxmox AWS lab), Caddy/Rathole/AdGuard on Orange Pi, Docker Swarm overlay to Pi5 datastores, service-export playbook, and bug registry.
-* [Raspberry Pi 5 Datastore Spec](./PI.md) — Pi5 **datastore & persistent services**: Postgres+PgBouncer, Redis-prod, RustFS, Registry, n8n, LibreSpeed, pgAdmin, CouchDB, GitLab, GoClaw, monitoring stack, Docker Swarm manager.
-* [Mac Mini Production Stack](./MAC.md) — homepage / macocr-proxy / omniscan-bot; native OCR bridge; build-time AI-agent disable; operations runbook pointer.
-* [MikroTik Router Hardening](./MIKROTIK.md) — PPPoE, local DHCP, WireGuard return-path routing, security hardening.
-* [Proxmox Guide (AWS Lab Repurpose)](./PROXMOX.md) — Proxmox repurposed as a self-hosted AWS practice lab (LocalStack / eksctl / k3s); K8s cluster retired.
-* [Proxmox IaC Prerequisites](./PRE_REQUIRE.md) — Proxmox API tokens & SSH keys for Terraform/Ansible (generic; now used for lab VMs).
-* [Network Diagnostic Trace](./CONTEXT.md) — benchmarks, bandwidth, latency, and DNS troubleshooting history.
-* [CouchDB Obsidian Sync](./COUCHDB_OBSIDIAN_SYNC.md) — deployment, client settings, and recovery notes for the vault sync backend.
+## Current state
 
-# Standards & Guidelines
+- [Overview and operating rules](/docs/overview.md) — code ownership, topology, constraints.
+- [STATUS](/docs/STATUS.md) — one-page status and open gates.
+- [STACK](/docs/STACK.md) — hosts, workloads, network, datastores, backups.
+- [BACKLOG](/docs/BACKLOG.md) — open work only, mapped to plan phases.
+- [Standing decisions](/docs/decisions.md) — architecture decisions still in force.
+- [MAIN](/docs/MAIN.md) — ingress topology and service publishing playbook.
 
-* [Open Knowledge Format (OKF) Specification](./OKF_SPEC.md) — the OKF v0.1 standard used across this bundle.
+## Hosts
 
-# Archived Legacy Documentation
+- [Pi5](/docs/PI.md) — edge, Swarm manager and datastores.
+- [VM100](/docs/VM100.md) — production compute.
+- [Proxmox](/docs/PROXMOX.md) — hypervisor for VM100 and VM110.
+- [Mac](/docs/MAC.md) — native OCR and LM Studio.
+- [MikroTik](/docs/MIKROTIK.md) — router (DHCP DNS needs urgent verification).
+- [Proxmox prerequisites](/docs/PRE_REQUIRE.md) — API token and SSH checklist for IaC.
 
-* [Archived Index](./archived/INDEX.md) — retired K8s-era docs (cluster bootstrap, Longhorn, recovery, CI/CD, monitoring, OCR benchmarks, IaC design), preserved for historical reference.
+## Projects and services
+
+- [Projects](/docs/projects/index.md) — one internal doc per project checkout, deployed first.
+- [Services](/docs/services/index.md) — platform and third-party services (GitLab, n8n, NetBird, Databasus …).
+- [Project workspace inventory](/docs/PROJECTS.md) — checkout paths and GitLab mirrors.
+- [CouchDB Obsidian sync](/docs/COUCHDB_OBSIDIAN_SYNC.md) — LiveSync database runbook.
+
+## Standards
+
+- [Standards](/docs/standards/index.md) — delivery gates, project docs, database provisioning, registry.
+- [Vault knowledge format](/docs/OKF_SPEC.md) — OKF v0.2 profile for every doc in this vault.
+
+## Runbooks and evidence
+
+- [Runbooks](/docs/runbooks/index.md) — backup/restore, DB provisioning, secrets, GitLab Redis, vault protection.
+- [Deployment evidence](/docs/deployments/index.md) — 2026-10-31 records that back the current runtime.
+- [Update log](/docs/log.md) — newest first.
+
+## Plans
+
+- [Plans and specs](/docs/superpowers/index.md) — the IaC automation rebuild plan and RelayHub plans.
+
+## Diagrams
+
+- Current: [system overview](/docs/assets/diagrams/system-overview.svg), [what runs where](/docs/assets/diagrams/hosts-workloads.svg), [ingress and domains](/docs/assets/diagrams/ingress-domains.svg), [data and backup](/docs/assets/diagrams/data-and-backup.svg), [VPS gateway](/docs/assets/diagrams/vps-gateway.svg), [NetBird relay](/docs/assets/diagrams/netbird-relay.svg), [upgrade and restore](/docs/assets/diagrams/upgrade-and-restore-flow.svg), [project reference flow](/docs/assets/diagrams/project-reference-flow.svg)
+- Standards: [GitLab backup lifecycle](/docs/assets/diagrams/gitlab-backup-pipeline.svg), [compute layout](/docs/assets/diagrams/compute-layout.svg), [GitLab protection](/docs/assets/diagrams/gitlab-protection.svg), [automation flows](/docs/assets/diagrams/automation-flows.svg), [delivery gates](/docs/assets/diagrams/app-delivery-gates.svg), [two docs per project](/docs/assets/diagrams/project-docs-sync.svg), [database provisioning](/docs/assets/diagrams/db-provisioning.svg)
+- Plan: [IaC ownership](/docs/assets/diagrams/iac-target-architecture.svg), [execution](/docs/assets/diagrams/iac-execution.svg), [app CI/CD](/docs/assets/diagrams/app-cicd-flow.svg), [golden path](/docs/assets/diagrams/app-golden-path.svg), [access model](/docs/assets/diagrams/access-model.svg), [roadmap](/docs/assets/diagrams/iac-roadmap.svg)

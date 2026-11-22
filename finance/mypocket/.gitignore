@@ -1,0 +1,5 @@
+state/
+drafts/
+attachments/
+*.private.json
+.env

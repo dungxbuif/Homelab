@@ -1,149 +1,111 @@
 ---
 type: Runbook
-title: "CouchDB Obsidian Sync"
-description: "Deployment, connection details, verification commands, and recovery notes for the CouchDB backend used by Obsidian vault sync"
-timestamp: 2026-07-08T00:00:00Z
+title: CouchDB Obsidian Sync
+description: Current deployment, client settings, verification and recovery for the Pi5 CouchDB LiveSync backend
+generated:
+  by: claude-code/opus-5.5
+  at: "2026-10-31T00:00:00+07:00"
+stale_after: "2027-01-29T00:00:00+07:00"
 ---
 
 # CouchDB Obsidian Sync
 
-## Purpose
-
-CouchDB runs on the Raspberry Pi 5 gateway as the sync backend for this Obsidian vault. It is deployed as a portless Docker service behind Caddy and the Cloud VPS Nginx gateway.
+CouchDB on the Raspberry Pi 5 is the Obsidian Self-hosted LiveSync backend and
+the source of truth for CouchLoom. It has no host port; public traffic comes
+through the VPS edge.
 
 ## Deployment
 
 | Item | Value |
 | ---- | ----- |
-| Host | Raspberry Pi 5 gateway |
-| Stack path | `/ssd-data/infra` |
+| Host | Pi5 `rpivn` (`10.10.0.5`) |
+| Stack | Compose `infra` at `/ssd-data/infra` |
 | Container | `couchdb` |
-| Image | `couchdb:3.3.3` |
-| Docker network | `proxy_net` |
-| Host port exposure | None |
+| Image | `couchdb:3.5.3@sha256:bed314d1…` |
 | Internal port | `5984` |
-| Data volume | `/ssd-data/infra/couchdb/data` |
-| Local config | `/ssd-data/infra/couchdb/local.d/obsidian.ini` |
+| Data | `/ssd-data/infra/couchdb/data` |
+| Local config / CORS | `/ssd-data/infra/couchdb/local.d/obsidian.ini` |
+| Backup proxy | `couchdb-backup-proxy`, GET/HEAD-only, LAN `10.10.0.5:15984`, VM100 backup relay only |
 
-## Public Endpoints
-
-| Endpoint | Purpose |
-| -------- | ------- |
-| `https://couchdb.dungxbuif.com` | Primary CouchDB endpoint |
-| `https://sync-db.dungxbuif.com` | Alias endpoint for sync clients |
-
-Both endpoints are routed:
+Request path:
 
 ```text
-Internet
--> Cloud VPS Nginx whitelist
--> Rathole tunnel
--> Raspberry Pi Caddy
--> couchdb:5984 inside proxy_net
+Internet -> VPS gateway-traefik (HostSNI allow-list, 103.82.21.202)
+-> Rathole -> Pi5 edge-traefik-pi5 -> couchdb:5984
 ```
 
-## Obsidian Client Settings
+## Endpoints
 
-Use a dedicated non-admin sync user.
+| Endpoint | Exposure |
+| -------- | -------- |
+| `https://sync-db.dungxbuif.com` | Internet endpoint for LiveSync; path-restricted to `/`, `/_session` and `/obsidian_vault…` |
+| `https://couchdb.dungxbuif.com` | LAN-only (`lan-only` middleware) |
 
-| Setting | Value |
-| ------- | ----- |
-| Remote database URI | `https://couchdb.dungxbuif.com` |
-| Database name | `obsidian_vault` |
-| Username | `obsidian_sync` |
-| Password source | `/ssd-data/infra/couchdb/obsidian-sync.env` on the Pi |
+## Databases
 
-Do not store the password directly in vault notes.
+| Database | Purpose / access |
+| -------- | ---------------- |
+| `obsidian_vault` | Main Obsidian vault sync (~49k docs). `_security`: admin = CouchDB admin; member = `obsidian_sync` user/role. Anonymous `401`. |
+| `homelab` | LiveSync copy of this Homelab vault (doc ids are repo paths), member `homelab_sync`. Decision: private/admin-only, no public `sync-db` route. Whether a `/homelab` path is currently present on the `sync-db` router is (unverified). |
+| `_users`, `_replicator`, `_global_changes` | System |
+
+## Client settings
+
+| Setting | Personal vault | Homelab vault |
+| ------- | -------------- | ------------- |
+| URI | `https://sync-db.dungxbuif.com` | `https://couchdb.dungxbuif.com` (LAN; `sync-db` `/homelab` path unverified) |
+| Database | `obsidian_vault` | `homelab` |
+| User | `obsidian_sync` | `homelab_sync` |
+
+The Homelab vault is documentation-only for LiveSync: keep `syncOnlyRegEx` at
+`^docs(?:/|$)` so source checkouts and generated files never sync.
 
 ## Credentials
 
-Credential files on the Pi:
+Never store passwords in vault notes.
 
-```text
-/ssd-data/infra/couchdb/.env
-/ssd-data/infra/couchdb/obsidian-sync.env
-```
+- `/ssd-data/infra/couchdb/.env` — admin bootstrap and CouchDB secrets (`0600`).
+- `/ssd-data/infra/couchdb/obsidian-sync.env` — non-admin sync user (`0600`).
+- Local reference: `local_vars.json` -> `COUCHDB_SECRETS`.
 
-- `.env` contains the CouchDB admin bootstrap credentials and CouchDB secrets.
-- `obsidian-sync.env` contains the non-admin Obsidian sync user and database settings.
-- Both files should remain `0600` and must not be committed.
+## CORS
 
-## Database Layout
-
-| Database | Purpose |
-| -------- | ------- |
-| `_users` | CouchDB user documents |
-| `_replicator` | CouchDB replication metadata |
-| `_global_changes` | CouchDB global changes metadata |
-| `obsidian_vault` | Main Obsidian sync database |
-
-The `obsidian_vault` database is restricted with `_security`:
-
-- Admin: CouchDB admin user.
-- Member: `obsidian_sync` user and `obsidian_sync` role.
-- Anonymous access should return `401`.
+Allowed origins: `app://obsidian.md`, `capacitor://localhost`,
+`http://localhost`, `http://127.0.0.1`, `https://couchdb.dungxbuif.com`.
 
 ## Verification
 
-Run from the Pi gateway.
+On Pi5:
 
 ```bash
-cd /ssd-data/infra
 docker ps --filter name=couchdb
 docker logs --tail 80 couchdb
 ```
 
-Test public path through the VPS gateway:
+Public path through the VPS:
 
 ```bash
-curl -k --resolve couchdb.dungxbuif.com:443:103.82.21.202 \
+curl -k --resolve sync-db.dungxbuif.com:443:103.82.21.202 \
   -u "$COUCHDB_SYNC_USER:$COUCHDB_SYNC_PASSWORD" \
-  https://couchdb.dungxbuif.com/obsidian_vault
+  https://sync-db.dungxbuif.com/obsidian_vault
 ```
 
-Expected:
+Expected: authenticated `200`, anonymous `401`, CORS preflight from
+`app://obsidian.md` `204`.
 
-- Authenticated sync user receives `200`.
-- Anonymous request receives `401`.
-- CORS preflight from `app://obsidian.md` receives `204`.
+## Headless LiveSync CLI
 
-## CORS
+CouchLoom on VM100 uses the vendored LiveSync common library directly against
+this database and does not run a second sync node. The optional local CLI
+runner is documented in the CouchLoom checkout at
+`/home/dungxbuif/workspace/projects/couchloom/docs/LOCAL_LIVESYNC.md`
+(`tools/livesync/livesync.sh doctor | remote-status | sync`).
 
-Configured in:
+If LiveSync reports the remote database is locked and this device is not
+accepted, stop. Never `unlock-remote` from an empty or unverified local
+database; rebuild on the trusted Obsidian device first.
 
-```text
-/ssd-data/infra/couchdb/local.d/obsidian.ini
-```
-
-Allowed origins currently include:
-
-- `app://obsidian.md`
-- `capacitor://localhost`
-- `http://localhost`
-- `http://127.0.0.1`
-- `https://couchdb.dungxbuif.com`
-
-## Gateway Configuration
-
-Pi Caddy route:
-
-```caddy
-@couchdb host couchdb.dungxbuif.com sync-db.dungxbuif.com
-handle @couchdb {
-    reverse_proxy couchdb:5984
-}
-```
-
-Cloud VPS Nginx whitelist includes:
-
-```nginx
-sync-db.dungxbuif.com rathole-server:443;
-couchdb.dungxbuif.com rathole-server:443;
-```
-
-## Recovery Notes
-
-If CouchDB is down:
+## Recovery
 
 ```bash
 cd /ssd-data/infra
@@ -151,23 +113,13 @@ docker compose up -d couchdb
 docker logs --tail 120 couchdb
 ```
 
-If Caddy route is changed:
-
-```bash
-cd /ssd-data/infra
-docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile
-```
-
-If VPS whitelist is changed:
-
-```bash
-cd /root/gateway
-docker compose exec -T nginx-gateway nginx -t
-docker compose restart nginx-gateway
-```
+Routes are managed in the Pi5 Traefik edge and the VPS HostSNI allow-list;
+change them only through the route catalog in `homelab-ops`. Backups: the
+`databases` class exports `obsidian_vault` (restore verified 2026-10-31, see
+[backup repair](./deployments/backup-repair-2026-10-31.md)); a recurring
+schedule is open in [BACKLOG](./BACKLOG.md).
 
 ## Related
 
 - [Raspberry Pi 5 Datastore Spec](./PI.md)
-- [Directory Update Log](./LOG.md)
-- [System Context & Playbook](./MAIN.md)
+- [Stack](./STACK.md)

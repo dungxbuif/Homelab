@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-11-07T06:32:50.759138+00:00",
+  "source_commits": {
+    "mypocket": "f91a3f3d01dbccce06a86add74b2e5bf40a2b2a6",
+    "ocr": "e15467c4dc4057340e46d3ad1d95899964e6746d"
+  },
+  "files": [
+    {
+      "source": "mypocket",
+      "path": "docs/ai/mcp-api-parity.md",
+      "sha256": "053ab9050b68750aa899699415bebade051cad7f5c99d0790c093efe2c1226c6",
+      "bytes": 17732
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/architecture/API.md",
+      "sha256": "5c638ee275db1013e7c364e9faa410759174a32e4d3a2f5f046083ad5beaeb94",
+      "bytes": 50308
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/architecture/AUTH_API.md",
+      "sha256": "14dee2f082955629eaedf9538863228c5c8a14cd6daf0e88f8f40ddc9a1ea4b8",
+      "bytes": 8703
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/architecture/AI_ADVISOR_TOOLS.md",
+      "sha256": "652279c0925b659f76ae11d02d3501d351f64fbe42bdc8d96971fea1e6a64b04",
+      "bytes": 33799
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/architecture/ERD.md",
+      "sha256": "a4d4c6243fc0ca092c4c68185f3ae710563d2fb561efa0de75dd99b12ae02eab",
+      "bytes": 14508
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/architecture/WORKER.md",
+      "sha256": "bc5a4592e1151ff4b6b030489f18d28ad05d796c85bb55532598785a1e2f066d",
+      "bytes": 3494
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/transactions.md",
+      "sha256": "2798a816e65401e36e0bcd4db8d68604b72cf1d860998bc553aab87690a9504b",
+      "bytes": 10344
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/api-keys.md",
+      "sha256": "da9be8cb54d469be6ae2c7900c9559b0c2b6bc30a83327c729074a6bb1b01d79",
+      "bytes": 6132
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/offline-sync-api.md",
+      "sha256": "fe73fc9086b6817dd26c713ef78b3c42326e88fcb9ed58edb09c63968b0509a1",
+      "bytes": 22167
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/budget-report-api.md",
+      "sha256": "14a69a526a7c5acf92a9e78818f2c9e2218b8910fef0be97f9fc51b9ecda512f",
+      "bytes": 3341
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/budget-recurrence-api.md",
+      "sha256": "32936de754e65694a674031d9df23145ab5c7acaf1622ff6ebc14e14a23ad7b2",
+      "bytes": 6932
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/savings-report-api.md",
+      "sha256": "a7df5ba5c57ebfec007be305608e0f754d4f48d4e6e03dd01bc41bf7628c06be",
+      "bytes": 7533
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/portfolio-ios.md",
+      "sha256": "e0d71b0a6ffd14b87e39b888b763b1b44e0fb23583d51a956ca054feec6b3c51",
+      "bytes": 6848
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/ai-entry.md",
+      "sha256": "035b13746fe13387d6326b2bfba0e503a95bd6be6234f0809204eb644596c9b4",
+      "bytes": 5400
+    },
+    {
+      "source": "mypocket",
+      "path": "docs/guides/finance-assistant-ios.md",
+      "sha256": "8879c34d4b9ad99bbf976f58b15983df039c0d0dd0757d48726760c7231d1f08",
+      "bytes": 14336
+    },
+    {
+      "source": "mypocket",
+      "path": "backend/docs/swagger.json",
+      "sha256": "b6aa4bb53cf1f9dbc56593d2a01b77c188948146cefe7806bc805d75d75c69cf",
+      "bytes": 309453
+    },
+    {
+      "source": "mypocket",
+      "path": "backend/internal/usecase/ai_advisor_context.go",
+      "sha256": "36b2e00280e8fe7604a9eb692634995cc89815c3f5f51d24eb7319eb8c4a135b",
+      "bytes": 10689
+    },
+    {
+      "source": "mypocket",
+      "path": "backend/internal/usecase/ai_advisor_tools.go",
+      "sha256": "c9941968b58aab868d63f6ed77b414b0b99582cee17099ed9141b2ebfa598387",
+      "bytes": 53104
+    },
+    {
+      "source": "mypocket",
+      "path": "backend/internal/usecase/ai_advisor_entry.go",
+      "sha256": "ffe74fe2f786d209d9ddb928c2b6c316ae6ee170e9fa6350708eb5b857e3b99b",
+      "bytes": 9305
+    },
+    {
+      "source": "mypocket",
+      "path": "backend/internal/controller/http/mcp_operation_catalog.go",
+      "sha256": "99f4ecefeb63bd88d74c5b3ccc44c5891b7ceeb492c30ddc207261252878f45c",
+      "bytes": 38203
+    },
+    {
+      "source": "ocr",
+      "path": "docs/api/MCP_INTEGRATION.md",
+      "sha256": "58eddb149502c2adb0c4c92a750c4f679ce18123f018cbb12eeffa86b3df09ef",
+      "bytes": 7208
+    },
+    {
+      "source": "ocr",
+      "path": "docs/api/OCR_RESPONSE.md",
+      "sha256": "866b9e072a0fd24c7561b85e53506a9fb244ee8c72c8f57ef254f9fd82becff4",
+      "bytes": 7467
+    },
+    {
+      "source": "ocr",
+      "path": "docs/architecture/SRS.md",
+      "sha256": "8be341328ea3f7a5203064b4da16d43bc46dcc62e4b7ac619643c9c56b6fc324",
+      "bytes": 7465
+    }
+  ],
+  "authority": "imported source snapshot; live tools/list and data reads remain authoritative"
+}
