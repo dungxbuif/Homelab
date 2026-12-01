@@ -32,8 +32,15 @@ intake), status `active`.
 
 `netbird-server` (management + signal, embedded relay off) and the
 `netbird-dashboard` UI on VM100. Relay and STUN run on the VPS as the
-`netbird-relay` Compose project (TCP 443 via HostSNI, UDP 3478);
+`netbird-relay` Compose project (TCP 443 via HostSNI, UDP 3478, and UDP 443
+published directly for QUIC);
 `netbird-relay.dungxbuif.com` resolves to the VPS from LAN DNS too.
+
+For remote desktop, Linux should connect to the Mac peer directly at
+`100.69.16.144:21118`. RouterOS forwards WAN UDP 51820 to the Mac's NetBird
+listener at `10.10.0.10:51820`, allowing ICE to establish P2P even when the
+remote Linux peer is behind a mobile hotspot. VM100 remains the routing peer
+for the broader `10.10.0.0/24` LAN, but is not in the direct Mac data path.
 
 ## Runtime
 
@@ -70,8 +77,24 @@ gets `AUTH_CLIENT_SECRET` etc. as env vars. 1Password paths (unverified).
 
 - Health: dashboard `https://netbird.dungxbuif.com/` loads and peers connect (no probe)
 - Logs: `docker service logs netbird_netbird-server` (Pi5)
+- Check the remote path at both ends with `netbird status --detail`. The Mac
+  peer should say `Connection type: P2P`; `Relay server address` may still be
+  populated as the available fallback and does not mean the active path is
+  relayed.
+- RustDesk direct-IP target: `100.69.16.144:21118`. Keep the ID-based session
+  only as a fallback while validating a new direct session.
+- Relay runtime is `/root/netbird-relay/docker-compose.yml` on the VPS. The
+  pre-QUIC backup is
+  `/root/netbird-relay/docker-compose.yml.bak-20261126-netbird-quic`.
+- Relay rollback: restore that backup and recreate only `netbird-relay`.
+- Router rollback: remove the NAT rule by its stable comment:
+  `/ip firewall nat remove [find comment=netbird-mac-p2p-20261126]`.
 - Known issue: if NetBird is down, remote admin access depends on LAN; keep a
   LAN path to the Pi5.
+- Known issue: a mobile hotspot can dominate latency after P2P succeeds. On
+  2026-11-26 the Linux-to-hotspot gateway hop averaged 14 ms and spiked to
+  107 ms with no packet loss; the end-to-end P2P sample averaged 55 ms and
+  spiked to 161 ms. This jitter is outside the VPS relay path.
 
 ## Gate status
 
@@ -89,5 +112,8 @@ gets `AUTH_CLIENT_SECRET` etc. as env vars. 1Password paths (unverified).
 
 ## Recent changes
 
+- 2026-11-26: published VPS relay UDP 443 for QUIC fallback, forwarded WAN
+  UDP 51820 to the Mac, verified Linux-to-Mac `P2P` (`srflx/prflx`), and
+  established RustDesk TCP directly to `100.69.16.144:21118`.
 - 2026-10-31: server `0.82.0`, dashboard `v2.96.0` applied.
 - 2026-10-31: three NetBird DBs enrolled in Databasus restore verification.

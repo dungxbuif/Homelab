@@ -28,7 +28,7 @@ This document outlines the configuration, network architecture, and security har
 
 *   **Model:** MikroTik hEX S (RB760iGS)
 *   **Architecture:** mmips (MediaTek MT7621A, 2-Core / 4-Threads)
-*   **Operating System:** RouterOS v7.18.2 (stable)
+*   **Operating System:** RouterOS v7.24.4 (stable, live-verified 2026-11-26)
 *   **Memory:** 256 MB RAM (typical free: ~196-206 MiB)
 *   **Static LAN IP:** `<MIKROTIK_IP>`
 *   **Core Role:** Primary Router & Local Gateway. Handles PPPoE dialing, NAT/firewall configurations, local subnet routing, and DHCP leases.
@@ -82,6 +82,25 @@ Because the MikroTik router does not maintain a return route config for `10.66.6
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 ```
 This masks the source IP of incoming VPN packets to look like they originate from the Pi 5's native IP (`<PI_IP>`), resolving the missing return path.
+
+### NetBird Mac P2P ingress
+
+RouterOS has one narrowly scoped destination NAT rule that makes the Mac
+NetBird WireGuard listener reachable from the WAN:
+
+```routeros
+/ip firewall nat add chain=dstnat action=dst-nat in-interface-list=WAN protocol=udp dst-port=51820 to-addresses=10.10.0.10 to-ports=51820 comment=netbird-mac-p2p-20261126
+```
+
+No additional forward rule is required with the live 2026-11-26 policy. Its
+last forward-chain rule drops only new WAN traffic with
+`connection-nat-state=!dstnat`, so this destination-NATed flow is allowed.
+The rule was verified to change the Linux-to-Mac NetBird path from relayed to
+P2P. Remove it by comment if rollback is required:
+
+```routeros
+/ip firewall nat remove [find comment=netbird-mac-p2p-20261126]
+```
 
 ---
 
