@@ -1,5 +1,16 @@
 # Current Homelab Stack
 
+## MyPocket web correction, 2026-12-08
+
+The protected `prod-0.0.8` release serves the MyPocket web app at
+`https://money.dungxbuif.com/`. VM100 Swarm runs `mypocket-api`,
+`mypocket-worker` and `mypocket-web` at 1/1. Pi5 routes `/api/v1/*` to the Go
+API and browser paths to the web service. Public root, wallet and transaction
+deep links, JS assets, API health and OpenAPI returned 200 after publication.
+Authenticated deployed-host parity UAT remains open. The [ops go-live
+receipt](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/blob/main/docs/deployments/2026-12-08-mypocket-web-golive.md)
+records the protected pipelines, immutable digests and route rollback copy.
+
 Audit baseline: 2026-10-216, reconciled by dated records through 2026-10-216.
 This is the current navigation/catalog surface, not a claim that every
 application workflow passed. See the
@@ -85,7 +96,7 @@ application readiness.
 | MezonHook | VM100 `mezonhook` | `mezonhook.dungxbuif.com` -> `tasks.mezonhook:8080` | Healthy task |
 | OpenClaw | VM100 `openclaw` | `openclaw.dungxbuif.com` -> `tasks.openclaw:18789` | Healthy task; do not confuse with retired GoClaw |
 | n8n | VM100 `n8n` | `n8n.dungxbuif.com` -> `tasks.n8n:5678` | Healthy task; public health probe 200 |
-| MyPocket | VM100 `mypocket-api`, `mypocket-worker` 1/1; `mypocket-web` 0/0 | `money.dungxbuif.com` -> `tasks.mypocket-api:8080` | API/worker `registry.dungxbuif.com/mypocket-api:release-20261016-7846945`; web image retained but service stopped. API health and Swagger UI return 200; root no longer serves web UI. See [API-only deployment](./deployments/mypocket-api-only-2026-10-13.md), [AI config sync](./deployments/mypocket-ai-config-2026-09-24.md), and [feedback/API-key rollout](./deployments/mypocket-feedback-api-key-2026-09-29.md) |
+| MyPocket | VM100 `mypocket-api`, `mypocket-worker`, `mypocket-web` 1/1 | `money.dungxbuif.com`: `/api/v1/*` -> `tasks.mypocket-api:8080`, browser paths -> `tasks.mypocket-web:80` | Protected `prod-0.0.8` release; root, deep links, assets, API health and OpenAPI return 200. Authenticated deployed-host UAT remains open. The [2026-10 API-only deployment](./deployments/mypocket-api-only-2026-10-13.md) is historical. |
 | NetBird | VM100 `netbird_netbird-server`, `netbird_netbird-dashboard`; VPS `netbird-relay`; enrolled VM100 routing peer | `netbird.dungxbuif.com`; relay `netbird-relay.dungxbuif.com` / `3478/udp` | Verified 2026-10-23: dashboard 200; relay Available via ws and STUN available on Mac/VM100; native Let's Encrypt renewal; VM100 `100.69.183.252` reports `10.10.0.0/24`, Mac `100.69.16.144`; LAN P2P verified, external-network access untested |
 | RustDesk OSS | VPS gateway `/root/rustdesk`: `hbbs` + `hbbr` with persistent `/root/rustdesk/data` | TCP `21115-21117`, UDP `21116`; browser WebSockets `21118-21119` blocked | Deployed 2026-10-23 with image digest `sha256:8ecdab65…`; P2P preferred, `hbbr` fallback; generated client key is gateway-local; external desktop session not yet tested |
 | RelayHub | VM100 Compose `relayhub-api`, `relayhub-worker`, `relayhub-nats`, `relayhub-redis`; old Swarm `relayhub` scaled to `0/0`; Pi5 local Compose now keeps only PostgreSQL running | `relayhub.dungxbuif.com` -> `relayhub-api:8080` | Production image live on VM100; public docs, OpenAPI, Admin UI and email/password login verified |
