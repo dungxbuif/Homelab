@@ -1,0 +1,611 @@
+{
+  "constraints": [
+    "No live consumer was changed or cut over.",
+    "No credential, private key, or host-key payload is recorded.",
+    "Live acceptance remains blocked unless the read-only GitLab probe passes."
+  ],
+  "consumers": {
+    "documentation": [
+      {
+        "line": 42,
+        "path": "automation/README.md",
+        "reference": "--tag homelab-automation-ee:local \\"
+      },
+      {
+        "line": 44,
+        "path": "automation/README.md",
+        "reference": "docker run --rm homelab-automation-ee:local --run"
+      },
+      {
+        "line": 51,
+        "path": "automation/README.md",
+        "reference": "-v \"$PWD:/workspace\" -w /workspace homelab-automation-ee:local \\"
+      },
+      {
+        "line": 54,
+        "path": "automation/README.md",
+        "reference": "-v \"$PWD:/workspace\" -w /workspace homelab-automation-ee:local \\"
+      },
+      {
+        "line": 23,
+        "path": "automation/ansible/README.md",
+        "reference": "- The forced-command backup key remains separate from the `automation` user."
+      },
+      {
+        "line": 39,
+        "path": "automation/ansible/README.md",
+        "reference": "-v \"$PWD:/workspace\" -w /workspace homelab-automation-ee:local \\"
+      },
+      {
+        "line": 44,
+        "path": "automation/ansible/README.md",
+        "reference": "-v \"$PWD:/workspace\" -w /workspace homelab-automation-ee:local \\"
+      },
+      {
+        "line": 60,
+        "path": "automation/backup-runner/README.md",
+        "reference": "`BACKUP_PI_RESOURCE_MODE=systemd` to enforce the stronger transient-scope"
+      },
+      {
+        "line": 62,
+        "path": "automation/backup-runner/README.md",
+        "reference": "to run if this launcher is missing, and strict systemd mode refuses to run when"
+      },
+      {
+        "line": 63,
+        "path": "automation/backup-runner/README.md",
+        "reference": "`systemd-run` is unavailable. This is a temporary guard while Pi5 still does"
+      },
+      {
+        "line": 117,
+        "path": "automation/backup-runner/README.md",
+        "reference": "shorter than the systemd service timeout, so a stuck job is reported before"
+      },
+      {
+        "line": 118,
+        "path": "automation/backup-runner/README.md",
+        "reference": "systemd eventually kills it."
+      },
+      {
+        "line": 149,
+        "path": "automation/backup-runner/README.md",
+        "reference": "The VM100 systemd unit keeps `PrivateTmp=yes`. Restic therefore must not create"
+      },
+      {
+        "line": 151,
+        "path": "automation/backup-runner/README.md",
+        "reference": "namespace cannot see systemd's private temporary directory. Set"
+      },
+      {
+        "line": 27,
+        "path": "automation/execution-environment/README.md",
+        "reference": "--tag homelab-automation-ee:local \\"
+      },
+      {
+        "line": 29,
+        "path": "automation/execution-environment/README.md",
+        "reference": "docker run --rm homelab-automation-ee:local"
+      },
+      {
+        "line": 48,
+        "path": "automation/execution-environment/experiments/README.md",
+        "reference": "`homelab-automation-ee:no-pip-20261015` image (recorded source image ID"
+      },
+      {
+        "line": 73,
+        "path": "automation/execution-environment/experiments/README.md",
+        "reference": "FROM homelab-automation-ee:alpine-experiment-20261015"
+      },
+      {
+        "line": 62,
+        "path": "automation/provisioner/README.md",
+        "reference": "`registry-gitlab.dungxbuif.com/dungxbuif/homelab-automation/provisioner` by commit"
+      },
+      {
+        "line": 11,
+        "path": "automation/semaphore/README.md",
+        "reference": "- Metadata: local SQLite file under `/ssd-data/infra/semaphore/data`"
+      },
+      {
+        "line": 12,
+        "path": "automation/semaphore/README.md",
+        "reference": "- Job repository: private local Git repository under `/ssd-data/infra/semaphore/repository`"
+      },
+      {
+        "line": 73,
+        "path": "automation/semaphore/README.md",
+        "reference": "The private GitLab project `dungxbuif/homelab-automation` now exists and CI runs"
+      },
+      {
+        "line": 112,
+        "path": "automation/semaphore/README.md",
+        "reference": "runner/systemd deployment, so there is no second schedule template to import"
+      },
+      {
+        "line": 142,
+        "path": "automation/semaphore/README.md",
+        "reference": "curl -fsS https://semaphore.dungxbuif.com/api/ping"
+      },
+      {
+        "line": 19,
+        "path": "docs/deployments/backup-scheduler-2026-10-06.md",
+        "reference": "The same window found independent deployment defects: VM100's systemd runner"
+      },
+      {
+        "line": 113,
+        "path": "docs/deployments/backup-scheduler-2026-10-06.md",
+        "reference": "VM100 systemd timers"
+      },
+      {
+        "line": 158,
+        "path": "docs/deployments/backup-scheduler-2026-10-06.md",
+        "reference": "does not kill processes or delete data; systemd's 12-hour service timeout is"
+      },
+      {
+        "line": 223,
+        "path": "docs/deployments/backup-scheduler-2026-10-06.md",
+        "reference": "config copy was created under `/tmp`. Docker runs outside systemd's private"
+      },
+      {
+        "line": 9,
+        "path": "docs/migrations/2026-10-24-copy-evidence.md",
+        "reference": "- Source: `/home/dungxbuif/workspace/vaults/homelab`, commit `b7e99deba2d94cd9ac0544d656b3e8afcb9f2662`."
+      },
+      {
+        "line": 14,
+        "path": "migration/README.md",
+        "reference": "| `pi5-swap.service` | Pi5 systemd unit deployed as `/etc/systemd/system/homelab-pi5-swap.service` for the 4 GiB NVMe swapfile | Current |"
+      },
+      {
+        "line": 81,
+        "path": "migration/README.md",
+        "reference": "`gitlab.dungxbuif.com` router to `tasks.gitlab_gitlab:80`. Public Git SSH"
+      },
+      {
+        "line": 88,
+        "path": "migration/README.md",
+        "reference": "The bundled GitLab Registry trial on `registry-gitlab.dungxbuif.com` is a"
+      }
+    ],
+    "gitlab_ci": {
+      "includes": [],
+      "jobs": [
+        {
+          "line": 19,
+          "name": ".docker-job",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 31,
+          "name": "validate:semaphore-bootstrap",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 42,
+          "name": "validate:automation-ee",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 84,
+          "name": "validate:experimental-ee",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 117,
+          "name": "build:automation-ee",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 140,
+          "name": "build:semaphore-runner-candidate",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 162,
+          "name": "build:provisioner",
+          "path": ".gitlab-ci.yml"
+        },
+        {
+          "line": 188,
+          "name": "deploy:homepage-production",
+          "path": ".gitlab-ci.yml"
+        }
+      ],
+      "path": ".gitlab-ci.yml",
+      "variables": [
+        {
+          "line": 12,
+          "name": "EE_IMAGE",
+          "path": ".gitlab-ci.yml",
+          "value": "'$CI_REGISTRY_IMAGE/automation-ee'"
+        },
+        {
+          "line": 13,
+          "name": "EE_TAG",
+          "path": ".gitlab-ci.yml",
+          "value": "'$CI_COMMIT_SHA'"
+        },
+        {
+          "line": 14,
+          "name": "SEMAPHORE_RUNNER_IMAGE",
+          "path": ".gitlab-ci.yml",
+          "value": "'$CI_REGISTRY_IMAGE/semaphore-runner'"
+        },
+        {
+          "line": 15,
+          "name": "DOCKER_TLS_CERTDIR",
+          "path": ".gitlab-ci.yml",
+          "value": "'/certs'"
+        },
+        {
+          "line": 16,
+          "name": "DOCKER_HOST",
+          "path": ".gitlab-ci.yml",
+          "value": "'tcp://docker:2376'"
+        },
+        {
+          "line": 17,
+          "name": "DOCKER_DRIVER",
+          "path": ".gitlab-ci.yml",
+          "value": "overlay2"
+        },
+        {
+          "line": 25,
+          "name": "DOCKER_CERT_PATH",
+          "path": ".gitlab-ci.yml",
+          "value": "'$DOCKER_TLS_CERTDIR/client'"
+        },
+        {
+          "line": 26,
+          "name": "DOCKER_TLS_VERIFY",
+          "path": ".gitlab-ci.yml",
+          "value": "'1'"
+        },
+        {
+          "line": 27,
+          "name": "ANSIBLE_CONFIG",
+          "path": ".gitlab-ci.yml",
+          "value": "'$CI_PROJECT_DIR/automation/ansible/ansible.cfg'"
+        },
+        {
+          "line": 93,
+          "name": "DOCKER_CERT_PATH",
+          "path": ".gitlab-ci.yml",
+          "value": "'$DOCKER_TLS_CERTDIR/client'"
+        },
+        {
+          "line": 94,
+          "name": "DOCKER_TLS_VERIFY",
+          "path": ".gitlab-ci.yml",
+          "value": "'1'"
+        },
+        {
+          "line": 95,
+          "name": "ANSIBLE_CONFIG",
+          "path": ".gitlab-ci.yml",
+          "value": "'$CI_PROJECT_DIR/automation/ansible/ansible.cfg'"
+        },
+        {
+          "line": 210,
+          "name": "HOMEPAGE_IMAGE_DIGEST",
+          "path": ".gitlab-ci.yml",
+          "value": "'sha256:c128afca4e026cfc4f33d4cf1c77adc8cb08f01215a3f2bde76a1ecca12b79fd'"
+        }
+      ]
+    },
+    "semaphore": {
+      "design_only_specs": [
+        "automation/semaphore/specs/ansible-apply.yaml",
+        "automation/semaphore/specs/ansible-check.yaml",
+        "automation/semaphore/specs/app-deploy.yaml",
+        "automation/semaphore/specs/backup-audit.yaml",
+        "automation/semaphore/specs/rollback.yaml",
+        "automation/semaphore/specs/route-publish.yaml",
+        "automation/semaphore/specs/tofu-apply-approved.yaml",
+        "automation/semaphore/specs/tofu-plan.yaml"
+      ],
+      "design_only_templates": [
+        "automation/semaphore/templates/host-audit.yaml"
+      ],
+      "live_templates": [
+        "automation/semaphore/templates/backup-client-release.yaml",
+        "automation/semaphore/templates/db-provision.yaml"
+      ],
+      "playbook_refs": [
+        {
+          "line": 5,
+          "path": "automation/semaphore/playbooks/backup-client-release.yml",
+          "reference": "import_playbook: ../../ansible/playbooks/backup-client-release.yml"
+        }
+      ],
+      "playbooks": [
+        "automation/semaphore/playbooks/backup-client-release.yml",
+        "automation/semaphore/playbooks/backup-health.yml",
+        "automation/semaphore/playbooks/db-provision.yml",
+        "automation/semaphore/playbooks/homepage-release.yml",
+        "automation/semaphore/playbooks/host-audit.yml",
+        "automation/semaphore/playbooks/source-smoke.yml"
+      ],
+      "project_resources": "automation/semaphore/project-resources.yaml",
+      "repository_refs": [
+        {
+          "line": 5,
+          "path": "automation/semaphore/project-resources.yaml",
+          "value": "main"
+        }
+      ],
+      "repository_urls": [
+        {
+          "line": 2,
+          "path": "automation/semaphore/project-resources.yaml",
+          "reference": "name: homelab-automation"
+        },
+        {
+          "line": 3,
+          "path": "automation/semaphore/project-resources.yaml",
+          "reference": "repository:"
+        },
+        {
+          "line": 4,
+          "path": "automation/semaphore/project-resources.yaml",
+          "reference": "url: ssh://git@gitlab.dungxbuif.com:2222/dungxbuif/homelab-automation.git"
+        },
+        {
+          "line": 9,
+          "path": "automation/semaphore/project-resources.yaml",
+          "reference": "repository: registry-gitlab.dungxbuif.com/dungxbuif/homelab-automation/automation-ee"
+        },
+        {
+          "line": 10,
+          "path": "automation/semaphore/project-resources.yaml",
+          "reference": "digest_variable: AUTOMATION_EE_IMAGE_DIGEST"
+        }
+      ],
+      "template_refs": [
+        {
+          "line": 2,
+          "path": "automation/semaphore/templates/backup-client-release.yaml",
+          "reference": "name: backup-client-release"
+        },
+        {
+          "line": 4,
+          "path": "automation/semaphore/templates/backup-client-release.yaml",
+          "reference": "repository: homelab-automation"
+        },
+        {
+          "line": 5,
+          "path": "automation/semaphore/templates/backup-client-release.yaml",
+          "reference": "revision: main"
+        },
+        {
+          "line": 7,
+          "path": "automation/semaphore/templates/backup-client-release.yaml",
+          "reference": "repository: registry-gitlab.dungxbuif.com/dungxbuif/homelab-automation/automation-ee"
+        },
+        {
+          "line": 23,
+          "path": "automation/semaphore/templates/backup-client-release.yaml",
+          "reference": "command: >-"
+        },
+        {
+          "line": 28,
+          "path": "automation/semaphore/templates/backup-client-release.yaml",
+          "reference": "command: test -s artifacts/backup-client-release.json"
+        },
+        {
+          "line": 1,
+          "path": "automation/semaphore/templates/db-provision.yaml",
+          "reference": "name: db-provision"
+        },
+        {
+          "line": 3,
+          "path": "automation/semaphore/templates/db-provision.yaml",
+          "reference": "playbook: playbooks/db-provision.yml"
+        },
+        {
+          "line": 4,
+          "path": "automation/semaphore/templates/db-provision.yaml",
+          "reference": "repository: Pi5 private playbooks"
+        },
+        {
+          "line": 5,
+          "path": "automation/semaphore/templates/db-provision.yaml",
+          "reference": "branch: main"
+        },
+        {
+          "line": 2,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "name: host-audit"
+        },
+        {
+          "line": 4,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "availability: design_only"
+        },
+        {
+          "line": 5,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "repository: homelab-automation"
+        },
+        {
+          "line": 6,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "revision: main"
+        },
+        {
+          "line": 8,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "repository: registry-gitlab.dungxbuif.com/dungxbuif/homelab-automation/automation-ee"
+        },
+        {
+          "line": 24,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "command: ansible-playbook automation/ansible/playbooks/audit.yml --limit ${target} --check"
+        },
+        {
+          "line": 26,
+          "path": "automation/semaphore/templates/host-audit.yaml",
+          "reference": "command: test -s artifacts/host-audit.json"
+        }
+      ]
+    },
+    "systemd_forced_command": {
+      "forced_commands": [
+        {
+          "class": "databases",
+          "command": "$executor databases",
+          "line": 7,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "class": "rustfs",
+          "command": "$executor rustfs",
+          "line": 8,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "class": "configs",
+          "command": "$executor configs",
+          "line": 9,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "class": "markers",
+          "command": "$executor markers",
+          "line": 10,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "class": "retention",
+          "command": "$executor retention",
+          "line": 11,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "class": "deep-verify",
+          "command": "$executor deep-verify",
+          "line": 12,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "class": "health",
+          "command": "$executor health",
+          "line": 13,
+          "path": "automation/backup-runner/pi-ssh-guard.sh"
+        },
+        {
+          "line": 45,
+          "path": "automation/backup-runner/pi-executor.sh",
+          "reference": "exec sudo -n /usr/local/sbin/homelab-backup-systemd-class \"$class\""
+        },
+        {
+          "line": 54,
+          "path": "automation/backup-runner/pi-executor.sh",
+          "reference": "exec sudo -n /usr/local/sbin/homelab-backup-systemd-class \"$class\""
+        },
+        {
+          "line": 63,
+          "path": "automation/backup-runner/pi-executor.sh",
+          "reference": "exec sudo -n /usr/local/sbin/homelab-backup-systemd-class \"$class\""
+        },
+        {
+          "line": 74,
+          "path": "automation/backup-runner/pi-executor.sh",
+          "reference": "exec sudo -n /usr/local/sbin/homelab-backup-systemd-class \"$class\""
+        },
+        {
+          "line": 27,
+          "path": "automation/backup-runner/pi-systemd-class.sh",
+          "reference": "scope=(systemd-run --scope --quiet -p \"CPUQuota=$cpu_quota\" -p \"MemoryMax=$memory_max\" -p \"IOWeight=$io_weight\")"
+        }
+      ],
+      "services": [
+        {
+          "command": "/opt/apps/homelab-backup/app/backup/scripts/check-backup-health.sh --notify",
+          "line": 22,
+          "path": "automation/backup-runner/systemd/homelab-backup-health.service"
+        },
+        {
+          "command": "/opt/apps/homelab-backup/app/automation/backup-runner/run-restore-drill.sh",
+          "line": 16,
+          "path": "automation/backup-runner/systemd/homelab-backup-restore-drill.service"
+        },
+        {
+          "command": "/opt/apps/homelab-backup/app/automation/backup-runner/run-vm100-scheduled.sh weekly-integrity",
+          "line": 17,
+          "path": "automation/backup-runner/systemd/homelab-backup-verify-weekly.service"
+        },
+        {
+          "command": "/opt/apps/homelab-backup/app/automation/backup-runner/run-vm100-scheduled.sh %i",
+          "line": 16,
+          "path": "automation/backup-runner/systemd/homelab-backup@.service"
+        }
+      ],
+      "source_only": [
+        "automation/backup-runner/homelab-backup-systemd-class.sudoers"
+      ],
+      "timers": [
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-configs.timer",
+          "unit": "homelab-backup@configs.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-database-instances.timer",
+          "unit": "homelab-backup@database-instances.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-databases.timer",
+          "unit": "homelab-backup@databases.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-gitlab.timer",
+          "unit": "homelab-backup@gitlab.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-health.timer",
+          "unit": "homelab-backup-health.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-restore-drill.timer",
+          "unit": "homelab-backup-restore-drill.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-retention.timer",
+          "unit": "homelab-backup@retention.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-rustfs.timer",
+          "unit": "homelab-backup@rustfs.service"
+        },
+        {
+          "line": 7,
+          "path": "automation/backup-runner/systemd/homelab-backup-verify-weekly.timer",
+          "unit": "homelab-backup-verify-weekly.service"
+        }
+      ]
+    }
+  },
+  "liveCheck": {
+    "reason": "host identity or network access unavailable",
+    "status": "LIVE_CHECK_BLOCKED"
+  },
+  "schemaVersion": 1,
+  "source": {
+    "head": "b7e99deba2d94cd9ac0544d656b3e8afcb9f2662",
+    "remote": "https://gitlab.dungxbuif.com/dungxbuif/homelab-automation.git",
+    "root": "/home/dungxbuif/workspace/vaults/homelab"
+  },
+  "target": {
+    "head": "7e9e078909828836e59f5ff4fd31719ca816a01b",
+    "remote": "ssh://gitlab.dungxbuif.com:2222/dungxbuif/homelab-ops.git",
+    "root": "/home/dungxbuif/workspace/homelab-ops-task1"
+  }
+}
