@@ -4,6 +4,7 @@ Dated evidence records kept for the current runtime (2026-10-31). Older records 
 
 ## Deployment evidence
 
+- [Identity, secret and app restoration handoff — 2027-01-02](/docs/deployments/2027-01-02-identity-secret-app-readiness.md) — Integrated work, exact production gates, and current limits
 - [Whiteboard SSO secret CLI — 2027-01-01](/docs/deployments/2027-01-01-whiteboard-secret-cli.md) — Native guarded reconciliation, snapshot rollback, and gates before production apply
 - [Secret file projection correction — 2027-01-01](/docs/deployments/2027-01-01-secret-file-projection-correction.md) — Host and format gates, recovery behavior, and blocked catalog entries; prepared without production writes
 - [Family migration through a Swarm secret — 2027-01-01](/docs/deployments/2027-01-01-family-migration-secret-file.md) — One-shot migration job, cleanup gates, and verification before application activation
