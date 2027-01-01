@@ -46,6 +46,20 @@ Updated 2027-01-02 after source OIDC merges and secret-engine review: code is pr
    deployed API, and prove effective read/write access. The prepared catalog
    and successful dry-run are not production acceptance.
 
+   The seven-machine-identity catalog assumes Infisical's **Homelab license**
+   budget of ten total human/machine identities; it is a target, not a license
+   observed on this instance. Infisical now offers that license free for
+   self-hosted, personal **non-commercial** use, including custom roles and
+   folder permissions. The owner must obtain it with their Community account,
+   OpenPGP public key, open-book exam and license agreement; it expires after
+   one year unless renewed. Because these apps may later be used in production,
+   confirm their intended commercial status before requesting or applying this
+   license. If eligible and issued, install it through the reviewed secret
+   delivery path, then adapt the reconciler to the licensed API and prove
+   positive and negative access. Otherwise redesign for an applicable plan or
+   manager before migrating any live secret. See [Infisical's license terms](https://infisical.com/homelab)
+   and [ops !256](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/256).
+
    [Ops !247](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/247)
    also corrected project setup: new projects request no default environments,
    and each declared `prod`/`shared` environment is read or created and
