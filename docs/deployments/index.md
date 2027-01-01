@@ -4,6 +4,7 @@ Dated evidence records kept for the current runtime (2026-10-31). Older records 
 
 ## Deployment evidence
 
+- [Local credential cleanup host gate — 2027-01-02](/docs/deployments/2027-01-02-local-credential-cleanup-host-gate.md) — Prevent a wrong-node execute receipt before per-app plaintext cleanup
 - [Infisical local-account decision — 2027-01-02](/docs/deployments/2027-01-02-infisical-local-auth-decision.md) — Human login baseline, canceled Google pilot, and remaining acceptance gates
 - [Secret migration checkpoint and scope gates — 2027-01-02](/docs/deployments/2027-01-02-secret-engine-checkpoint-gates.md) — Resume, recovery and effective-scope acceptance before live delivery
 - [Identity, secret and app restoration handoff — 2027-01-02](/docs/deployments/2027-01-02-identity-secret-app-readiness.md) — Integrated work, exact production gates, and current limits
