@@ -92,9 +92,12 @@ them as templates for PostgreSQL or reintroduce CouchDB into this workflow.
 ## Acceptance work still open
 
 The live executor needs a reviewed Pi5 PostgreSQL/PgBouncer adapter,
-verify-full TLS and `auth_query` evidence, Databasus API enrollment,
+verify-full TLS and an accepted role-auth path, Databasus API enrollment,
 Infisical credential projection, first-backup/restore proof, and a protected
-pipeline acceptance with negative network tests. The current Pi5 readback
-recorded zero TLS sessions and has not proven the `auth_query` target. Keep
+pipeline acceptance with negative network tests. The
+[2 January readback](../deployments/2027-01-02-pgbouncer-external-consumer-preflight.md)
+confirmed the current LAN listener rejects TLS-required clients and uses a
+bind-mounted `userlist.txt` without `auth_query`. Use a separately enrolled,
+private TLS pooler for an outside consumer; do not repurpose the LAN listener. Keep
 the old provisioner paused and treat any proposed resume/use as a separate
 mutating legacy operation until it is fully retired.

@@ -76,6 +76,12 @@ records reference claims and does not verify remote receipts or create any
 secret. Keep the protected live executor disabled until those checks pass and
 the reviewed ops code actually implements the backend.
 
+The [2 January Pi5 readback](../deployments/2027-01-02-pgbouncer-external-consumer-preflight.md)
+confirmed the current LAN PgBouncer listener rejects `sslmode=require` and
+uses a bind-mounted `userlist.txt` without `auth_query`. Do not point an
+external client or the protected apply job at that listener. A separate
+NetBird-scoped TLS pooler and its auth path must be installed and tested first.
+
 After that future cutover, a DB counts as onboarded only when the protected
 apply receipt, authenticated connectivity through PgBouncer, least-privilege
 checks, real backup/restore receipt and consumer health all pass. Adoption
