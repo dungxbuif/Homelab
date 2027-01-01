@@ -18,7 +18,18 @@ Updated 2027-01-02 after source OIDC merges and secret-engine review: code is pr
 3. On the exact target host, enroll the root-owned host identity, provision private recovery storage, establish Infisical machine identity, and run live scope probes. A 404 on a nonexistent owner resource is inconclusive, never proof of a denied consumer. Read evidence alone does not verify write denial or effective policy; the receipt keeps `production_accepted=false` until those gates are independently resolved.
 4. Per consumer, stage one secret, verify exact target bytes/owner/mode or Swarm attachment, restart only the declared consumer, perform a real application health/login/data probe, and retain its predecessor snapshot until accepted. Remove the corresponding local credential only after that consumer's rollback and functional tests pass. The eight blocked file entries are excluded from bulk cutover.
 5. For each personal app, finish release prerequisites. Read-only GitLab review confirmed Mac runner #9 availability, protected `prod-*` source tags, masked/protected/hidden `HOMELAB_OPS_PUSH_TOKEN`, protected ops receipt tags, and app-specific ops CI rules; token validity and release bot tag capability remain unproven. Create exactly one owner source `prod-<semver>` tag from app `main`; the app Mac pipeline builds and promotes a digest, and the ops pipeline alone migrates, deploys, verifies and rolls back on VM100. No manual second tag or app-pipeline SSH deployment.
-6. Use the protected stopped-baseline restoration workflow in [ops !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225) only after its merge and first capture/apply acceptance. Last observed personal app runtime baseline was stopped (0/0); recheck live state before any restore or release.
+6. The protected stopped-baseline restoration workflow in [ops !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225) is now merged into ops `main`. It still needs runner verification, a reviewed metadata capture enrolled on protected `main`, and first apply acceptance before restoring any app. Last observed personal app runtime baseline was stopped (0/0); recheck live state before any restore or release.
+
+### Stopped-app recovery source integration (2027-01-02)
+
+Ops !225 merged as `c3bd1deb` after a clean merge-tree check against current
+ops `main` and 14/14 focused tests. The protected web-pipeline jobs capture
+metadata, then can restore an explicitly reviewed stopped service group at its
+existing immutable digests with Docker version guards, health checks and
+replica-only rollback. No baseline JSON was enrolled and no service was scaled
+by this merge. The live runner ID/tag/protected status and the first capture
+and apply remain separate acceptance gates. This is internal recovery tooling;
+personal app login and public API behavior remain unchanged.
 
 ## Keycloak source parity decision
 
