@@ -570,11 +570,12 @@ Read-only checks on the running `gitlab/gitlab-ce:18.11.14-ce.0` container:
   active. The latest producer run started `2027-01-01 02:05:15 UTC`, exited
   with status `0`, and recorded local set `20270101T020515Z`; the separate
   sweep also exited `0`. A read-only Drive check found `COMPLETE` with that
-  run ID and the expected four payload/manifest/checksum filenames. No secret
-  environment values were printed.
+  run ID and the expected four payload/manifest/checksum filenames. An earlier
+  [full ciphertext stream readback](2027-01-01-gitlab-drive-20270101T020515Z-ciphertext-readback.md)
+  matched all stored SHA-256 digests. No secret environment values were printed.
 
-The scheduled set is evidence of a recent producer and remote marker; this
-preflight did **not** decrypt it, restore it, or prove the scoped pre-upgrade
+The scheduled set is evidence of a recent producer and ciphertext-integrity
+checked recovery point; this preflight did **not** decrypt it, restore it, or prove the scoped pre-upgrade
 PG17 database/config/data rollback set. Before changing the GitLab image,
 finish PVE console fingerprint verification, create and verify the declared
 pre-upgrade recovery set (including GitLab config/secrets under encryption),
