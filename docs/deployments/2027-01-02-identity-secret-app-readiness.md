@@ -56,15 +56,23 @@ Review findings before any apply:
   match the versioned RelayHub manifest digests.
 - Family binds `/opt/apps/family-tree/uploads` on its placement host. Verify
   the host and upload directory contents, backup/restore path, S3 access and
-  target database before reactivating it.
+  target database before reactivating it. Read-only inspection confirmed the
+  service is constrained to `vm100-prod`, the bind directory exists as
+  `ubuntu:ubuntu` mode `0700` and currently has zero files (4 KiB directory
+  allocation). Runtime metadata points at the `family-tree` bucket/prefix on
+  `https://storage.dungxbuif.com`; bucket contents and credentials were not
+  read. An empty local directory does not prove that S3 data is present.
 - MyPocket's old API/worker specs include credentials in environment keys,
   including Google, database, cookie/JWT, AI/OCR and S3 related keys. The
   capture contains key names only. Do not treat restoration of this old spec
   as the Infisical migration or the OIDC release. Review and migrate each
   credential before retiring its local predecessor.
 - Whiteboard/devtool has separate backend, collaboration and worker Swarm
-  secret references plus an MCP audit volume. Verify secret ownership and
-  audit-volume placement before restarting the group.
+  secret references plus an MCP audit volume. Read-only inspection confirmed
+  `devtool-mcp` is constrained to `vm100-prod`, attaches
+  `whiteboard_mcp-audit` at `/var/lib/whiteboard-mcp`, and the named Docker
+  volume exists on that host. Its contents and secret values were not read;
+  verify their ownership and functional behavior before restarting the group.
 
 No `RESTORE_ACTION=apply` pipeline has run. After resolving the above, enroll
 reviewed baseline metadata on protected ops `main`, recheck Docker service
