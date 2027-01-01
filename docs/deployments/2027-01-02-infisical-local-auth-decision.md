@@ -22,3 +22,11 @@ Status: owner decision accepted 2027-01-02; no Infisical authentication cutover 
 3. Continue the reviewed Infisical machine-identity and consumer-secret migration plan independently. For each consumer, prove its runtime read, health and rollback before removing its old local credential.
 
 No application API, schema or user-facing behavior changed here. Revisit Infisical SSO only through a new reviewed proposal if the owner requests it.
+
+## Secret-migration contract correction
+
+The secret-migration integration branch still declares Infisical Google login as stage 2, requires its callback/client fields in the identity catalog, and includes an unused Google OAuth secret as an active migration target. That conflicts with the local-account decision and could mislead an operator into provisioning the canceled client.
+
+The correction uses four ordered stages: Keycloak identity, Infisical machine-identity and secret migration, per-app rollout, then per-app local credential cleanup. The machine-identity catalog, JSON schema, validator, ordering report, secret map, CLI help, module README and focused tests remove the canceled Google OAuth bootstrap target and account-link blocker. The Infisical local owner account, canonical plural hostname, machine identities, and license-bypass prohibition remain. No live OAuth client, secret, user, app or service was changed by this correction.
+
+Verification on the ops correction branch: `validate` passed with 88 catalog entries, 13 projects and seven machine identities; `check-order` emitted four stages and `local-account` with no Google account-link gate; the wave-0 plan emitted zero delivery steps and 12 bootstrap custody entries; 98 focused unit tests passed with one optional binary test skipped; `git diff --check` passed. The old Google stage name occurs only as a negative regression fixture. The integration branch still needs a clean merge check after this correction is merged. Do not mark the secret-migration integration MR ready solely because this correction passes: its live custody, scope, backup, consumer and rollback gates remain separate.
