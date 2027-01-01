@@ -18,7 +18,7 @@ Updated 2027-01-02 after source OIDC merges and secret-engine review: code is pr
 3. On the exact target host, enroll the root-owned host identity, provision private recovery storage, establish Infisical machine identity, and run live scope probes. A 404 on a nonexistent owner resource is inconclusive, never proof of a denied consumer. Read evidence alone does not verify write denial or effective policy; the receipt keeps `production_accepted=false` until those gates are independently resolved.
 4. Per consumer, stage one secret, verify exact target bytes/owner/mode or Swarm attachment, restart only the declared consumer, perform a real application health/login/data probe, and retain its predecessor snapshot until accepted. Remove the corresponding local credential only after that consumer's rollback and functional tests pass. The eight blocked file entries are excluded from bulk cutover.
 5. For each personal app, finish release prerequisites. Read-only GitLab review confirmed Mac runner #9 availability, protected `prod-*` source tags, masked/protected/hidden `HOMELAB_OPS_PUSH_TOKEN`, protected ops receipt tags, and app-specific ops CI rules; token validity and release bot tag capability remain unproven. Create exactly one owner source `prod-<semver>` tag from app `main`; the app Mac pipeline builds and promotes a digest, and the ops pipeline alone migrates, deploys, verifies and rolls back on VM100. No manual second tag or app-pipeline SSH deployment.
-6. The protected stopped-baseline restoration workflow in [ops !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225) is now merged into ops `main`. It still needs runner verification, a reviewed metadata capture enrolled on protected `main`, and first apply acceptance before restoring any app. Last observed personal app runtime baseline was stopped (0/0); recheck live state before any restore or release.
+6. The protected stopped-baseline restoration workflow in [ops !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225) is now merged into ops `main`. Runner verification and four capture-only jobs passed. A reviewed baseline still needs enrollment on protected `main`, and the first apply needs live acceptance before restoring any app. Last observed personal app runtime baseline was stopped (0/0); recheck live state before any restore or release.
 
 ### Stopped-app recovery source integration (2027-01-02)
 
@@ -27,9 +27,43 @@ ops `main` and 14/14 focused tests. The protected web-pipeline jobs capture
 metadata, then can restore an explicitly reviewed stopped service group at its
 existing immutable digests with Docker version guards, health checks and
 replica-only rollback. No baseline JSON was enrolled and no service was scaled
-by this merge. The live runner ID/tag/protected status and the first capture
-and apply remain separate acceptance gates. This is internal recovery tooling;
-personal app login and public API behavior remain unchanged.
+by this merge. This is internal recovery tooling; personal app login and
+public API behavior remain unchanged.
+
+Runner #10 was observed online, protected, assigned to ops and tagged
+`homelab-vm100-deploy`. Capture-only pipelines on protected ops `main` passed:
+[RelayHub #224](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/224),
+[Family #225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/225),
+[MyPocket #226](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/226),
+and [Whiteboard/devtool #227](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/227).
+Each emitted a metadata-only `stopped-app-*-candidate.json` artifact. These
+captures prove the read path and show the old digest/configuration, not that
+the old runtime is safe to restore. The artifacts have a seven-day GitLab
+retention setting; the baseline's capture-age guard is shorter and must be
+rechecked before apply.
+
+Review findings before any apply:
+
+- RelayHub's app service still references `relayhub_v1_staging_db`. Check the
+  actual secret target and database role against the intended production DB;
+  the name alone is inconclusive. Its API/admin images match the versioned
+  RelayHub manifest digests.
+- Family binds `/opt/apps/family-tree/uploads` on its placement host. Verify
+  the host and upload directory contents, backup/restore path, S3 access and
+  target database before reactivating it.
+- MyPocket's old API/worker specs include credentials in environment keys,
+  including Google, database, cookie/JWT, AI/OCR and S3 related keys. The
+  capture contains key names only. Do not treat restoration of this old spec
+  as the Infisical migration or the OIDC release. Review and migrate each
+  credential before retiring its local predecessor.
+- Whiteboard/devtool has separate backend, collaboration and worker Swarm
+  secret references plus an MCP audit volume. Verify secret ownership and
+  audit-volume placement before restarting the group.
+
+No `RESTORE_ACTION=apply` pipeline has run. After resolving the above, enroll
+reviewed baseline metadata on protected ops `main`, recheck Docker service
+versions and capture age, apply one app at a time, and accept readiness/data
+checks before starting the new OIDC release path.
 
 ## Keycloak source parity decision
 
