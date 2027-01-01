@@ -230,6 +230,12 @@ prerequisites:
 > 3. Đã cài `amcheck` trên `gitlabhq_production`, chạy `gitlab-rake gitlab:check SANITIZE=true` PASS và `batched_background_migrations` = `0` pending.
 > 4. Đã chụp bản backup pre-upgrade của `gitlabhq_production` (PG 17.12) + `/opt/apps/gitlab/config` (kèm `gitlab-secrets.json` mã hóa).
 > 5. Có **Codex GO nội bộ** cho Chặng 2.
+> 6. Bản Drive GitLab cùng phiên bản đã có receipt `full_restore_verified` từ
+>    [rehearsal cô lập trên VM100](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/blob/main/automation/gitlab-backup/ISOLATED_RESTORE.md).
+>    MR ops [!249](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/249)
+>    mới cung cấp mã nguồn và kiểm thử; **chưa có receipt chạy thật** cho set
+>    `20270101T020515Z`. Không diễn giải kiểm tra checksum ciphertext thành
+>    bằng chứng restore thành công.
 
 - **Bước 2A (`18.11.14-ce.0 → 19.2.11-ce.0`):** scale `gitlab_gitlab` về `0`, chờ container thoát sạch (tránh trùng socket Gitaly), cập nhật digest `sha256:ea8dabbb94bba5e845bf156e1c08ea8cf82eeb29f641ab1fc30628480674335f` (giữ healthcheck start period 15m), chờ hội tụ `1/1`, xác minh `db:migrate:status`, background migrations hoàn tất 100%, `gitlab:check`, sign-in `200`, `git ls-remote`, `registry-gitlab` khớp baseline sống đo trước cắt (LAN vs public/VPS).
 - **Bước 2B (`19.2.11-ce.0 → 19.5.11-ce.0`):** lặp quy trình scale `0` → deploy digest `sha256:dc89bd4f5c7f1fa2061d1865f7b5c57d0bef06639646ef82f87b47f33aa36b1a` → chờ migrations + background migrations hoàn tất → xác nhận trực tiếp bên trong container `/opt/gitlab/embedded/postgresql/18/bin/pg_dump --version` trả **`18.7`** → nghiệm thu toàn bộ tuyến LAN/VPS/SSH/Registry khớp baseline sống.
