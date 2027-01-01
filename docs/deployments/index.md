@@ -1,9 +1,10 @@
 # Deployment evidence
 
-Dated evidence records kept for the current runtime (2026-10-31). Older records live in git history.
+Dated evidence records for the current runtime. Older records live in git history.
 
 ## Deployment evidence
 
+- [PostgreSQL 16 → 18.7 sequential upgrade — 2027-01-01](/docs/deployments/2027-01-01-postgresql-18-7-upgrade.md) — Three-stage compatibility decision, failed-attempt recovery, Stage1 preparation and live gate
 - [Local credential cleanup host gate — 2027-01-02](/docs/deployments/2027-01-02-local-credential-cleanup-host-gate.md) — Prevent a wrong-node execute receipt before per-app plaintext cleanup
 - [Infisical local-account decision — 2027-01-02](/docs/deployments/2027-01-02-infisical-local-auth-decision.md) — Human login baseline, canceled Google pilot, and remaining acceptance gates
 - [Secret migration checkpoint and scope gates — 2027-01-02](/docs/deployments/2027-01-02-secret-engine-checkpoint-gates.md) — Resume, recovery and effective-scope acceptance before live delivery
