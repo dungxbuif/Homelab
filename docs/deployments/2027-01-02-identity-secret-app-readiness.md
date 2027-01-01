@@ -29,6 +29,21 @@ Updated 2027-01-02 after source OIDC merges and secret-engine review: code is pr
    secret value, effective scope or custody. Do not mark the migration
    accepted or start consumers until the actual projects/identities exist and
    the positive and negative access probes pass.
+
+   A further read-only API review found that the running Infisical v0.167.32
+   uses `GET /api/v2/organizations/{organizationId}/workspaces` and
+   `GET /api/v1/identities?orgId=...`; the draft reconciler used older list
+   calls. More critically, its identity membership API does not accept the
+   catalog's `environment`/`paths` fields, and this instance has no custom-RBAC
+   license configured. A project-wide `viewer` binding would not satisfy the
+   declared folder boundary. [Ops !246](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/246)
+   corrected the read routes and now blocks live reconciliation *before any
+   project or identity mutation*. The fix passed 79 relevant tests (one optional
+   native test skipped) and catalog validation; no live reconciliation ran.
+   Keep Infisical human login local as decided. Before enabling machine
+   identities, choose a supported scope model, implement it against the
+   deployed API, and prove effective read/write access. The prepared catalog
+   and successful dry-run are not production acceptance.
 4. Per consumer, stage one secret, verify exact target bytes/owner/mode or Swarm attachment, restart only the declared consumer, perform a real application health/login/data probe, and retain its predecessor snapshot until accepted. Remove the corresponding local credential only after that consumer's rollback and functional tests pass. The eight blocked file entries are excluded from bulk cutover.
 5. For each personal app, finish release prerequisites. Read-only GitLab review confirmed Mac runner #9 availability, protected `prod-*` source tags, masked/protected/hidden `HOMELAB_OPS_PUSH_TOKEN`, protected ops receipt tags, and app-specific ops CI rules; token validity and release bot tag capability remain unproven. Create exactly one owner source `prod-<semver>` tag from app `main`; the app Mac pipeline builds and promotes a digest, and the ops pipeline alone migrates, deploys, verifies and rolls back on VM100. No manual second tag or app-pipeline SSH deployment.
 6. The protected stopped-baseline restoration workflow in [ops !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225) is now merged into ops `main`. Runner verification and four capture-only jobs passed. A reviewed baseline still needs enrollment on protected `main`, and the first apply needs live acceptance before restoring any app. Last observed personal app runtime baseline was stopped (0/0); recheck live state before any restore or release.
