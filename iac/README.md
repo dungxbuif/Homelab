@@ -1,4 +1,10 @@
-# Proxmox Kubernetes IaC Runbook
+# Historical Kubernetes IaC Runbook
+
+> **HISTORICAL ONLY: DO NOT RUN.** Kubernetes is not present in the current
+> homelab. This directory documents a retired design and is excluded from the
+> active automation inventory. It must not be used to create VMs, install
+> kubeadm/kube-vip, or modify VM100. The active automation plan is documented
+> in [`../docs/superpowers/plans/2026-10-13-homelab-automation-control-plane.md`](../docs/superpowers/plans/2026-10-13-homelab-automation-control-plane.md).
 
 This directory is the automation entrypoint for building a demo Kubernetes HA control-plane on Proxmox.
 
@@ -402,14 +408,21 @@ Failure test:
 
 ## Future Ingress: Caddy To Kubernetes
 
-The current homelab ingress boundary is Caddy on the Raspberry Pi 5. Future Kubernetes workloads should integrate with that existing edge instead of exposing random NodePorts directly.
+> This entire section is a historical design snapshot. Caddy on Orange Pi
+> (`10.10.0.2`) is retired and must not be restored from these instructions.
+> The current edge is Pi5 Traefik with file-provider routes and Rathole; no
+> Kubernetes ingress is active in the lab.
+
+The historical design assumed Caddy on the Orange Pi Zero 3 (`10.10.0.2`).
+That edge was later retired; this section is retained only to explain the old
+Kubernetes ingress proposal.
 
 Recommended future model:
 
 ```text
 Internet / LAN client
   -> VPS / Rathole tunnel
-  -> Pi 5 Caddy
+  -> Orange Pi Caddy
   -> Kubernetes ingress endpoint
   -> Kubernetes Service
   -> Pods
@@ -418,7 +431,7 @@ Internet / LAN client
 Internal LAN model:
 
 ```text
-client -> AdGuard split-horizon DNS -> Pi 5 Caddy -> K8s ingress/service
+client -> AdGuard split-horizon DNS -> Orange Pi Caddy -> K8s ingress/service
 ```
 
 Recommended K8s ingress options:

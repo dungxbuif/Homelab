@@ -1,83 +1,84 @@
----
-type: Reference
-title: "Proxmox Hypervisor Guide (AWS Lab Repurpose)"
-description: "Proxmox VE hypervisor role after the K8s cluster retirement — repurposed as a self-hosted AWS practice lab"
-timestamp: 2026-08-17T00:00:00Z
----
+# Proxmox Production Hypervisor
 
-# 🖥️ Proxmox VE Guide (AWS Lab Repurpose)
+Proxmox at `10.10.0.20` hosts **production VM100**. The earlier AWS-only
+description is superseded; do not treat the whole hypervisor or VM100 as
+ephemeral. Current VM100 service/storage details are in [VM100.md](./VM100.md).
 
-> **Host:** Proxmox VE — LAN IP `10.10.0.20` / Tailnet `100.64.0.3` — 12 vCPUs / 32 GB RAM / ~375 GB LVM-Thin.
-> **Current role:** Self-hosted **AWS practice lab** (LocalStack / EKS-like clusters / eksctl / SAA study).
-> **Previous role (retired 2026-08):** 3-node HA Kubernetes cluster host. Those docs are archived in [`archived/k8s-v2/`](./archived/).
+## Placement and Storage
 
----
+| Field | Current documented state |
+|---|---|
+| Production VM | `100`, `vm100-prod`, LAN `10.10.0.31` |
+| DB operations VM | `110`, `db-ops`, LAN `10.10.0.32` |
+| VM100 allocation | 6 vCPU, 16 GB RAM, 200 GiB disk per deployment record |
+| Guest filesystem | ext4 root ~194 GiB; 65 GiB used, 130 GiB free in the 2026-09-16 SSH sample |
+| Guest persistent state | GitLab config/data/repositories/Registry trial, app bind mounts and runtime volumes |
+| Database placement | Pi5; never infer GitLab DB is on Proxmox from its application placement |
+| Retired VMs | `101/102` removed per migration record; no hypervisor-side confirmation in this audit |
+| Current recovery target | Only `local` (directory, ~89 GB free) and `local-lvm` (~85 GB free at VM110 creation, ~77% thin-pool usage); no PBS/NAS target |
+| Historical design | HA K8s, kube-vip, Longhorn and old workload topology; no such cluster or VM is active |
 
-## 🔄 Role Change (2026-08)
+The Proxmox metadata name remains the legacy `k8s-cp-1`; the guest and
+automation identity are `vm100`/`vm100-prod`. Guest disk increased from 80 to
+200 GiB on 2026-09-15. After restart,
+`discard=on` and guest `fstrim` returned thin-pool capacity in the recorded
+audit. These are dated observations; logical guest free space is not proof
+of current physical thin-pool headroom. Inspect `qm config 100`, storage
+status and `lvs` before another resize or allocation cleanup.
 
-The Proxmox host used to run three Ubuntu VMs (`k8s-cp-1/2/3`, VM IDs 100–102)
-forming a stacked-etcd HA Kubernetes cluster (VIP `10.10.0.30` via kube-vip,
-Traefik ingress, Longhorn storage, ArgoCD GitOps). All user-facing workloads from
-that cluster were **migrated to the Mac mini** (`10.10.0.10`) — see
-[MAC.md](./MAC.md) and the archived migration record
-[`archived/k8s-v2/k8s/migration_k8s_to_mac.md`](./archived/k8s-v2/k8s/migration_k8s_to_mac.md).
+## Operations and Recovery
 
-After the migration the K8s app namespaces were deleted and the cluster is
-being **torn down**. The Proxmox host is now repurposed as a self-hosted AWS lab:
-- **Goal:** hands-on practice for AWS SAA certification and EKS / managed-service
-  workflows that map cleanly to AWS.
-- **Tooling:** LocalStack (AWS emulator), k3s/eksctl-style clusters, Terraform
-  against the Proxmox API for ephemeral VMs, Ansible for OS config.
-- **Lifecycle:** lab VMs are **ephemeral** — spin up, practice, tear down. No
-  persistent production state lives on Proxmox anymore.
+- Protect VM100 from generic lab teardown and old Terraform state. Historical
+  K8s state can still reference VM IDs now reused for production and must never
+  be loaded by the active automation inventory.
+- Back up IaC state before reconciliation; do not run a generic
+  `terraform destroy` against the historical workspace.
+- GitLab data lives on VM100 but its PostgreSQL DB is on Pi5. A VM snapshot
+  alone does not constitute a complete application backup; use the
+  [GitLab runbook](./services/gitlab.md) and verify restore consistency.
+- Stop stateful workloads before destructive storage changes. Do not delete
+  an allocated volume simply because it appears unused; reconcile VM/CT
+  disks, snapshots and mounts first.
+- [PRE_REQUIRE.md](./PRE_REQUIRE.md) covers generic API/SSH prerequisites;
+  it does not authorize recreating the retired cluster.
 
-The full K8s-era operational history (cluster bootstrap, Longhorn config review,
-recovery guide, DB inventory, CICD) is preserved in
-[`archived/k8s-v2/`](./archived/k8s-v2/) for reference.
+## Active OpenTofu Boundary
 
----
+The VM100 import module uses the current `homelab-vm100-iac` SSH-key comment;
+the former Kubernetes-era comment was removed because it caused the module's
+retired-target contract test to report a false positive. This is a comment-only
+identity cleanup and does not change the public key material or VM access.
 
-## 🔧 IaC Prerequisites (still applicable)
+The active module is
+[`automation/tofu/proxmox/`](../automation/tofu/proxmox/). It models only the
+existing VM ID `100` and uses an explicit import block. The module has
+`prevent_destroy = true`; it does not contain VM IDs `101`/`102`, Kubernetes
+nodes, kube-vip, or a cluster target. The first CI plan must be
+import-only or a reviewed zero-destroy delta before any sizing change.
 
-Provisioning lab VMs on Proxmox still uses Terraform + Ansible against the
-Proxmox API. The prerequisite setup (API tokens, SSH keys) is unchanged:
+The current import backend is a private local state path on the controlled
+runner. A RustFS state backend is a later change and requires bucket
+versioning, credentials, locking, and restore verification first. Proxmox API
+tokens are supplied by protected CI variables and never stored in Git.
 
-📖 [PRE_REQUIRE.md](./PRE_REQUIRE.md) — Proxmox VE API token & SSH key setup for
-Terraform/Ansible automation. (The procedure is generic; only the *purpose*
-shifted from K8s to AWS-lab VMs.)
+## Optional Practice Lab
 
----
+No Kubernetes or other practice VM is part of the current lab inventory. A
+future practice VM requires an explicit request, a dedicated VM ID, isolated
+OpenTofu state, and a separate automation inventory; it must not share VM100's
+production lifecycle.
 
-## 🗂️ Existing IaC Layout
+## DB operations boundary
 
-```
-iac/
-├── terraform/        # Proxmox VM provisioning (Terraform/OpenTofu)
-└── ansible/          # OS config + runtime install (group_vars, roles)
-```
+VM110 is the dedicated backup/restore and database-operations worker. It does
+not host production PostgreSQL, CouchDB, Redis or RustFS data. It is on the
+same Proxmox/local-lvm failure domain as VM100, so it isolates workload CPU,
+RAM and IO but does not replace an external backup target. Its active OpenTofu
+module is `automation/tofu/proxmox-db-ops/`; import and no-op plan evidence are
+required before Ansible owns its runtime.
 
-> [!NOTE]
-> `iac/terraform/` still holds the **K8s cluster** state (`terraform.tfstate` for
-> `k8s-cp-1/2/3`). Before reusing it for the AWS lab, back up that state and
-> branch a new working directory (e.g. `iac/terraform/aws-lab/`) so a stray
-> `terraform destroy` does not touch any still-running K8s nodes until the
-> cluster teardown is confirmed.
+## Historical Context
 
----
-
-## ✅ Recommended Next Steps for the AWS Lab
-
-1. **Confirm K8s cluster teardown** (the 3 Proxmox VMs can be destroyed via
-   `terraform destroy` in `iac/terraform/` — this is a separate, destructive
-   infra action; do not run it unattended).
-2. **Branch the IaC** into `iac/terraform/aws-lab/` with its own state, keyed by
-   lab name (e.g. `eks-practice`, `localstack`). Lab VMs should be tagged so they
-   are easy to filter and destroy.
-3. **LocalStack** — run the AWS emulator (S3, SQS, Lambda, etc.) either as a
-   Proxmox VM container or docker-compose on a lab VM. The previous K8s
-   LocalStack deployment (namespace `localstack`, retired) is archived at
-   [`iac/k8s/localstack/`](../iac/k8s/localstack/) for reference config.
-4. **eksctl / k3s** — practice EKS-style managed clusters using k3s on Proxmox
-   VMs to approximate AWS managed Kubernetes without the cloud bill.
-5. **Teardown discipline** — lab VMs are disposable. Document a one-command
-   `terraform destroy -var lab=<name>` workflow so nothing lingers.
+The former AWS-only guide is preserved in
+[the archive](./archived/superseded-topology/proxmox-aws-only-before-20260916.md).
+The original K8s design remains in [k8s-v2](./archived/k8s-v2/PROXMOX.k8s.md).
