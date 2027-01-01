@@ -129,8 +129,15 @@ Review findings before any apply:
   secret references plus an MCP audit volume. Read-only inspection confirmed
   `devtool-mcp` is constrained to `vm100-prod`, attaches
   `whiteboard_mcp-audit` at `/var/lib/whiteboard-mcp`, and the named Docker
-  volume exists on that host. Its contents and secret values were not read;
-  verify their ownership and functional behavior before restarting the group.
+  volume exists on that host. Follow-up metadata inspection on 2027-01-02
+  found one 11,412-byte audit file, mode 0600 and UID/GID 1001; the pinned MCP
+  image runs as `pwuser` UID/GID 1001. The `whiteboard` database exists on Pi5
+  with 59 public tables owned by role `whiteboard`. Backend, collaboration and
+  feature worker still reference their three existing Swarm secrets, and all
+  four services remain 0/0. No audit content or secret value was read. These
+  checks clear the volume ownership and database-presence questions, but do
+  not prove the DSN, secret contents, app data path or functional login; verify
+  those before restarting the group.
 
 No `RESTORE_ACTION=apply` pipeline has run. After resolving the above, enroll
 reviewed baseline metadata on protected ops `main`, recheck Docker service
