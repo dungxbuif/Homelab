@@ -11,6 +11,15 @@ tags: [gitlab, backup, restore, runbook, recovery]
 
 # GitLab Backup and Restore
 
+> **Current operational readback (2027-01-02):** VM120 owns the daily native
+> backup and separate sweep. Both systemd timers are active; the latest backup
+> service and sweep service returned `Result=success`. The latest observed Drive
+> set is `20270101T020515Z`, with a matching `COMPLETE` marker and a
+> [full ciphertext checksum readback](../deployments/2027-01-01-gitlab-drive-20270101T020515Z-ciphertext-readback.md).
+> Decryption and a same-version isolated restore of this set remain unproven.
+> The 2026-10-31/11-01 details below are historical, not current timer or
+> recoverability acceptance.
+
 > Follow-up 2026-11-02: [two-day backup audit](../deployments/backup-audit-2026-11-02.md). Backup completion and current restore-verification gaps are recorded separately.
 
 
@@ -52,7 +61,7 @@ The decryption key is the 1Password item `backup - gitlab - age private key` in 
 
 | Item | Behaviour |
 |---|---|
-| Schedule | `homelab-gitlab-backup.timer`, daily 02:00 (**installed, currently disabled**; enabling it is a decision for the owner) |
+| Schedule | VM120 `homelab-gitlab-backup.timer` and `homelab-gitlab-backup-sweep.timer` are active. Latest observed starts: backup `2027-01-01 02:05:15 UTC`, sweep `2027-01-01 05:02:46 UTC`; both exited `0`. Check `systemctl list-timers --all` before relying on the next run. |
 | Retries | rclone retries 5 times with a 20 s pause on transient Drive errors |
 | Cleanup | Any failure before promotion removes the local work directory, the files left inside the container (including `db/`, `repositories/` and `*.tar.gz` staging) and the remote partial directory, then sends one alert |
 | Foreign backup | A run refuses to start while another GitLab backup process is running and never touches its files |
@@ -70,6 +79,17 @@ The decryption key is the 1Password item `backup - gitlab - age private key` in 
 | Only the registry lost | Section 7 |
 
 ## 4. Restore on a host (A and B)
+
+**Production/disaster recovery only:** the command below restores into its
+specified target and drops that target's GitLab database. It is **not** the
+isolated pre-upgrade restore rehearsal. Never point it at VM120 for a rehearsal.
+The historical `gitlab-restore-rehearsal.py` cited in Section 8 is absent from
+current `homelab-ops/main`; recover and review its source or build a new
+isolated verifier before claiming a rehearsal of the current set. Require a
+separate, disposable target with no published ports or production tunnel,
+Sidekiq disabled, pinned matching GitLab version, an independently checked
+host key, enough scratch storage, and a reviewed cleanup/verification receipt.
+The existing live restore script does not enforce these isolation properties.
 
 Prerequisites on the target:
 
