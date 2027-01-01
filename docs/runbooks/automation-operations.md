@@ -14,9 +14,13 @@ stale_after: "2027-01-29T00:00:00+07:00"
 
 The former UI-based control plane was retired on 2026-11-02 (see
 [decisions](../decisions.md)); its leftover Swarm services and Pi5 route are
-an open decommission item there. The only apply path is a GitLab CI job on the
-protected VM100 runner (`homelab-vm100-deploy`). The playbooks below are run
-from CI or as a reviewed local step; the former design-only contracts
+an open decommission item there. Normal production app deployments run from
+the protected VM100 runner (`homelab-vm100-deploy`) under the
+[release contract](../standards/ci-cd-runner-contract.md). Other infrastructure
+changes use their own reviewed, protected path. The legacy DB provisioner is
+still running, while the new [DB workflow](db-provisioning.md) is source-only
+and cannot apply live changes. The playbooks below are run from CI or as a
+reviewed local step; the former design-only contracts
 (`ansible-check`, `ansible-apply`, `tofu-plan`, `tofu-apply-approved`,
 `route-publish`, `backup-audit`, `app-deploy`, `rollback`) were removed with
 the old control plane. Run apply-type changes through reviewed CI/CLI.
@@ -29,7 +33,8 @@ the [Lab IaC automation rebuild plan](../superpowers/plans/2026-10-31-lab-iac-au
 
 | Playbook | Boundary |
 | --- | --- |
-| `db-provision` (provisioner request) | Mutating. Creates DB + owner, Swarm secret, catalog entry. See [DB provisioning](db-provisioning.md). |
+| `db-provision` (legacy provisioner request) | Mutating PostgreSQL path; still deployed, not the target workflow. See [DB provisioning](db-provisioning.md). |
+| `automation/database_provisioning` (new ops source) | Read-only plan and protected dry-run; live backend unenrolled. Creates no DB or secret. See [DB provisioning](db-provisioning.md). |
 | Source and control connectivity check | Source/control path only. |
 | `backup-audit.yml` (read only) | Reports markers/locks; starts nothing. Meaningless while VM100 backup timers are absent. |
 | `audit.yml` on VM100 (read only) | Docker, networks, listeners, resources. |
@@ -89,8 +94,8 @@ password or token in this runbook, Git, a command line or a URL.
    key only.
 2. Check the agent without printing secrets:
    `ssh-add -L` and `ssh -G pi | grep -E '^(hostname|user|identityagent|identityfile|identitiesonly) '`.
-   On this Linux workstation the agent socket is `~/.1password/agent.sock`
-   (the `gateway` alias in `~/.ssh/config` points at a macOS socket path).
+   Confirm the agent socket for the workstation actually in use. The Mac and
+   Linux SSH agent socket paths differ; do not copy a path from this runbook.
    Empty output or signing timeouts mean repair 1Password; do not loop.
 3. Verify the pinned host key: `ssh-keygen -F 10.10.0.5` (Pi5),
    `ssh-keygen -F 10.10.0.31` (VM100), the `gateway` alias for the VPS. A

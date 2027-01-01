@@ -1,144 +1,97 @@
 ---
 type: Runbook
 title: Database Provisioning Runbook
-description: Provision a database and owner through the CI provisioning job, then enroll it in Databasus
-generated:
-  by: claude-code/opus-5.5
-  at: "2026-10-31T00:00:00+07:00"
+description: Plan a private PostgreSQL database and identify the live apply gates
 stale_after: "2027-01-29T00:00:00+07:00"
 ---
 
-# Database Provisioning Runbook
+# Plan a PostgreSQL database
 
-## Contract
+**Current state (2027-01-02):** [ops !218](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/218)
+has merged the declaration, read-only planner and protected CI job. Its live
+executor is **disabled**. Running `plan` or `apply --dry-run` creates no DB,
+role, PgBouncer mapping, backup job or credential. A direct `--execute`
+without an enrolled backend fails closed. The legacy
+`homelab-provisioner_provisioner` service is still running and the old
+`automation/semaphore/playbooks/db-provision.yml` call remains mutating; do
+not confuse it with the new workflow. The old provisioner needs a separate
+retirement after a replacement is accepted.
 
-Every new application database is created as one declarative unit:
+The policy and acceptance requirements are in the
+[database provisioning standard](../standards/database-provisioning.md).
+The exact input, output and examples are in the
+[ops module](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/tree/main/automation/database_provisioning)
+(`request.schema.json`, `evidence.schema.json`, `receipt.schema.json`,
+`examples/request.yml`, `examples/adopt-request.yml` and
+`examples/netbird-consumer.yml`). These are also the agent-readable contract.
 
-1. A dedicated database/document namespace.
-2. A dedicated application owner identity.
-3. A backup policy reference.
-4. A secret reference for the generated credential.
-5. A catalog entry containing no password.
+## Prepare and review a request
 
-The operator chooses the engine, name, application, environment, owner
-identity, policy, and secret reference. The UI/job accepts no arbitrary SQL and
-does not accept an inline password.
+1. Start from the ops `examples/request.yml` for a new database or
+   `examples/adopt-request.yml` for an existing one. Keep exactly one
+   `homelab/v1 Service` declaration, either embedded in the request or passed
+   as `--service`; do not maintain two divergent copies. Use one database per
+   request. Supply references, not passwords, SQL or full connection strings.
+2. Declare a private PgBouncer endpoint, dedicated role grants, secret
+   references, backup owner/policy/schedule/store and freshness target. For a
+   consumer outside the LAN, use the NetBird example's separate readonly role
+   and `endpoint.consumerRoles`. This is a plan for access, not a live tunnel
+   or firewall change.
+3. Commit the reviewed request under `automation/database_provisioning/` in
+   `homelab-ops`. Check its Service contract, exact database name, grants,
+   PgBouncer mapping source, backup policy and runtime secret references.
+   The CI job accepts only a relative `.yml`/`.yaml` path under that folder.
+4. From a trusted ops checkout, run the read-only planner with the repo's
+   pinned Python dependencies:
 
-## Automatic backup enrollment
+   ```sh
+   python3 -m automation.database_provisioning plan \
+     automation/database_provisioning/examples/request.yml \
+     --out /tmp/db-plan.json
+   python3 -m automation.database_provisioning apply \
+     automation/database_provisioning/examples/request.yml \
+     --dry-run --out /tmp/db-dry-run.json
+   ```
 
-The private `db-provision` playbook, run as a GitLab CI job on the protected
-VM100 runner (`homelab-vm100-deploy`), is the supported creation path. The job
-sends the validated request to the internal `homelab-provisioner` service; the
-job itself has no Docker socket and no database credentials. After
-the native create and connectivity smoke test succeed, the provisioner
-atomically adds the resource to the canonical backup catalog. A failed
-provision will never create an inventory entry. The restic `databases` class
-reads that catalog on its next run; note that this runner currently has **no
-schedule** (no VM100 backup timers), so the Databasus job below is the only
-scheduled backup for a new PostgreSQL database.
+   Replace the example path with the reviewed request. The plan's
+   `desiredSha256` is the exact apply pin. `evidenceStatus: pending` and
+   `onboarded: false` mean the live acceptance evidence is still missing;
+   exit code 0 validates the declaration, not production readiness.
+5. A protected ops `main` web pipeline can run `plan:db-provision` with
+   `DB_PROVISION_ACTION=plan` and `DB_PROVISION_REQUEST` set to that reviewed
+   relative path. Download and review its plan and dry-run receipt artifacts.
+   The manual `apply:db-provision` job requires the matching
+   `DB_PROVISION_DESIRED_SHA256`, but currently remains dry-run by default and
+   cannot be used to assert that a database was created.
 
-The catalog stores the engine, resource name, application, lifecycle, policy ID,
-and secret reference only. A complete nightly live-resource drift check is a
-planned gate, not a verified installed capability. Databases created outside
-this workflow must be reconciled explicitly; do not assume they were enrolled.
-Retiring a resource changes its lifecycle and preserves historical backups.
+## Gate before a future live apply
 
-For a PostgreSQL database in the shared Pi5 cluster, provisioning is incomplete
-until the operator also creates a dedicated Databasus job. The job must point to
-the exact database name, use the existing Google Drive storage and `Mezon
-Homelab` notifier, pass the connection test, and produce a successful first
-backup in the `Homelab Backup` Drive folder. Catalog enrollment does not create
-this Databasus job automatically.
+The live Pi5 backend, verify-full TLS and PgBouncer auth path, Databasus API
+enrollment, Infisical secret projection, source mapping and negative network
+tests need independent evidence. The backup acceptance must cover a first
+backup, encrypted off-host readback, isolated data and roles/config restore,
+retention, a natural schedule and freshness alert. The current planner
+records reference claims and does not verify remote receipts or create any
+secret. Keep the protected live executor disabled until those checks pass and
+the reviewed ops code actually implements the backend.
 
-Start the provisioning job from GitLab CI (protected, manual). The job
-variables `database_name` and `target_environment` are mapped to API keys
-`name` and `environment`; this avoids Ansible's reserved variable names. The
-provisioner API itself remains internal and is not routed through Traefik or
-the VPS.
+After that future cutover, a DB counts as onboarded only when the protected
+apply receipt, authenticated connectivity through PgBouncer, least-privilege
+checks, real backup/restore receipt and consumer health all pass. Adoption
+must preserve existing credentials and data. Do not use the non-destructive
+rollback plan as a database drop script.
 
-Example request:
+## Legacy path and credential custody
 
-```json
-{
-  "engine": "postgresql",
-  "name": "notes_staging",
-  "application": "notes",
-  "environment": "staging",
-  "owner_role": "notes_app",
-  "policy_id": "db-default",
-  "secret_ref": "swarm:notes-db"
-}
-```
+The old provisioner creates a role/database and a Swarm secret, but a
+successful old job does not prove the target PgBouncer, Databasus and restore
+contract. If an existing service urgently requires that path, treat it as a
+separate mutating change: review the exact request, private network path,
+backup enrollment, restore proof and rollback before use. Do not use old
+CouchDB examples: CouchDB has been retired.
 
-Validate it before a provisioning job is allowed to run:
-
-```bash
-python3 backup/scripts/validate_provision_request.py \
-  --request backup/provision-request.example.yaml \
-  --inventory backup/inventory.yaml \
-  --policies backup/policies.yaml
-```
-
-## PostgreSQL behavior
-
-The executor creates the role and database idempotently, makes the role the
-database owner, revokes default `PUBLIC` database access, and grants only the
-application permissions required by the selected template. Application roles
-must not receive `SUPERUSER`, `CREATEDB`, or `CREATEROLE`. Backup uses a
-separate backup credential and the globals export, not the application role's
-password.
-
-The first production use must run with a `staging` name and verify an
-authenticated `SELECT 1` plus the application connection before promotion.
-Rerunning the same request is allowed; destructive drop/rename operations are
-not part of this workflow.
-
-Keep the cluster-level roles and grants in the separate globals backup. After
-the first Databasus backup, verify the artifact and complete a restore check
-before marking the new database onboarded.
-
-## CouchDB behavior
-
-The executor creates a named database, a named user/member, and the database
-`_security` policy through the authenticated CouchDB API. System databases
-such as `_users`, `_replicator`, and `_global_changes` cannot be provisioned
-through this flow. A staging request must verify an authenticated read and
-the resulting security policy.
-
-## Credential handling
-
-The generated credential is written to the referenced Docker/secret-manager
-boundary and is shown only through the operator's approved secret workflow.
-It is never printed in job logs, committed to Git, or copied into the catalog.
-Credential rotation is an explicit operation; a normal idempotent rerun does
-not silently rotate a live application's password.
-
-The current implementation uses `swarm:<secret-name>` references. A new credential is
-generated in memory and written directly to a Swarm secret; the value is never
-returned in the API response or job log. If the secret already exists, the
-workflow will not rotate it implicitly. Use a staging name for the first request; do not use a destructive
-drop/rename operation to “reset” an existing production database.
-
-## Current job inputs
-
-The provisioning job asks for:
-
-| Input | Example |
-|---|---|
-| Database engine | `PostgreSQL` or `CouchDB` |
-| Database name | `notes_staging` |
-| Application or service | `notes` |
-| Target environment | `Staging` |
-| PostgreSQL owner role | `notes_app` |
-| CouchDB owner identity | `notes_app` |
-| Backup policy | `Default database backup` |
-| Swarm secret reference | `swarm:notes-db` |
-
-Do not treat Ansible `--check` as a working provisioning preview: the current
-playbook's HTTP operation is skipped in check mode and it has no dedicated
-validation-only API flow. Use the local validator above for request validation;
-normal job execution is the mutating create operation. A successful job
-prints the engine, resource name and changed flag, not the generated password
-or a full connection string. See the
-[automation operations runbook](automation-operations.md). A supported
-preview mode does not exist yet.
+The target secret custody is Infisical for runtime, Swarm/CI projections at
+consumers and 1Password for human recovery. Neither the new planner nor a
+legacy job output is a reason to put a password in Git, logs or a local
+unprotected `.env` file. Per-app cleanup waits for its new login, secret
+projection, backup and rollback acceptance.
