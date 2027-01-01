@@ -2,6 +2,40 @@
 
 Updated 2027-01-02 after source OIDC merges and secret-engine review: code is prepared; the secret migration and four personal app releases are **not** accepted in production. This page records the remaining gates without secret values.
 
+### Live core and release checkpoint (2027-01-02)
+
+Read-only checks after the source merges found VM100 GitLab, Keycloak,
+Infisical, Grafana and DB-management services at `1/1`; RelayHub, Family,
+MyPocket and Whiteboard/devtool services remain `0/0`. Pi5 PostgreSQL is
+`17.12` and healthy, with PgBouncer running. The VPS has its Traefik,
+Rathole and NetBird control containers running, and Pi5 has its edge Traefik
+and Rathole containers running. Public Keycloak discovery still advertises
+`https://identity.dungxbuif.com/realms/dungxbuif` as issuer. Container
+running state is not a full client-path or login acceptance test.
+
+The protected RelayHub capture [pipeline #224](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/224)
+produced a metadata-only candidate at `2027-01-01T19:42:52Z`. Review confirmed
+its old app service attaches `relayhub_v1_staging_db` and publishes host port
+`18080`. The DSN target remains unverified. The candidate's 24-hour apply
+gate means it must be recaptured near any eventual restore; it was not
+enrolled on ops `main` or applied. All personal apps stay stopped.
+
+The latest secret integration head `f6cf6cc` merged cleanly in a local
+merge-tree against fetched ops `main`; its reference-only catalog validates
+at 92 entries, 13 target projects, seven target machine identities, nine
+coupled boundaries and seven execution gates. With the pinned PyYAML 6.0.2
+environment, 96 focused migration tests passed (one optional skip) and
+`git diff --check` passed. These are source checks, not a live Infisical
+license, scope, secret projection or consumer acceptance. Live reconciliation
+remains held at the license/effective-scope and credential-custody gates.
+
+For the requested PostgreSQL 18.7 destination, the completed PG17.12 stage is
+not enough: GitLab must first advance through its supported 19.x stops.
+The scoped VM120 GitLab recovery set still needs independent host-key
+attestation and a successful isolated restore receipt. This is a database and
+application-data cutover safeguard, not a VM-wide backup requirement. See the
+[PostgreSQL upgrade plan](2027-01-01-postgresql-18-7-upgrade.md).
+
 ## Verified or integrated
 
 - Keycloak realm `dungxbuif` and its Google owner sign-in passed the earlier live check. The `master` local `homelab-admin` credential obtained an Admin API token, but **interactive master-console login**, its durable 1Password recovery item and temporary-admin cleanup are not yet verified.
