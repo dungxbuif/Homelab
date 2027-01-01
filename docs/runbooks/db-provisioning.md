@@ -12,10 +12,11 @@ has merged the declaration, read-only planner and protected CI job. Its live
 executor is **disabled**. Running `plan` or `apply --dry-run` creates no DB,
 role, PgBouncer mapping, backup job or credential. A direct `--execute`
 without an enrolled backend fails closed. The legacy
-`homelab-provisioner_provisioner` service is still running and the old
-`automation/semaphore/playbooks/db-provision.yml` call remains mutating; do
-not confuse it with the new workflow. The old provisioner needs a separate
-retirement after a replacement is accepted.
+`homelab-provisioner_provisioner` service was paused at `0/0` by
+[ops job #726](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/726).
+The old `automation/semaphore/playbooks/db-provision.yml` call remains
+mutating if that service is resumed; do not confuse it with the new workflow.
+Full removal of the old provisioner waits for replacement acceptance.
 
 The policy and acceptance requirements are in the
 [database provisioning standard](../standards/database-provisioning.md).
@@ -83,7 +84,8 @@ rollback plan as a database drop script.
 
 ## Legacy path and credential custody
 
-The old provisioner creates a role/database and a Swarm secret, but a
+If explicitly resumed, the old provisioner can create a role/database and a
+Swarm secret, but a
 successful old job does not prove the target PgBouncer, Databasus and restore
 contract. If an existing service urgently requires that path, treat it as a
 separate mutating change: review the exact request, private network path,

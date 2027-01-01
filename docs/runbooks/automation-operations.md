@@ -17,8 +17,9 @@ The former UI-based control plane was retired on 2026-11-02 (see
 an open decommission item there. Normal production app deployments run from
 the protected VM100 runner (`homelab-vm100-deploy`) under the
 [release contract](../standards/ci-cd-runner-contract.md). Other infrastructure
-changes use their own reviewed, protected path. The legacy DB provisioner is
-still running, while the new [DB workflow](db-provisioning.md) is source-only
+changes use their own reviewed, protected path. The legacy DB provisioner was
+paused at `0/0` by [ops job #726](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/726),
+while the new [DB workflow](db-provisioning.md) is source-only
 and cannot apply live changes. The playbooks below are run from CI or as a
 reviewed local step; the former design-only contracts
 (`ansible-check`, `ansible-apply`, `tofu-plan`, `tofu-apply-approved`,
@@ -33,7 +34,7 @@ the [Lab IaC automation rebuild plan](../superpowers/plans/2026-10-31-lab-iac-au
 
 | Playbook | Boundary |
 | --- | --- |
-| `db-provision` (legacy provisioner request) | Mutating PostgreSQL path; still deployed, not the target workflow. See [DB provisioning](db-provisioning.md). |
+| `db-provision` (legacy provisioner request) | Mutating PostgreSQL path if resumed; service paused at `0/0`. See [DB provisioning](db-provisioning.md). |
 | `automation/database_provisioning` (new ops source) | Read-only plan and protected dry-run; live backend unenrolled. Creates no DB or secret. See [DB provisioning](db-provisioning.md). |
 | Source and control connectivity check | Source/control path only. |
 | `backup-audit.yml` (read only) | Reports markers/locks; starts nothing. Meaningless while VM100 backup timers are absent. |

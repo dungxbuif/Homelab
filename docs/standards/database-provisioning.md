@@ -17,7 +17,8 @@ tags:
 
 PostgreSQL 17.12 runs on Pi5. Raw PostgreSQL is private; PgBouncer is the
 application endpoint. The old `homelab-provisioner_provisioner` Swarm service
-is still `1/1` and its `db-provision` Ansible playbook is mutating. It is a
+was paused at `0/0` by [ops job #726](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/726).
+Its `db-provision` Ansible playbook remains mutating if resumed. It is a
 legacy path, not the target declaration workflow.
 
 [Ops !218](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/218)
@@ -95,5 +96,5 @@ verify-full TLS and `auth_query` evidence, Databasus API enrollment,
 Infisical credential projection, first-backup/restore proof, and a protected
 pipeline acceptance with negative network tests. The current Pi5 readback
 recorded zero TLS sessions and has not proven the `auth_query` target. Keep
-the old provisioner isolated and treat any case-by-case use as a separate
-mutating legacy operation until it is retired.
+the old provisioner paused and treat any proposed resume/use as a separate
+mutating legacy operation until it is fully retired.
