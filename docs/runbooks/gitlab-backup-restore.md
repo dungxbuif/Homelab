@@ -17,6 +17,12 @@ tags: [gitlab, backup, restore, runbook, recovery]
 > set is `20270101T020515Z`, with a matching `COMPLETE` marker and a
 > [full ciphertext checksum readback](../deployments/2027-01-01-gitlab-drive-20270101T020515Z-ciphertext-readback.md).
 > Decryption and a same-version isolated restore of this set remain unproven.
+> A new [VM120 → VM100 isolated restore tool](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/249)
+> is merged in `homelab-ops/main`. Its 24 focused/related tests, secret scan and
+> read-only Drive/VM100 preflight passed. **It has not been executed against
+> the Drive set:** 1Password CLI access and independent PVE console host-key
+> verification are still required. Its source, command and receipt meanings
+> are in `homelab-ops/automation/gitlab-backup/ISOLATED_RESTORE.md`.
 > The 2026-10-31/11-01 details below are historical, not current timer or
 > recoverability acceptance.
 
@@ -83,13 +89,17 @@ The decryption key is the 1Password item `backup - gitlab - age private key` in 
 **Production/disaster recovery only:** the command below restores into its
 specified target and drops that target's GitLab database. It is **not** the
 isolated pre-upgrade restore rehearsal. Never point it at VM120 for a rehearsal.
-The historical `gitlab-restore-rehearsal.py` cited in Section 8 is absent from
-current `homelab-ops/main`; recover and review its source or build a new
-isolated verifier before claiming a rehearsal of the current set. Require a
-separate, disposable target with no published ports or production tunnel,
-Sidekiq disabled, pinned matching GitLab version, an independently checked
-host key, enough scratch storage, and a reviewed cleanup/verification receipt.
-The existing live restore script does not enforce these isolation properties.
+The historical 2026 rehearsal source cited in Section 8 was absent from
+`homelab-ops/main`; a new, reviewed `gitlab-restore-rehearsal.py` now exists
+there. It is bound to a read-only VM120 source, a disposable VM100 container,
+the exact GitLab CE 18.11.14 image digest, `--network none`, no published
+ports, local PostgreSQL/Redis, Sidekiq disabled and owned scratch cleanup.
+Run it only after the independent VM120 host-key check and 1Password CLI
+access described in its [ops contract](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/blob/main/automation/gitlab-backup/ISOLATED_RESTORE.md).
+A `ciphertext_verified` receipt alone does not prove recoverability; require
+`full_restore_verified` with verified cleanup before claiming a current
+restore rehearsal. The existing production restore script does not enforce
+these isolation properties.
 
 Prerequisites on the target:
 
