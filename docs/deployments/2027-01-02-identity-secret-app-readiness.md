@@ -46,8 +46,14 @@ Review findings before any apply:
 
 - RelayHub's app service still references `relayhub_v1_staging_db`. Check the
   actual secret target and database role against the intended production DB;
-  the name alone is inconclusive. Its API/admin images match the versioned
-  RelayHub manifest digests.
+  the name alone is inconclusive. A read-only Pi5 query on 2027-01-02 confirmed
+  two distinct databases: `relayhub` (owner `relayhub`, 30 public tables) and
+  `relayhub_v1_staging_20261030` (owner `relayhub_v1_staging_app`, 33 public
+  tables). Swarm metadata confirms the stopped app attaches the staging-named
+  secret, but Docker does not reveal its value through `secret inspect`.
+  Neither database should be inferred as the desired production target until
+  the DSN is checked through an authorized secret path. Its API/admin images
+  match the versioned RelayHub manifest digests.
 - Family binds `/opt/apps/family-tree/uploads` on its placement host. Verify
   the host and upload directory contents, backup/restore path, S3 access and
   target database before reactivating it.
