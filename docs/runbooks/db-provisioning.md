@@ -82,6 +82,24 @@ uses a bind-mounted `userlist.txt` without `auth_query`. Do not point an
 external client or the protected apply job at that listener. A separate
 NetBird-scoped TLS pooler and its auth path must be installed and tested first.
 
+Ops [!266](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/266)
+added a read-only client-TLS preflight. From a trusted ops checkout, use the
+private listener and its actual certificate name/CA:
+
+```sh
+python3 -m automation.database_provisioning probe-tls \
+  --host <private-pooler-ip> --port <private-port> \
+  --server-name <certificate-dns-name> --ca-file <trusted-ca.pem> \
+  --out <metadata-receipt.json>
+```
+
+Exit 0 proves only the client-to-pooler CA/hostname-verified TLS handshake;
+`productionAccepted` remains false. The existing LAN listener returns
+`server-declined-tls` with exit 1. Follow the
+[operator/agent CLI reference](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/blob/main/automation/database_provisioning/README.md#tls-preflight-before-external-pooler-enrollment)
+for all failure codes. Server-side TLS, role/peer denial and restore require
+their own evidence.
+
 After that future cutover, a DB counts as onboarded only when the protected
 apply receipt, authenticated connectivity through PgBouncer, least-privilege
 checks, real backup/restore receipt and consumer health all pass. Adoption
