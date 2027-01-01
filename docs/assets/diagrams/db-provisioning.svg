@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
   <title id="title">Database provisioning: current and target paths</title>
-  <desc id="desc">As of 2027-01-02, a reviewed Service request produces a read-only plan and a protected dry-run receipt. The live executor is disabled. After separate TLS, PgBouncer, Infisical, Databasus, restore and network gates, a future protected apply can create or adopt a private PostgreSQL database. The old provisioner remains a separate mutating legacy path.</desc>
+  <desc id="desc">As of 2027-01-02, a reviewed Service request produces a read-only plan and a protected dry-run receipt. The live executor is disabled. After separate TLS, PgBouncer, Infisical, Databasus, restore and network gates, a future protected apply can create or adopt a private PostgreSQL database. The old mutating provisioner service is paused at zero replicas.</desc>
   <style>
     .bg{fill:#f7f9fc}.ink{fill:#172033}.muted{fill:#46556a}
     .box{fill:white;stroke:#7a8ca5;stroke-width:2}.safe{fill:#e8f6f0;stroke:#198465;stroke-width:2}
@@ -42,7 +42,7 @@
   <text class="bold ink" x="369" y="438">Target: protected create/adopt</text>
   <text class="small muted" x="369" y="465">private DB → PgBouncer → scoped consumer; backup verified</text>
   <rect class="legacy" x="40" y="407" width="280" height="91" rx="12"/>
-  <text class="bold ink" x="57" y="438">Legacy provisioner</text>
-  <text class="small muted" x="57" y="465">still mutating; separate review</text>
+  <text class="bold ink" x="57" y="438">Legacy provisioner paused</text>
+  <text class="small muted" x="57" y="465">0/0; resume needs separate review</text>
   <text class="small muted" x="40" y="527">Reference: docs/standards/database-provisioning.md · machine-readable schema in homelab-ops/automation/database_provisioning</text>
 </svg>
