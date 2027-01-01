@@ -4,6 +4,8 @@ Dated evidence records kept for the current runtime (2026-10-31). Older records 
 
 ## Deployment evidence
 
+- [Secret file projection correction — 2027-01-01](/docs/deployments/2027-01-01-secret-file-projection-correction.md) — Host and format gates, recovery behavior, and blocked catalog entries; prepared without production writes
+- [Family migration through a Swarm secret — 2027-01-01](/docs/deployments/2027-01-01-family-migration-secret-file.md) — One-shot migration job, cleanup gates, and verification before application activation
 - [Application CI/CD rollout completion — 2026-11-19](/docs/deployments/2026-11-19-app-cicd-rollout-completion.md) — Final source-tag, pipeline, immutable digest, live health, credential-boundary and scope matrix for the clean GitLab rollout
 - [Service and network audit — 2026-11-01](/docs/deployments/service-network-audit-2026-11-01.md) — Live container/Swarm inventory, LAN and VPS probes, observed failures and limits
 - [Backup remote repair and database restore acceptance](/docs/deployments/backup-repair-2026-10-31.md) — Evidence for the backup/restore gate used before stateful image upgrades
