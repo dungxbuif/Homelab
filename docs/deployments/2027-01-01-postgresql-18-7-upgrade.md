@@ -565,6 +565,14 @@ Read-only checks on the running `gitlab/gitlab-ce:18.11.14-ce.0` container:
 
 - `gitlab-rake gitlab:check SANITIZE=true` exited `0`; GitLab Shell, Gitaly,
   Sidekiq, Redis, project namespaces, storage and migrations passed.
+- `gitlab-rails runner` trả danh sách repository storage đúng một mục:
+  `default`. Docker mount của service đang chạy là
+  `/opt/apps/gitlab/config → /etc/gitlab`,
+  `/opt/apps/gitlab/data → /var/opt/gitlab`,
+  `/opt/apps/gitlab/logs → /var/log/gitlab`; `du -sh` lần lượt là `216K`,
+  `7.7G`, `1.7G`. Cả ba nằm trên filesystem `/`, còn `61G` trống. Bản copy
+  config/data cùng VM120 có đủ headroom hiện tại cho rollback tại chỗ nhưng
+  không thay thế bản backup mã hóa ngoài máy hoặc receipt restore cô lập.
 - On live Pi5 PostgreSQL `17.12`, `gitlabhq_production` has extension
   `amcheck|1.4`; `SELECT count(*) FROM batched_background_migrations` returned
   `0`. This confirms the pre-upgrade query result, not post-upgrade completion.
