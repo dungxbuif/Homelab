@@ -12,6 +12,7 @@ prerequisites:
 
 > **TRẠNG THÁI HIỆN TẠI (2027-01-02): Chặng 1 PG16.15 → PG17.12 LIVE PASS; 20 database đang chạy trên PG17.12. Chặng 2 GitLab 19 và Chặng 3 PG18.7 CHƯA CHẠY.**
 > - Receipt live: `/ssd-data/infra/backup/receipts/pg16-to-pg17-cutover-20270101T190553Z.receipt.json`, SHA-256 `a8c521a501d5f7e5da7fbb418c685112eea75b7a52882572517b11715b75d007`; chi tiết nghiệm thu ở cuối tài liệu.
+> - Chặng 2 preflight đã xác nhận SSH operator, `amcheck`, `gitlab:check` và zero batched background migrations. **Chưa đổi GitLab image**: xác minh host key bằng PVE console và bản sao pre-upgrade có thể khôi phục vẫn là gate bắt buộc; xem biên bản cuối tài liệu.
 > - Các baseline 18DB và trạng thái chuẩn bị PG16 phía dưới là bằng chứng lịch sử, không phải trạng thái production hiện tại.
 
 > - Mạng Wave 1 `D4a-minimal` đã **PASS** (`d9bf0521c2c6f060c220c7dfbb81d4bb71492d56`).
@@ -41,7 +42,7 @@ prerequisites:
      - **Không có binary PostgreSQL 18 (`pg_dump` 18) trong image `18.11.14-ce.0`**. Nếu nâng Pi5 thẳng lên `18.7`, native `gitlab-backup create` sẽ hard-fail `server version mismatch` (`server 18.7` vs `pg_dump 16.14 / 17.10`).
    - `Gemfile.lock@v18.11.14-ee`: `rails 7.2.3.1`, `activerecord 7.2.3.1`, `pg 1.6.3`; `lib/gitlab/database.rb:20` chỉ chặn cận dưới `MINIMUM_POSTGRES_VERSION = 16`, nhưng PG 18 nằm ngoài ma trận hỗ trợ chính thức của GitLab 18.x.
    - `doc/install/requirements.md` (`master` L176): extension `amcheck` là **Required** từ GitLab `18.4`; kiểm kê SQL thực tế cho thấy `gitlabhq_production` hiện mới có `btree_gist 1.7`, `pg_trgm 1.6`, `plpgsql 1.0` (**chưa cài `amcheck`** — sẽ bổ sung trước Chặng 2).
-3. **Blocker truy cập VM120 hiện hữu:**
+3. **Blocker truy cập VM120 tại preflight ban đầu 2027-01-01 (lịch sử; trạng thái mới ở Mục 3 và cuối tài liệu):**
    - VM120 (`10.10.0.33`) không có trong `homelab-ops/automation/ansible/inventories/production/hosts.yml`, không nằm trong NetBird peer list (`netbird status -d` trên Pi5 chỉ có 4 peer ngoài Pi5: `.16.144`, `.32.183`, `.73.210`, VM100 `.183.252`).
    - SSH trực tiếp `10.10.0.33` fail-closed (`exit 255`): host trình bày `ED25519 SHA256:j7sBgIKPnZqtmCcBiomVMDF6LpMr1sMZ7OBfbWPvDN4`, lệch `known_hosts:53` (Mac) và `SHA256:Dm9nBYHUZCuUaSr7s2ggyMy30U3WNxo0XHztkHfMwxo` (Pi5); PVE `10.10.0.20` từ chối key auth (cần owner xác minh qua PVE console).
 
@@ -144,17 +145,17 @@ prerequisites:
 
 - **Hiện trạng kiểm chứng (phân tách rõ nguồn chứng cứ — không dùng `ssh-keyscan` làm xác minh độc lập):**
   - **Chứng cứ từ PVE console (`10.10.0.20`): CHƯA CÓ (OPEN — Owner-only).** Cả Mac lẫn Pi5 đều nhận `Permission denied (publickey,password)` khi SSH `root@10.10.0.20` (PVE API trả `401` nếu không có phiên 1Password/Owner), nên agent không thể đọc PVE console trực tiếp.
-  - **Chứng cứ trung gian đã có trong [2027-01-01-controlled-homelab-shutdown-and-rebuild.md](2027-01-01-controlled-homelab-shutdown-and-rebuild.md) (Step 3a):** Swarm manager đọc chỉ-đọc public key `/etc/ssh/ssh_host_ed25519_key.pub` trên node `m0o9lcmr7mv0bzxcmgw6qa0xh` (`gitlab`, `10.10.0.33`) trả `SHA256:j7sBgIKPnZqtmCcBiomVMDF6LpMr1sMZ7OBfbWPvDN4`, đã ghim riêng vào `/Users/dungxbuif/.ssh/known_hosts_vm120_20270101` (`0600`, không ghi đè `known_hosts` cũ). Tuy nhiên, kiểm tra trực tiếp `ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts_vm120_20270101 ubuntu@10.10.0.33` đã vượt qua xác minh host key nhưng trả **`Permission denied (publickey)`** (chưa có operator SSH key hợp lệ cho VM120).
+  - **Chứng cứ trung gian đã có trong [2027-01-01-controlled-homelab-shutdown-and-rebuild.md](2027-01-01-controlled-homelab-shutdown-and-rebuild.md) (Step 3a):** Swarm manager đọc chỉ-đọc public key `/etc/ssh/ssh_host_ed25519_key.pub` trên node `m0o9lcmr7mv0bzxcmgw6qa0xh` (`gitlab`, `10.10.0.33`) trả `SHA256:j7sBgIKPnZqtmCcBiomVMDF6LpMr1sMZ7OBfbWPvDN4`, đã ghim riêng vào `/Users/dungxbuif/.ssh/known_hosts_vm120_20270101` (`0600`, không ghi đè `known_hosts` cũ). Lần thử ban đầu thiếu đúng operator identity nên trả `Permission denied (publickey)`; lần thử mới với `-i /Users/dungxbuif/.ssh/id_homelab_k8s -o IdentitiesOnly=yes -o IdentityAgent=none` đăng nhập `ubuntu` thành công, `sudo -n true` PASS. Đây vẫn chưa thay thế xác minh độc lập bằng PVE console.
 - **Hành động Owner bắt buộc trên PVE console (trước khi cập nhật `known_hosts` chính thức và trước Chặng 2):**
   1. Owner mở **Proxmox VE console** của VM120 (`gitlab`) và chạy:
      ```bash
      ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
      ```
   2. Đối chiếu trực tiếp từng ký tự với `SHA256:j7sBgIKPnZqtmCcBiomVMDF6LpMr1sMZ7OBfbWPvDN4` (không dùng `ssh-keyscan` làm bằng chứng độc lập).
-  3. Chỉ sau khi đối chiếu PVE console khớp 100%, cập nhật `known_hosts` có kiểm soát (giữ `StrictHostKeyChecking=yes`) và chuẩn bị operator identity để chạy `gitlab-rake gitlab:check` / `db:migrate:status` ở Chặng 2.
+  3. Chỉ sau khi đối chiếu PVE console khớp 100%, cập nhật `known_hosts` có kiểm soát (giữ `StrictHostKeyChecking=yes`). Operator identity đã hoạt động; tiếp tục dùng key ghim riêng cho các phép đọc trước cutover.
 - **Phân tách gate (Codex đã chốt):**
   - **Chặng 1 (`PG 16.15 → 17.12`):** **KHÔNG bị block** bởi SSH/PVE console VM120 vì Chặng 1 chỉ thao tác trên Pi5 và Swarm manager (`rpivn`), không dùng SSH VM120.
-  - **Chặng 2 (`GitLab CE 18.11.14 → 19.2.11 → 19.5.11`):** **BLOCKER CỨNG** — bắt buộc có xác minh fingerprint từ PVE console + operator SSH VM120 hợp lệ trước khi thực thi Chặng 2.
+  - **Chặng 2 (`GitLab CE 18.11.14 → 19.2.11 → 19.5.11`):** **BLOCKER CỨNG** — operator SSH VM120 đã PASS; fingerprint vẫn phải được xác minh từ PVE console trước khi thực thi Chặng 2.
 
 ---
 
@@ -539,6 +540,43 @@ merged the corrected dependency order and a regression test into `main`.
 The running process used the previous script plus this recorded intervention.
 
 **Next gate:** Stage2 remains pending. Verify VM120 SSH host key through a
-trusted PVE console and establish operator access; then satisfy the GitLab
-`gitlab:check`, background-migration and pre-upgrade backup gates before
-changing its image. PG18.7 remains blocked until GitLab 19 is accepted.
+trusted PVE console and prove the scoped pre-upgrade recovery set before
+changing its image. Operator SSH, `gitlab:check`, `amcheck` and the current
+background-migration count have passed read-only preflight. PG18.7 remains
+blocked until GitLab 19 is accepted.
+
+### 2027-01-02 Stage2 read-only preflight — partial PASS, cutover HOLD
+
+Operator SSH to VM120 `10.10.0.33` succeeded as `ubuntu` using the existing
+`id_homelab_k8s` private key, a separate pinned host-key file and
+`StrictHostKeyChecking=yes`; `sudo -n true` passed. The presented ED25519
+fingerprint matches the earlier Swarm manager observation
+`SHA256:j7sBgIKPnZqtmCcBiomVMDF6LpMr1sMZ7OBfbWPvDN4`. This is **not** an
+independent PVE console attestation; do not edit the normal `known_hosts` or
+start Stage2 until that gate is met.
+
+Read-only checks on the running `gitlab/gitlab-ce:18.11.14-ce.0` container:
+
+- `gitlab-rake gitlab:check SANITIZE=true` exited `0`; GitLab Shell, Gitaly,
+  Sidekiq, Redis, project namespaces, storage and migrations passed.
+- On live Pi5 PostgreSQL `17.12`, `gitlabhq_production` has extension
+  `amcheck|1.4`; `SELECT count(*) FROM batched_background_migrations` returned
+  `0`. This confirms the pre-upgrade query result, not post-upgrade completion.
+- VM120 `/` has 61 GiB free of 97 GiB. The installed native backup producer
+  and sweep tools have SHA-256
+  `3325714308d87ed1482fb2fdd0f811c5c21dfa15b575f9a924ce2cb678d9b732`
+  and `e0730cbd0d0f848f0bfa929b1a25ef5a27d035ae06d6869619b1e7d8490f9b43`,
+  exactly matching recovered `homelab-ops` source. Both daily timers are
+  active. The latest producer run started `2027-01-01 02:05:15 UTC`, exited
+  with status `0`, and recorded local set `20270101T020515Z`; the separate
+  sweep also exited `0`. A read-only Drive check found `COMPLETE` with that
+  run ID and the expected four payload/manifest/checksum filenames. No secret
+  environment values were printed.
+
+The scheduled set is evidence of a recent producer and remote marker; this
+preflight did **not** decrypt it, restore it, or prove the scoped pre-upgrade
+PG17 database/config/data rollback set. Before changing the GitLab image,
+finish PVE console fingerprint verification, create and verify the declared
+pre-upgrade recovery set (including GitLab config/secrets under encryption),
+then issue a separate Codex GO. No backup timer, Drive object, GitLab image,
+database or credential was changed in this preflight.
