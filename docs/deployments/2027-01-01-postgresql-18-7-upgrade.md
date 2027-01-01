@@ -2,7 +2,7 @@
 type: Deployment
 title: "Pi5 PostgreSQL 16.15 → 18.7 Sequential Upgrade Plan, ADR, and Rehearsal Record"
 date: 2027-01-01
-status: stage1-identity-gate-corrected-live-cutover-pending
+status: stage1-pg17-live-pass-stage2-pending
 prerequisites:
   - "Swarm Wave 1 D4a-minimal PASS (vault MR !2 commit d9bf0521c2c6f060c220c7dfbb81d4bb71492d56)"
   - "Owner downtime approved; Codex internal GO required before each live cutover stage"
@@ -10,9 +10,9 @@ prerequisites:
 
 # Pi5 PostgreSQL 16.15 → 18.7 Sequential Upgrade Plan & ADR — 2027-01-01
 
-> **TRẠNG THÁI HIỆN TẠI: PG16.15 PRODUCTION HEALTHY; URL IDENTITY ĐÃ SỬA VÀ DRY-RUN PASS, LIVE CUTOVER CHƯA CHẠY.**
-> - Ba lần thử cũ đã được khôi phục về PG16; chưa chạy live retry mới. Baseline hiện tại là20DB gồm Keycloak/Infisical, không dùng lại receipt18DB để duyệt.
-> - Ops MR!209 `f551739`: cutover/rollback dry-run PASS, backup mã hóa off-host + full remoteSHA + restore PG17 độc lập20DB PASS, lease scheduler live PASS. Chi tiết mới nhất ở cuối tài liệu; các baseline18DB/config cũ phía dưới là bằng chứng lịch sử.
+> **TRẠNG THÁI HIỆN TẠI (2027-01-02): Chặng 1 PG16.15 → PG17.12 LIVE PASS; 20 database đang chạy trên PG17.12. Chặng 2 GitLab 19 và Chặng 3 PG18.7 CHƯA CHẠY.**
+> - Receipt live: `/ssd-data/infra/backup/receipts/pg16-to-pg17-cutover-20270101T190553Z.receipt.json`, SHA-256 `a8c521a501d5f7e5da7fbb418c685112eea75b7a52882572517b11715b75d007`; chi tiết nghiệm thu ở cuối tài liệu.
+> - Các baseline 18DB và trạng thái chuẩn bị PG16 phía dưới là bằng chứng lịch sử, không phải trạng thái production hiện tại.
 
 > - Mạng Wave 1 `D4a-minimal` đã **PASS** (`d9bf0521c2c6f060c220c7dfbb81d4bb71492d56`).
 > - Lộ trình nâng trực tiếp `PG 16.15 → PG 18.7` bị **NO-GO** do `GitLab CE 18.11.14-ce.0` (chứng cứ trực tiếp ở Mục 1).
@@ -501,3 +501,44 @@ replica 1, private Infisical read, canonical identity `200/200` discovery/JWKS
 and admin `302/403`. No production engine change occurred. The separate live
 execution GO still requires a fresh preflight and final quiesced encrypted
 RPO0 export with full remote readback inside the cutover.
+
+### 2027-01-02 Stage1 live cutover — PASS
+
+The authorized run `pg16-to-pg17-cutover-20270101T190553Z` completed at
+`2027-01-01T19:33:31Z` (02:33 ICT) with
+`STAGE1_LIVE_CUTOVER=PASS`. Its secret-free receipt is
+`/ssd-data/infra/backup/receipts/pg16-to-pg17-cutover-20270101T190553Z.receipt.json`
+(SHA-256 `a8c521a501d5f7e5da7fbb418c685112eea75b7a52882572517b11715b75d007`).
+
+- Final quiesce proved zero write delta for 84 seconds. The new 20-database
+  export took 66 seconds and was uploaded as encrypted off-host Restic
+  snapshot `d73d703393b34eeffcfba5ff539f469b92c1f4f061c2abccc3a41386f682d21f`.
+  Full remote readback and SHA check passed. The PG16 data directory was
+  cleanly stopped and preserved at `/ssd-data/infra/postgres/data`.
+- PG17.12 loaded into `/ssd-data/infra/postgres/data-pg17`; Phase A passed
+  20-database parity, roles, extensions (`amcheck 1.4` in GitLab,
+  `vector 1.0.0` in `goclaw` and `homelab`), PgBouncer SCRAM SQL and exporter.
+  Independent post-run SQL returned server `17.12` and 20 non-template DBs.
+- Phase B restored all nine saved consumers to `1/1`: GitLab, db-management
+  API/worker, CloudBeaver, Databasus, Infisical pooler/Redis/server and
+  Keycloak. Infisical authenticated private read passed. Identity discovery
+  and JWKS were `200/200` LAN/VPS; admin was `302/403`; GitLab sign-in was
+  `200/200`. Private service routes remained denied at the VPS baseline.
+- The scheduler inhibit marker and temporary Swarm overlay anchor were
+  absent after completion; the Databasus verifier remained in its recorded
+  passive mode. Total cutover time was 1,655 seconds, including Swarm service
+  stability windows. Sensitive local export/readback directories were removed
+  by the success path.
+
+One live recovery was necessary: the script initially scaled
+`db-management-api` before `db-management-worker`. API readiness returned 503
+because its worker heartbeat was absent. The operator restored the worker to
+its saved replica count of one, after which API returned 200 and the cutover
+continued to PASS. [Ops !244](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/244)
+merged the corrected dependency order and a regression test into `main`.
+The running process used the previous script plus this recorded intervention.
+
+**Next gate:** Stage2 remains pending. Verify VM120 SSH host key through a
+trusted PVE console and establish operator access; then satisfy the GitLab
+`gitlab:check`, background-migration and pre-upgrade backup gates before
+changing its image. PG18.7 remains blocked until GitLab 19 is accepted.
