@@ -193,3 +193,9 @@ artifacts.
 - **`verify-post-link --phase post-login` & `verify-account-link --expect-linked`:** **PASS** (`userCount=1`, `orgCount=1`, `ownerId=2801df03-a3a5-4fb0-8c3d-c465ea30092a`, `ownerEmail=dungbui.dungbui.00@gmail.com`, `superAdminPreserved=true`, `localPasswordUnchanged=true`, `encryptionVersion=2`, `verifiedGoogleSubSha256Prefix=df3141b74cef`, `authMethods=["email","google"]`, `googleAliasCount=1`, `allowSignUp=false`).
 - **Post-Google secret readback:** Verified `INSTALLATION_ACCEPTANCE` in project `homelab-acceptance` (`dev`, `/`) matches `infisical-acceptance.json` (`post_google_secret_read_ok=True`, `matches_acceptance=True`).
 - **Post-Google local recovery verification:** Read updated 1Password item `j6zc44fgim6acb337m3uam3fi4` (`dungbui.dungbui.00@gmail.com` + unchanged password) -> `POST https://secrets.dungxbuif.com/api/v3/auth/login` returned **HTTP 200** (`select-organization` `200`, `Homelab`, 3 user workspaces).
+
+### 7.4 Independent Codex readback
+
+- A fresh read of the Keycloak master Login item obtained an `admin-cli` token (`200`) and read `/admin/realms/master` (`200`, realm `master`); no credential value was printed.
+- `verify-post-link --phase post-login` passed against a fresh Infisical DB snapshot: one user, one organization, one Google alias, `superAdmin=true`, unchanged local password hash and encryption version `2`, `authMethods=[email,google]`, and signup still disabled.
+- Infisical project and secret counts were unchanged from the pre-link baseline (`4` projects, `1` secret). Chrome rendered the `Homelab` Projects page for `Dũng Bùi`. The user's interactive local-login failure was reported before this Google cutover; an interactive local-login retest by the owner remains open even though the API recovery check above returned `200`.
