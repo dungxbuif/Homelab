@@ -163,6 +163,11 @@ artifacts.
 
 ### 7.1 1Password Items Created & Round-Trip Verified
 
+The item IDs in this table are historical IDs from the original creation
+receipt. Both human Login items were later moved to the default `Private`
+vault; use the current IDs in section 8. The OAuth credential remains in
+`Homelab`.
+
 | Vault | Item ID | Title | Category | Verified Usage |
 | --- | --- | --- | --- | --- |
 | `Homelab Secret` | `rputnhhpqxiwuz5hfjs3kj7xje` | `Keycloak Master Admin (identity.dungxbuif.com)` | `LOGIN` | `https://identity.dungxbuif.com/admin/master/console/`, username `homelab-admin`. Round-trip `op item get` -> `POST /realms/master/protocol/openid-connect/token` (`200`) + `GET /admin/realms/master/users` (`200`, sole user `b3b54c76-cb59-440b-84a6-a1d3ac71020a`). Interactive Chrome login via 1Password extension verified (`master realm` console loaded as `homelab-admin`; Keycloak's temporary-admin banner noted; zero duplicate master admin created). |
@@ -200,3 +205,35 @@ artifacts.
 - `verify-post-link --phase post-login` passed against a fresh Infisical DB snapshot: one user, one organization, one Google alias, `superAdmin=true`, unchanged local password hash and encryption version `2`, `authMethods=[email,google]`, and signup still disabled.
 - Infisical project and secret counts were unchanged from the pre-link baseline (`4` projects, `1` secret). Chrome rendered the `Homelab` Projects page for `Dũng Bùi`. The user's interactive local-login failure was reported before this Google cutover; an interactive local-login retest by the owner remains open even though the API recovery check above returned `200`.
 - The deployed non-root Swarm secret-mount fix and replay/rotation repair are in ops [MR !267](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/267), merged into `ops/main` as `b5c2d013`. Earlier MR !221 contains the failing `root:root mode=0440` mount and must not be deployed unchanged. This receipt is proposed in homelab [MR !59](https://gitlab.dungxbuif.com/dungxbuif/homelab/-/merge_requests/59); keep source and live runtime reconciled before another deploy.
+
+## 8. Owner-requested default-vault Login placement (plan)
+
+The owner clarified that both human administrator Logins belong in the account's
+default personal vault for browser autofill, not the `Homelab` vault. The CLI
+identifies `Private` as the only `PERSONAL` vault; `Homelab` is user-created.
+The original Keycloak master and Infisical super-admin Login items were in
+`Homelab Secret` as recorded in section 7.1. They were briefly moved to
+`Homelab` before this clarification. Moving between vaults creates a new item
+ID and deletes the source item, so all item-ID references must be reconciled.
+
+Move only those two `LOGIN` items from `Homelab` to `Private`. Keep the Google OAuth API
+credential items where they are. Verify the destination category, URL,
+username, and presence of a concealed password field without printing its
+value. Verify Keycloak master token plus admin readback and Infisical local
+login plus super-admin readback using the moved items. Record the new item IDs
+and vault location here. The previous items remain recoverable through
+1Password Recently Deleted if a move fails. No app runtime identity or secret
+projection changes in this step. This private Markdown record is the operator
+and agent-readable mapping; public app docs do not change.
+
+### 8.1 Actual destination and readback
+
+| Login | Current vault | Current item ID | URL | Readback |
+| --- | --- | --- | --- | --- |
+| Keycloak master admin | `Private` | `74wlvw66hdskdkhvauumowzmom` | `https://identity.dungxbuif.com/admin/master/console/` | Destination `LOGIN`, username `homelab-admin` and concealed password field verified. A fresh 1Password read yielded master `admin-cli` token `200` and `/admin/realms/master` `200`. |
+| Infisical super admin local recovery | `Private` | `r4ecb3kiwqtmeh2c3jehineoty` | `https://secrets.dungxbuif.com/login/admin` | Destination `LOGIN`, username `dungbui.dungbui.00@gmail.com` and concealed password field verified. The original item passed the local login API before the move. A fresh post-move password read timed out waiting for 1Password CLI access, so post-move local API and interactive autofill remain unverified. |
+
+The intermediate `Homelab` item IDs were
+`gu4jtazuxyb5za2s7j5yjuktky` and `5uugg6hss3xhzlndranucxqkgu`;
+these were moved onward to `Private`. Do not use historical IDs for future
+automation. No OAuth API credential or runtime identity was moved.
