@@ -13,11 +13,18 @@ pushes an application-scoped promotion tag such as
 `k8s-syntax-prod-0.2.2`.
 
 The `homelab-ops` pipeline is the only production deployer. Its protected
-`homelab-vm100-deploy` runner runs on the Swarm manager VM100, performs the
+`homelab-cd-production` runner (ID 10, target selectable tag `cd-production`)
+runs on the Swarm manager VM100, performs the
 release and migration gates, updates the existing service with rollback
 settings, and verifies the public health endpoints. Portainer remains
 available for inspection and manual operations, but is not in the production
 release path.
+
+The 2 January 2027 runner bridge temporarily retains both `homelab-vm100-deploy`
+and `cd-production`. Merge the selector update only after dual-tag metadata
+readback; retain the legacy tag for rollback and queued jobs. See the
+[transition record](../deployments/2027-01-02-production-runner-tag-bridge.md).
+Runner description, selectable tag and VM100 deployment role are distinct.
 
 This is an explicit lab policy exception to the normal merge-request flow:
 machine-generated promotion commits do not open an MR. The release bot is
