@@ -4,6 +4,7 @@ Read in this order: overview → STATUS → STACK → host, project or service d
 
 ## Current state
 
+- [Live checkpoint and operator handoff](/docs/deployments/2027-01-02-live-handoff.md) — current acceptance, blockers and ordered next actions; read this first when continuing the rollout.
 - [Overview and operating rules](/docs/overview.md) — code ownership, topology, constraints.
 - [STATUS](/docs/STATUS.md) — one-page status and open gates.
 - [STACK](/docs/STACK.md) — hosts, workloads, network, datastores, backups.
