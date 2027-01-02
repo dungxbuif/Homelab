@@ -231,7 +231,7 @@ and agent-readable mapping; public app docs do not change.
 | Login | Current vault | Current item ID | URL | Readback |
 | --- | --- | --- | --- | --- |
 | Keycloak master admin | `Private` | `74wlvw66hdskdkhvauumowzmom` | `https://identity.dungxbuif.com/admin/master/console/` | Destination `LOGIN`, username `homelab-admin` and concealed password field verified. A fresh 1Password read yielded master `admin-cli` token `200` and `/admin/realms/master` `200`. |
-| Infisical super admin local recovery | `Private` | `r4ecb3kiwqtmeh2c3jehineoty` | `https://secrets.dungxbuif.com/login/admin` | Destination `LOGIN`, username `dungbui.dungbui.00@gmail.com` and concealed password field verified. The original item passed the local login API before the move. A fresh post-move password read timed out waiting for 1Password CLI access, so post-move local API and interactive autofill remain unverified. |
+| Infisical super admin local recovery | `Private` | `r4ecb3kiwqtmeh2c3jehineoty` | `https://secrets.dungxbuif.com/login/admin` | Destination `LOGIN`, username `dungbui.dungbui.00@gmail.com` and concealed password field verified. The first post-move CLI read timed out; the next read from this `Private` item returned the credential in memory and `POST /api/v3/auth/login` returned `200`. The original account was verified `superAdmin=true` before the move; a fresh post-move `/api/v1/user` and interactive browser autofill are still pending. |
 
 The intermediate `Homelab` item IDs were
 `gu4jtazuxyb5za2s7j5yjuktky` and `5uugg6hss3xhzlndranucxqkgu`;
