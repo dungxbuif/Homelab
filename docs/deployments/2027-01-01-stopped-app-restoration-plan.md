@@ -1,6 +1,6 @@
 # Restore stopped app baselines through homelab-ops
 
-Status: implementation merged in [homelab-ops MR !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225); no app runtime changes made. Live acceptance is pending baseline enrollment and the first protected-runner capture/apply.
+Status: implementation merged in [homelab-ops MR !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225), and the runner bridge/selectors are merged through !268. All four app groups remain stopped. A fresh `cd-production` protected-web capture, baseline enrollment and per-app apply remain open under [#68](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/issues/68).
 
 ## Intended behavior and decision
 
@@ -33,3 +33,44 @@ This is internal operational behavior. The module README is the operator and AI-
 - No baseline JSON was committed, no Docker Engine update was sent, no scale/migration executed. This is reviewable recovery tooling, not a claim that apps have been restored.
 - Hard host loss/SIGKILL can interrupt rollback; unfinished intent receipts must be reconciled before another operation. Replica rollback restores specs/stop state and cannot undo app data writes.
 - Module human/AI reference: `automation/swarm/RESTORE_STOPPED_APP.md`; structured artifacts use schema_version=1. Public app API/login behavior does not change, so public app docs need no update.
+
+## 2 January live preflight and remaining gates
+
+Runner ID10 was read through GitLab API as online, unpaused, protected and
+locked to the ops project, with both `homelab-vm100-deploy` and
+`cd-production` tags. The legacy tag is retained for queue rollback. Current
+ops source selects `cd-production` and requires the same tag in its runtime
+guard. Earlier capture pipelines [#226](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/226)
+and [#227](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/227)
+used the predecessor selector; latest main pipeline #228 was a legacy
+provisioner operation, not a new capture receipt.
+
+The Run pipeline rejection was traced to a trailing newline in clipboard
+values. [Ops !269](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/269)
+documents clean form values; the strict workflow allowlist remains intact.
+Use literal `RESTORE_STOPPED_APP=my-family-tree` (or another declared app)
+and `RESTORE_ACTION=capture` with no newline. An API-created pipeline has
+source `api`, so it cannot substitute for the required source `web`.
+
+A fresh read-only VM100 preflight re-ran `validate_shape` for all 13 existing
+stopped services. All four groups passed identity, immutable image, expected
+overlay membership, mount, published-port, placement and stopped-task checks.
+This was operator review evidence, not a protected capture artifact, and it
+does not authorize baseline enrollment or apply.
+
+| Group | Stopped services | Credential state visible through names only | Additional review |
+| --- | ---: | --- | --- |
+| RelayHub | 4 | `relayhub_v1_secret_encryption_key`, `relayhub_v1_staging_db` mounted | Confirm the declared staging DB source is the intended baseline before accepting production access. |
+| Family | 1 | S3 secret files mounted; `DATABASE_URL` remains an environment key | Keep its inline DB credential until the replacement is verified; map the runtime-secret migration before accepting the new release. |
+| MyPocket | 3 | Legacy credential environment keys remain on API/worker; one assertion secret file on API | Baseline recovery must not be called secret migration or OIDC completion. Runtime replacement remains a separate verified cutover. |
+| Whiteboard (`devtool`) | 5 | Versioned role-specific secret files on backend/collab/feature worker | Confirm the mounted payload and DB boundary during app-specific release acceptance. |
+
+The UI form was populated with clean values, but no new pipeline was observed
+after submission attempts. Browser focus and macOS session access prevented
+reliable control; no service update or baseline commit was performed during
+that attempt. Coordinate one browser owner, create a fresh web capture, then
+inspect its runner ID/tag, commit SHA, capture age, service IDs and full spec
+hashes. Commit only a reviewed candidate under
+`automation/swarm/stopped-app-baselines/<app>.json`; apply on current
+protected main within 24 hours and inspect its rollback receipt. Do not
+reuse an operator-side preflight as the accepted CI artifact.
