@@ -2,6 +2,41 @@
 
 Updated 2027-01-02 after source OIDC merges and secret-engine review: code is prepared; the secret migration and four personal app releases are **not** accepted in production. This page records the remaining gates without secret values.
 
+## Live Status Update (2027-01-02 13:35 +07)
+
+All four stopped personal apps have been restored through protected `cd-production` (runner #10), Infisical CE project-as-boundary secret management is live and scope-proven, and three of the four apps have live Keycloak/Google OIDC releases verified end-to-end.
+
+### Completed since the earlier handoff
+
+- **Stopped-app baseline restoration (#68 — 4/4 live HTTP 200):**
+  - Family Tree: routes merged ([ops !280](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/280), [docs !71](https://gitlab.dungxbuif.com/dungxbuif/homelab/-/merge_requests/71)), restored via `cd-production` Job `#732`.
+  - RelayHub: routes merged ([ops !282](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/282)), restored via Pipeline `#235` / Job `#733` (`/metrics` -> `404`).
+  - MyPocket: routes merged ([ops !283](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/283)), restored via Pipeline `#236` / Job `#734` (`/docs` & `/api/v1/docs` -> `404`).
+  - Whiteboard (`devtool`): routes merged ([ops !284](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/284)), restored via Pipeline `#238` / Job `#736`.
+- **Infisical CE live secret management (#67 — scope-proven & projected):**
+  - Merged [ops !281](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/281) and [ops !289](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/289) (CE `v0.167.32` API compatibility).
+  - Live `verify-boundary` and `verify-scope` passed (`accepted: true`: 13 projects, 7 readers, 0 1Password connections, delete protection on, cross-project `403`, write denial `403`, token revocation `401`).
+  - Imported 23/23 real runtime + OIDC secrets in memory across `app-family-tree` (4), `app-relayhub` (3), `app-mypocket` (11), and `app-devtool` (5).
+  - Projected Swarm secrets via `cd-production` with post-run token revocation: Family Tree (`#240` / `#742`), MyPocket (`#246` / `#761` + cutover `#257` / `#804`), RelayHub `v2` (`#254` / `#791`).
+- **App OIDC releases & verification (#34):**
+  - Enabled all 5 Keycloak clients (`relayhub`, `family-tree`, `mypocket-web`, `mypocket-ios`, `whiteboard`; PKCE `S256`, `fullScopeAllowed=false`; verified secret match against 1Password/Infisical in memory).
+  - **Family Tree `prod-0.1.51`** ([ops #252](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/252) **Passed**): fixed Traefik callback origin (`my-family-tree` `!3`), verified UI matches Heritage Parchment + Forest Green design system, linked owner `dungbui.dungbui.00@gmail.com` to Keycloak `sub` `6da5a411-ad19-4243-8af5-c282e28c41e4`, and verified live end-to-end SSO click -> Keycloak -> `/dashboard` (`Chào mừng, Dungbui`).
+  - **RelayHub `prod-0.0.6`** ([ops #255](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/255) **Passed** — `validate`, `deploy`, `verify` all green): fixed 22-char CSRF state length & polished SSO UI (`relayhub` `!3`), rotated to 48B `relayhub_keycloak_oidc_client_secret_v2`, bound owner `sub` -> `7b9d9b7f-628d-4582-9bea-c8ba3fa3fc0e`, verified `/api/v1/admin/oidc/start` 43-char `__Host-relayhub_oidc` + live Admin session.
+  - **MyPocket `prod-0.0.21`** ([ops #257](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/257) **Passed** — `validate`, `deploy`, `verify`, `cutover` all green after `mypocket` `!47` and [ops !288](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/288)): Stage-B OIDC enabled on `mypocket-api` only (`0` OIDC envs on `mypocket-worker`/`mypocket-web`, Swagger `/docs` returns `404`), owner linked in `user_oidc_identities`, and live Keycloak -> `/api/v1/auth/oidc/callback` token exchange + JWT/refresh issuance verified (`HTTP 200`).
+  - **Whiteboard (`devtool`) `prod-0.0.6`** ([ops #248](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/248) deploy passed, DB schema `29 -> 75`): fixed `verify:devtool-production` `KeyError` in [ops !287](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/287) and verified live on VM100 (`verify succeeded for devtool-prod-0.0.6`). Stage-B SSO (`userctl` + `devtool-backend` secret rotation) awaits 1Password CLI Touch ID unlock to pipe `SSO_PROVIDER_CLIENT_SECRET` directly into `userctl -sso-client-secret-fd 3`.
+- **PostgreSQL 18.7 & 1Password single-vault tooling (#69, #70):**
+  - Merged PG 18.7 rehearsal tooling ([ops !277](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/277)) and 1Password single-vault consolidation helper ([ops !286](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/286), [docs !76](https://gitlab.dungxbuif.com/dungxbuif/homelab/-/merge_requests/76)).
+
+### Remaining production-readiness gates (ordered)
+
+1. **Whiteboard Stage-B SSO activation (#34):** Unlock 1Password Desktop CLI (`op`) via Touch ID, run `userctl` reconcile with `--sso-snapshot-out`, rotate `devtool-backend` secret with `SSO_TRUSTED_PRIVATE_ISSUER_HOSTS=identity.dungxbuif.com`, verify `/api/v1/sso/config` (`enabled: true`) and interactive Google SSO login.
+2. **Per-app rollback drill & local credential cleanup:** Confirm rollback receipt per app before deleting obsolete local credentials for that app (never bulk-delete).
+3. **GitLab restore proof (#50) & PostgreSQL 18.7 cutover (#69):** Rotate missing GitLab `age` private key (`age1r7xf8p3p7l5shf0ms9l07cu9km4slruc80pf0myvmeqfwe4edpcslgnv5e`), store in `Homelab` vault, run fresh VM120 backup + isolated VM100 restore drill, confirm VM120 SSH host key on PVE console, upgrade GitLab `18.11.14 -> 19.2.11 -> 19.5.11`, then execute quiesced PG 17.12 -> 18.7 cutover.
+4. **1Password single-vault consolidation (#70):** Run `onepassword_vault_consolidation.py` V0 -> V4 after Touch ID unlock; V4 deletion of `Homelab Secret` and `Homelab-Automation` remains gated on verified recovery keys (including rotated GitLab `age` key) inside `Homelab`.
+5. **External DB client access (optional, if required):** Provision dedicated TLS-enabled PgBouncer endpoint before exposing any database outside the private mesh.
+
+---
+
 ## Verified or integrated
 
 - Keycloak realm `dungxbuif` and its Google owner sign-in passed the earlier live check. The `master` local `homelab-admin` credential obtained an Admin API token, but **interactive master-console login**, its durable 1Password recovery item and temporary-admin cleanup are not yet verified.
