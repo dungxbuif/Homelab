@@ -1,6 +1,6 @@
 # Restore stopped app baselines through homelab-ops
 
-Status: implementation merged in [homelab-ops MR !225](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/225), and the runner bridge/selectors are merged through !268. All four app groups remain stopped. A fresh `cd-production` protected-web capture, baseline enrollment and per-app apply remain open under [#68](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/issues/68).
+Status: all four fresh `cd-production` protected-web captures passed independent live review and their exact baseline files are merged through ops !273/!276. All four app groups remain stopped; per-app apply and runtime acceptance remain open under [#68](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/issues/68). Implementation and runner bridge/selectors were merged through !225/!268.
 
 ## Intended behavior and decision
 
@@ -65,7 +65,7 @@ does not authorize baseline enrollment or apply.
 | MyPocket | 3 | Legacy credential environment keys remain on API/worker; one assertion secret file on API | Baseline recovery must not be called secret migration or OIDC completion. Runtime replacement remains a separate verified cutover. |
 | Whiteboard (`devtool`) | 5 | Versioned role-specific secret files on backend/collab/feature worker | Confirm the mounted payload and DB boundary during app-specific release acceptance. |
 
-The UI form was populated with clean values, but no new pipeline was observed
+During the earlier AX control attempt, the UI form was populated with clean values, but no new pipeline was observed
 after submission attempts. Browser focus and macOS session access prevented
 reliable control; no service update or baseline commit was performed during
 that attempt. Coordinate one browser owner, create a fresh web capture, then
@@ -74,3 +74,56 @@ hashes. Commit only a reviewed candidate under
 `automation/swarm/stopped-app-baselines/<app>.json`; apply on current
 protected main within 24 hours and inspect its rollback receipt. Do not
 reuse an operator-side preflight as the accepted CI artifact.
+
+## Family capture acceptance and baseline enrollment decision
+
+Protected web pipeline [#229](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/229)
+completed successfully on current ops/main `404e7d335f66c8b2166f673bcecacc38ae87dbf9`.
+Its only job [727](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/727)
+used runner ID10 and selectable tag `cd-production`; the exact variables were
+`RESTORE_STOPPED_APP=my-family-tree`, `RESTORE_ACTION=capture`.
+The candidate was captured at `2027-01-02T03:39:57.890912+00:00`, with raw
+artifact SHA-256
+`e51feb575186472fc61ee780061ede6bc912bcf8639c95b23389510f019ee2f2`.
+
+An independent live readback matched every candidate field, including service
+ID `jempdsub0vzr8nznwwj4bswn4`, normalized full spec hash
+`a204448e4b6fcf35ade99f75799e7e500f4e384dcb24fc9fa2a983ee9c07591b`,
+immutable image digest, exact two-overlay boundary, uploads bind mount, two S3
+secret references, environment key set and absence of published ports. The
+candidate passed schema and age checks. This accepts the exact candidate for
+enrollment at `automation/swarm/stopped-app-baselines/my-family-tree.json`.
+
+After review and merge, run a new protected-main source-web apply for Family.
+The existing compare-and-swap gate must recheck the stopped hash and current
+main, change replicas only, then prove task/container health and the public
+`https://family.dungxbuif.com/readyz` probe. Require the sanitized receipt and
+exact stopped rollback if health fails. This baseline keeps the existing
+credential representation; it does not establish Infisical migration, OIDC
+release or authorization to delete local credentials.
+
+## Remaining candidate acceptance
+
+The other three protected-web captures completed on ops/main
+`02d842284f8225639af2ad4cd8cd425673755dce`. Each contained only its declared
+capture job, used runner ID10/tag `cd-production`, and had exact app plus
+`RESTORE_ACTION=capture` variables. Independent current VM100 readbacks
+matched all candidate service metadata, including full normalized spec hashes.
+Each candidate passed schema and age validation.
+
+| App | Pipeline/job | Captured UTC | Raw artifact SHA-256 | Matched services |
+| --- | --- | --- | --- | ---: |
+| RelayHub | [230](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/230) / [728](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/728) | 2027-01-02 03:42:24 | `dff89888d40ce2f08774f99ebaccfa62b6c2cc3551ee5d9c42083cd751980790` | 4 |
+| MyPocket | [231](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/231) / [729](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/729) | 2027-01-02 03:43:24 | `43d0430b843db572cec12361b5f726c531e298d6560f11c022bea5e376b67b09` | 3 |
+| Whiteboard (`devtool`) | [232](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/232) / [730](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/730) | 2027-01-02 03:44:13 | `0e87054761fc6b555829ecd686fefac17c1b5768a45a28a54978e22832508fc7` | 5 |
+
+The exact reviewed bytes were enrolled through
+[!273](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/273)
+(Family) and [!276](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/276)
+(the other three), leaving ops/main at
+`3ddc3479adcf6901b4a611a548ec00da31424118`. An apply must
+occur within 24 hours of the candidate's full `captured_at` timestamp and must
+recheck live stopped hashes/current main. Run Family first, inspect its receipt,
+then proceed one app at a time. Baseline acceptance preserves the existing
+image and credential shape only; app-specific OIDC and runtime-secret releases
+retain their own acceptance gates.
