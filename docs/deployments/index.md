@@ -4,6 +4,7 @@ Dated evidence records for the current runtime. Older records live in git histor
 
 ## Deployment evidence
 
+- [Keycloak permanent master administrator — 2027-01-02](/docs/deployments/2027-01-02-keycloak-permanent-master-admin.md) — Temporary-admin retirement gates, 1Password Login and coordinated Swarm startup change
 - [Production runner tag bridge — 2027-01-02](/docs/deployments/2027-01-02-production-runner-tag-bridge.md) — Actual runner metadata, coordinated selector merge gate and rollback before app recovery
 
 - [PgBouncer external-consumer preflight — 2027-01-02](/docs/deployments/2027-01-02-pgbouncer-external-consumer-preflight.md) — Live TLS/auth gap and acceptance gates before outside DB access
