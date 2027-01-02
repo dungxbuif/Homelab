@@ -206,7 +206,7 @@ vault; use the current IDs in section 8. The OAuth credential remains in
 - Infisical project and secret counts were unchanged from the pre-link baseline (`4` projects, `1` secret). Chrome rendered the `Homelab` Projects page for `Dũng Bùi`. The user's interactive local-login failure was reported before this Google cutover; an interactive local-login retest by the owner remains open even though the API recovery check above returned `200`.
 - The deployed non-root Swarm secret-mount fix and replay/rotation repair are in ops [MR !267](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/267), merged into `ops/main` as `b5c2d013`. Earlier MR !221 contains the failing `root:root mode=0440` mount and must not be deployed unchanged. This receipt is proposed in homelab [MR !59](https://gitlab.dungxbuif.com/dungxbuif/homelab/-/merge_requests/59); keep source and live runtime reconciled before another deploy.
 
-## 8. Owner-requested default-vault Login placement (plan)
+## 8. Owner-requested default-vault Login placement (historical move)
 
 The owner clarified that both human administrator Logins belong in the account's
 default personal vault for browser autofill, not the `Homelab` vault. The CLI
@@ -228,7 +228,7 @@ and agent-readable mapping; public app docs do not change.
 
 ### 8.1 Actual destination and readback
 
-| Login | Current vault | Current item ID | URL | Readback |
+| Login at time of move | Vault | Item ID at time of move | URL | Readback |
 | --- | --- | --- | --- | --- |
 | Keycloak master admin | `Private` | `74wlvw66hdskdkhvauumowzmom` | `https://identity.dungxbuif.com/admin/master/console/` | Destination `LOGIN`, username `homelab-admin` and concealed password field verified. A fresh 1Password read yielded master `admin-cli` token `200` and `/admin/realms/master` `200`. |
 | Infisical super admin local recovery | `Private` | `r4ecb3kiwqtmeh2c3jehineoty` | `https://secrets.dungxbuif.com/login/admin` | Destination `LOGIN`, username `dungbui.dungbui.00@gmail.com` and concealed password field verified. The first post-move CLI read timed out; the next read from this `Private` item returned the credential in memory and `POST /api/v3/auth/login` returned `200`. The original account was verified `superAdmin=true` before the move; a fresh post-move `/api/v1/user` and interactive browser autofill are still pending. |
@@ -237,3 +237,19 @@ The intermediate `Homelab` item IDs were
 `gu4jtazuxyb5za2s7j5yjuktky` and `5uugg6hss3xhzlndranucxqkgu`;
 these were moved onward to `Private`. Do not use historical IDs for future
 automation. No OAuth API credential or runtime identity was moved.
+
+## 9. Current Keycloak master Login after bootstrap retirement
+
+The `homelab-admin` Keycloak master user was temporary and was deleted after
+the permanent admin and post-bootstrap startup passed a forced restart. Its
+`Private` Login item `74wlvw66hdskdkhvauumowzmom` was archived; do not use
+the section 8 row for future login or recovery. The active human Login is:
+
+| Service | Vault | Active Login item ID | Username | URL |
+| --- | --- | --- | --- | --- |
+| Keycloak master administrator | `Private` | `libajnuf7sfgvieqn3t7wlmvny` | `dungbui.dungbui.00@gmail.com` | `https://identity.dungxbuif.com/admin/master/console/` |
+
+The Infisical super-admin Login from section 8 remains active in `Private`.
+Keycloak runtime automation must use a scoped short-lived token, not the human
+Login. The verified user, role, Swarm and post-restart receipt is in
+[`2027-01-02-keycloak-permanent-master-admin.md`](2027-01-02-keycloak-permanent-master-admin.md).
