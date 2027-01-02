@@ -1,6 +1,6 @@
 # Restore stopped app baselines through homelab-ops
 
-Status: all four fresh `cd-production` protected-web captures passed independent live review and their exact baseline files are merged through ops !273/!276. All four app groups remain stopped; per-app apply and runtime acceptance remain open under [#68](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/issues/68). Implementation and runner bridge/selectors were merged through !225/!268.
+Status: all four fresh `cd-production` protected-web captures passed independent live review and their exact baseline files are merged through ops !273/!276. Family apply #233 proved internal readiness but failed the public-route gate and returned to the exact stopped baseline. All four groups remain stopped; route planning and per-app runtime acceptance remain open under [#68](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/issues/68). Implementation and runner bridge/selectors were merged through !225/!268.
 
 ## Intended behavior and decision
 
@@ -127,3 +127,47 @@ recheck live stopped hashes/current main. Run Family first, inspect its receipt,
 then proceed one app at a time. Baseline acceptance preserves the existing
 image and credential shape only; app-specific OIDC and runtime-secret releases
 retain their own acceptance gates.
+
+## Family apply: internal health passed, route gate rolled back
+
+Protected source-web pipeline [#233](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/pipelines/233)
+ran the sole job [731](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/jobs/731)
+on runner ID10/tag `cd-production` against ops/main `3ddc3479` with exact
+`my-family-tree`/`apply` variables. It finished failed at
+`2027-01-02T03:50:37.775Z` after public readiness could not pass.
+
+The app task ran from the exact pinned image and matched the expected
+replica-only spec hash
+`b04dce8228373dc091c9ee727fd294b4bdd75893be3cb00cbeb9d7f6f5e4ecc2`.
+Docker health was healthy, and an independent localhost request inside that
+container returned HTTP 200 with `{"status":"ready"}` from `/readyz`.
+Both public `/readyz` and `/healthz` returned HTTP 404. The active Pi5 Traefik
+file `/home/dungxbuif/edge/traefik/dynamic.yml` has no Family route; this is
+consistent with the source catalog's `exposure: 'off'`, so it is not evidence
+of a missing app readiness endpoint or unplanned route drift.
+
+The sanitized pipeline receipt reports
+`rollback.family-tree=exact-stopped-spec-restored`. Its raw artifact SHA-256 is
+`8c2fdb1e47df98d990cdd1e87994c77c5ef5fc679e3b453f00385c2d0945138f`.
+Independent post-job inspection proved replicas zero, no running Family
+container, original normalized spec hash
+`a204448e4b6fcf35ade99f75799e7e500f4e384dcb24fc9fa2a983ee9c07591b`,
+and every enrolled metadata field unchanged. No direct scaling or route
+mutation was used to make the job pass.
+
+Before another apply, reconcile the desired route exposure and guarded edge
+enrollment with this restoration command's required public probe. The route
+owner must review and implement that source/config change separately; keep
+all other app applies pending. Replica rollback does not claim to reverse any
+database effects from the briefly running task. Infisical, OIDC and local
+credential deletion remain separate unfinished work.
+
+Read-only inventory for the remaining apps found the same intentional `off`
+state and no active Pi5 route for `relayhub.dungxbuif.com`,
+`money.dungxbuif.com` or `whiteboard.dungxbuif.com`. Pi5 Traefik is already
+attached to `edge-http-net` and `family-ingress-net`. The source Whiteboard
+backend still names `whiteboard-frontend`, while the enrolled actual service
+is `devtool-frontend`; review this backend as part of route staging. Existing
+container health contracts confirm Family port 3000, MyPocket web port 80,
+Whiteboard frontend port 80 and RelayHub admin port 8080. Do not enable the
+catalog unchanged or run the other app applies before route verification.
