@@ -200,3 +200,22 @@ artifacts.
 - `verify-post-link --phase post-login` passed against a fresh Infisical DB snapshot: one user, one organization, one Google alias, `superAdmin=true`, unchanged local password hash and encryption version `2`, `authMethods=[email,google]`, and signup still disabled.
 - Infisical project and secret counts were unchanged from the pre-link baseline (`4` projects, `1` secret). Chrome rendered the `Homelab` Projects page for `Dũng Bùi`. The user's interactive local-login failure was reported before this Google cutover; an interactive local-login retest by the owner remains open even though the API recovery check above returned `200`.
 - The deployed non-root Swarm secret-mount fix and replay/rotation repair are in ops [MR !267](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/267), merged into `ops/main` as `b5c2d013`. Earlier MR !221 contains the failing `root:root mode=0440` mount and must not be deployed unchanged. This receipt is proposed in homelab [MR !59](https://gitlab.dungxbuif.com/dungxbuif/homelab/-/merge_requests/59); keep source and live runtime reconciled before another deploy.
+
+## 8. Owner-requested main-vault Login placement (plan)
+
+The owner wants both human administrator Logins in the main `Homelab` 1Password
+vault so they are easy to find and autofill. The existing Keycloak master and
+Infisical super-admin Login items are in `Homelab Secret`; their current item
+IDs and successful API login checks are recorded in section 7.1. Moving an
+item between 1Password vaults creates a new item ID and deletes the source
+item, so all item-ID references in this record must be reconciled afterward.
+
+Move only those two `LOGIN` items to `Homelab`. Keep the Google OAuth API
+credential items where they are. Verify the destination category, URL,
+username, and presence of a concealed password field without printing its
+value. Verify Keycloak master token plus admin readback and Infisical local
+login plus super-admin readback using the moved items. Record the new item IDs
+and vault location here. The previous items remain recoverable through
+1Password Recently Deleted if a move fails. No app runtime identity or secret
+projection changes in this step. This private Markdown record is the operator
+and agent-readable mapping; public app docs do not change.
