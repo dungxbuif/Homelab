@@ -10,6 +10,11 @@ stale_after: "2026-11-30T12:00:00+07:00"
 
 # Homelab Current Status — 2026-10-31
 
+> **2027-01-02 update:** This historical dashboard has stale host, app and
+> backup rows. Use the [live checkpoint and operator handoff](deployments/2027-01-02-live-handoff.md)
+> for the current rollout status, accepted evidence and next actions. Reconcile
+> this dashboard only after the remaining live rollout gates pass.
+
 Based on the 2026-10-31 read-only live audit (Pi5, VM100, VM110) and the
 [VPS gateway audit](./deployments/vps-gateway-audit-2026-10-31.md). Proxmox
 and MikroTik were not audited live. Full catalog: [STACK.md](./STACK.md).
