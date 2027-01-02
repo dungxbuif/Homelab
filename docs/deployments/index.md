@@ -4,6 +4,7 @@ Dated evidence records for the current runtime. Older records live in git histor
 
 ## Deployment evidence
 
+- [Infisical CE project boundary canary — 2027-01-02](/docs/deployments/2027-01-02-infisical-ce-project-boundary-canary.md) — Exact-instance Viewer read/write proof, measured revocation lag and mandatory identity quiescence gate
 - [Keycloak permanent master administrator — 2027-01-02](/docs/deployments/2027-01-02-keycloak-permanent-master-admin.md) — Temporary-admin retirement gates, 1Password Login and coordinated Swarm startup change
 - [Production runner tag bridge — 2027-01-02](/docs/deployments/2027-01-02-production-runner-tag-bridge.md) — Actual runner metadata, coordinated selector merge gate and rollback before app recovery
 
