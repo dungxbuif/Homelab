@@ -2,7 +2,7 @@
 type: Deployment
 title: "Admin logins in 1Password (Keycloak master + Infisical superAdmin) and Infisical CE direct Google login"
 date: 2027-01-02
-status: planned-pending-1password-unlock
+status: verified-live
 owner: admin-logins-and-infisical-google-login
 tags: [keycloak, infisical, 1password, google-oauth, admin-access, recovery, security]
 ---
@@ -156,11 +156,40 @@ tags: [keycloak, infisical, 1password, google-oauth, admin-access, recovery, sec
 - 1Password: revert local admin item username to `dungxbuif@gmail.com` if
   Rollback A2 is executed.
 
-## 7. Active Blocker
+## 7. Live Execution & Verification Receipt (2027-01-02)
 
-- **1Password Mac CLI locked (`2027-01-02`):** `op account list` sees
-  `my.1password.com` (`dungbui.dungbui.00@gmail.com`), and `1Password.app` is
-  running, but `op whoami` returns `account is not signed in` and `op vault list`
-  blocks waiting for macOS 1Password Desktop unlock / CLI biometric approval.
-  No live mutations, Google OAuth client creation, or 1Password writes have been
-  performed pending unlock.
+All changes executed with zero secret values printed to chat, logs, Git, or
+artifacts.
+
+### 7.1 1Password Items Created & Round-Trip Verified
+
+| Vault | Item ID | Title | Category | Verified Usage |
+| --- | --- | --- | --- | --- |
+| `Homelab Secret` | `rputnhhpqxiwuz5hfjs3kj7xje` | `Keycloak Master Admin (identity.dungxbuif.com)` | `LOGIN` | `https://identity.dungxbuif.com/admin/master/console/`, username `homelab-admin`. Round-trip `op item get` -> `POST /realms/master/protocol/openid-connect/token` (`200`) + `GET /admin/realms/master/users` (`200`, sole user `b3b54c76-cb59-440b-84a6-a1d3ac71020a`). Interactive Chrome login via 1Password extension verified (`master realm` console loaded as `homelab-admin`; Keycloak's temporary-admin banner noted; zero duplicate master admin created). |
+| `Homelab Secret` | `j6zc44fgim6acb337m3uam3fi4` | `Infisical SuperAdmin Local Login (secrets.dungxbuif.com)` | `LOGIN` | `https://secrets.dungxbuif.com/login/admin`, username initially `dungxbuif@gmail.com` (verified `200`), updated to `dungbui.dungbui.00@gmail.com` after first Google login and re-verified via `op item get` -> `POST /api/v3/auth/login` (`200`) + `GET /api/v1/user` (`superAdmin=true`, `authMethods=["email","google"]`) + `POST /api/v3/auth/select-organization` (`200`, `Homelab`). |
+| `Homelab` | `ulcpbkj52oqvcoiiaysecukkpi` | `Infisical Google OAuth (secrets.dungxbuif.com)` | `API_CREDENTIAL` | Fresh dedicated Web OAuth 2.0 client `Infisical Homelab Secrets` in GCP project `homelab-backup-488616` (`client_id` suffix `2.apps.googleusercontent.com`, `client_id` SHA-256 prefix `437fe5dc24fb`, `client_secret` SHA-256 prefix `cdfca5fbe509`, redirect URI `https://secrets.dungxbuif.com/api/v1/sso/google`). Imported directly from Chrome download JSON into 1Password via stdin template; downloaded file zero-overwritten and unlinked immediately. |
+
+### 7.2 Option A Guarded Pre-Link, Bug Fix Caught Live, & Swarm Deploy
+
+1. **Option A guarded SQL applied on `pi5` (`infisical` DB):**
+   - Verified `v_sub` fetched inside Pi5 from `keycloak.federated_identity` (`dungxbuif` realm, `google` IdP, `dungbui.dungbui.00@gmail.com`, `email_verified=true`, SHA-256 `df3141b74cef...`), asserted `users=1`, `organizations=1`, `superAdmin=true`, `passwordHashSha256=37409c9eb38b...`, `encryptionVersion=2`, `allowSignUp=false`, `ROW_COUNT=1`.
+   - `manage_google_login.py verify-post-link --phase pre-login-alias` -> **PASS** (`pre-post-pass:pre-login-alias`).
+   - `manage_google_login.py check-link-gate` -> **PASS** (`verifiedGoogleAliases=1`).
+2. **Swarm secrets provisioned via stdin (`provision-secrets --op-item-id ulcpbkj52oqvcoiiaysecukkpi --op-vault Homelab --approve-apply`):**
+   - `infisical_google_oauth_client_id_v1` (`z88iwhic4sueschjt8yyj3l2e`, SHA-256 prefix `437fe5dc24fb`)
+   - `infisical_google_oauth_client_secret_v1` (`ho2a5u9gt2qmfd4fj5q1lppfl`, SHA-256 prefix `cdfca5fbe509`)
+3. **Live bug caught & fixed in `manage_google_login.py`:**
+   - First deploy attempt with MR `!221`'s `mode=0440` (root:root) failed fail-closed (`cannot open /run/secrets/infisical_google_oauth_client_id: Permission denied`, exit 2) because `infisical/infisical:v0.167.32` runs as `uid=1001(non-root-user) gid=1001(nodejs)`; Docker Swarm automatically rolled back to `infisical_entrypoint_tls_5e0b562b5623`.
+   - Fixed `build_deploy_service_update_args()` to mount both Google secrets with `uid=1001,gid=1001,mode=0400` and added regression test `test_deploy_args_mount_google_secrets_readable_by_non_root_uid_1001` (`11/11` tests PASS).
+   - Redeploy succeeded cleanly: `UpdateStatus.State = "completed"`, active entrypoint config `infisical_entrypoint_google_b0da616083e0`, container `running health=healthy`, all 5 existing Infisical Swarm secrets & `infisical_db_tls_ca_v1` preserved untouched.
+
+### 7.3 Post-Deploy Health, Browser Google Sign-In, Data/Secret Readback & Local Recovery
+
+- **`verify-health --expect-enabled`:** **PASS** (`apiStatus=Ok`, `allowSignUp=false`, `adminLoginHttp=200`, `googleRedirectHttp=302` to `accounts.google.com`, `redirectUri=https://secrets.dungxbuif.com/api/v1/sso/google`, `pkceMethod=S256`, `statePresent=true`, `scopes=["email","profile"]`).
+- **Interactive Chrome Google Sign-In (`dungbui.dungbui.00@gmail.com`):**
+  - Clicked "Continue with Google" at `https://secrets.dungxbuif.com/login`, chose `dungbui.dungbui.00@gmail.com`, authenticated directly into Infisical as sole superAdmin `Dũng Bùi` (`dungbui.dungbui.00@gmail.com`).
+  - Completed Infisical's pending web onboarding step (`/admin/setup`, `onboardingCompleted` was `false` from initial API bootstrap) preserving **Invite only** (`allowSignUp=false`) and **Email, Google** login methods.
+  - Confirmed live browser dashboard at `https://secrets.dungxbuif.com/organizations/be225c5a-fb3f-4616-85e0-a8f29949e442/projects/secret-management` showing `Homelab` org, `Secrets Management: 1 secret, 3 environments, 1 project`, and `Homelab Acceptance` under `All projects`.
+- **`verify-post-link --phase post-login` & `verify-account-link --expect-linked`:** **PASS** (`userCount=1`, `orgCount=1`, `ownerId=2801df03-a3a5-4fb0-8c3d-c465ea30092a`, `ownerEmail=dungbui.dungbui.00@gmail.com`, `superAdminPreserved=true`, `localPasswordUnchanged=true`, `encryptionVersion=2`, `verifiedGoogleSubSha256Prefix=df3141b74cef`, `authMethods=["email","google"]`, `googleAliasCount=1`, `allowSignUp=false`).
+- **Post-Google secret readback:** Verified `INSTALLATION_ACCEPTANCE` in project `homelab-acceptance` (`dev`, `/`) matches `infisical-acceptance.json` (`post_google_secret_read_ok=True`, `matches_acceptance=True`).
+- **Post-Google local recovery verification:** Read updated 1Password item `j6zc44fgim6acb337m3uam3fi4` (`dungbui.dungbui.00@gmail.com` + unchanged password) -> `POST https://secrets.dungxbuif.com/api/v3/auth/login` returned **HTTP 200** (`select-organization` `200`, `Homelab`, 3 user workspaces).
