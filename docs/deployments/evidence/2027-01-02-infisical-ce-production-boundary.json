@@ -1,0 +1,6214 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "78f54fdf756e6dd350db3cf6bf6349e7c3be9eebd96ea42b418dd22033a3858d",
+  "started_at": "2027-01-02T03:54:17.440714+00:00",
+  "projects": {
+    "app-bds-ngoctinh": {
+      "id": "0c6967bd-f0d8-46e5-99e9-713a942ad2b3",
+      "delete_protection": true
+    },
+    "app-devtool": {
+      "id": "f3cfc510-2dc5-48df-a48f-cd424fac9546",
+      "delete_protection": true
+    },
+    "app-family-tree": {
+      "id": "fae77217-d99e-4beb-8e1d-dd809afd093d",
+      "delete_protection": true
+    },
+    "app-mac-ocr": {
+      "id": "cee3ade3-a50e-4b8c-8b88-e76c3f432fbf",
+      "delete_protection": true
+    },
+    "app-mypocket": {
+      "id": "f7360b74-b168-488d-9de0-6139cbc4d30e",
+      "delete_protection": true
+    },
+    "app-n8n": {
+      "id": "e7ce6f2d-55ee-42ac-954b-a9bb29935fbe",
+      "delete_protection": true
+    },
+    "app-relayhub": {
+      "id": "3832ee97-c890-4a1d-97a3-9067e1fa7e1b",
+      "delete_protection": true
+    },
+    "db-ops": {
+      "id": "053b3a42-0a38-46d9-a99a-7d7227841cda",
+      "delete_protection": true
+    },
+    "gitlab-ci": {
+      "id": "1ecd366b-5340-47fc-9c8b-1bf213af9bdd",
+      "delete_protection": true
+    },
+    "mac-native": {
+      "id": "2dfa7d1b-ff9a-4c1e-bf0a-208f5ebee4e0",
+      "delete_protection": true
+    },
+    "pi5-infra": {
+      "id": "e6d91f86-30c6-455b-a551-15d77ea422d5",
+      "delete_protection": true
+    },
+    "platform-core": {
+      "id": "26b1191f-7882-4c05-a3e2-703a4ab55de9",
+      "delete_protection": true
+    },
+    "vps-gateway": {
+      "id": "eedffe07-6fcf-430c-adaa-53cb037252a5",
+      "delete_protection": true
+    }
+  },
+  "identities": {
+    "mi-gitlab-ci-sync-reader": {
+      "id": "3b915492-002c-4092-9096-db64850314b2",
+      "recovery_item_id": "sr2cf4spdvu652d6ai4skc2i6u"
+    },
+    "mi-mac-workstation-reader": {
+      "id": "ef0e207a-e0b9-4205-91f1-96e1ff2bd38d",
+      "recovery_item_id": "lqiuobpvp5reppqh2p6d44goza"
+    },
+    "mi-ops-platform-core-reader": {
+      "id": "6ee48f3c-edfc-4200-9ef2-4dcb295d6562",
+      "recovery_item_id": "ru4o623xgwket3armjykmrr7n4"
+    },
+    "mi-ops-swarm-apps-reader": {
+      "id": "4c3eb5f7-e8e0-4e00-b401-244e72e434ef",
+      "recovery_item_id": "gknv7u5yacexnwlvjukpsapiwu"
+    },
+    "mi-pi5-infra-materializer": {
+      "id": "ee8230de-0fae-48d2-8f4e-b4310ad1bfd0",
+      "recovery_item_id": "cwcdeabgrm2xnfxuzujezden2q"
+    },
+    "mi-vm110-dbops-reader": {
+      "id": "73b9ac17-1992-4b95-9271-45e8efac9f0b",
+      "recovery_item_id": "2wgbsvdr2o2svbbc56wfgqit3y"
+    },
+    "mi-vps-gateway-materializer": {
+      "id": "2e2c4c9d-fd8b-4d4b-934e-20a6e91f6603",
+      "recovery_item_id": "q2nxg537k5iynjlxldagnqspfq"
+    }
+  },
+  "checks": [
+    {
+      "name": "exact_membership_matrix",
+      "projects": 13,
+      "identities": 7,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-gitlab-ci-sync-reader",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-mac-workstation-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-mac-workstation-reader",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-platform-core-reader",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-ops-swarm-apps-reader",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-pi5-infra-materializer",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vm110-dbops-reader",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-bds-ngoctinh",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-devtool",
+      "environment": "prod",
+      "path": "/sso",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-devtool",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-family-tree",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-family-tree",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mac-ocr",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mac-ocr",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mypocket",
+      "environment": "prod",
+      "path": "/migration",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-mypocket",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-n8n",
+      "environment": "prod",
+      "path": "/workflows",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-n8n",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-relayhub",
+      "environment": "prod",
+      "path": "/runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "app-relayhub",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/db-management",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "db-ops",
+      "environment": "prod",
+      "path": "/backup-runtime",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "db-ops",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/registry",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/promotion",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/release-read",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "gitlab-ci",
+      "environment": "shared",
+      "path": "/runners",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "gitlab-ci",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/omlx",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/inference-tunnel",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/openclaw",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/opencode",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "prod",
+      "path": "/mac-ocr",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "mac-native",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/datastore",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/monitoring",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "pi5-infra",
+      "environment": "prod",
+      "path": "/inference-edge",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "pi5-infra",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/keycloak",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/grafana",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/gitlab",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/provisioner",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "prod",
+      "path": "/diun",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "platform-core",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": false,
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/edge",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/tunnels",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/netbird",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "prod",
+      "path": "/heartbeat",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "reader_boundary",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "allowed": true,
+      "status": 200,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "create",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "update",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "viewer_write_denial",
+      "identity": "mi-vps-gateway-materializer",
+      "project": "vps-gateway",
+      "environment": "ce-canary-04ac6a58d7",
+      "path": "/",
+      "operation": "delete",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "name": "exact_membership_matrix",
+      "projects": 13,
+      "identities": 7,
+      "passed": true
+    }
+  ],
+  "cleanup": [
+    {
+      "kind": "synthetic_keys_environments_and_test_tokens",
+      "passed": true
+    }
+  ],
+  "accepted": true,
+  "real_secret_import_enabled": false,
+  "runtime_projection_enabled": false,
+  "finished_at": "2027-01-02T03:56:30.861491+00:00",
+  "observed_instance_image": "infisical/infisical:v0.167.32@sha256:d557edb65d346e072f7ce5e75692a60482438dd9d11b9398c3d6be6c5c470336"
+}

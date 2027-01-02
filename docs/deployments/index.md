@@ -5,6 +5,7 @@ Dated evidence records for the current runtime. Older records live in git histor
 ## Deployment evidence
 
 - [Current live checkpoint and continuation — 2027-01-02](/docs/deployments/2027-01-02-live-handoff.md) — Accepted evidence, blocked gates and exact resume order for secrets, stopped apps, OIDC, GitLab restore and PostgreSQL 18.7
+- [Infisical / 1Password sync review — 2027-01-02](/docs/deployments/2027-01-02-infisical-1password-sync-review.md) — Direction, conflict/deletion behavior, exact-version CE evidence and recovery-vault recommendation; read-only
 - [Infisical CE project boundary canary — 2027-01-02](/docs/deployments/2027-01-02-infisical-ce-project-boundary-canary.md) — Exact-instance Viewer read/write proof, measured revocation lag and mandatory identity quiescence gate
 - [Keycloak permanent master administrator — 2027-01-02](/docs/deployments/2027-01-02-keycloak-permanent-master-admin.md) — Temporary-admin retirement gates, 1Password Login and coordinated Swarm startup change
 - [Production runner tag bridge — 2027-01-02](/docs/deployments/2027-01-02-production-runner-tag-bridge.md) — Actual runner metadata, coordinated selector merge gate and rollback before app recovery

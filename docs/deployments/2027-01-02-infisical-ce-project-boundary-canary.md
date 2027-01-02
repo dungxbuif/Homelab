@@ -1,7 +1,8 @@
 # Infisical CE project boundary and revocation canary
 
-Status: exact-instance synthetic canary passed; production CE reconciler,
-13-project/7-reader rollout and real secret migration remain pending.
+Status: exact-instance canary and the production 13-project/seven-reader
+boundary passed. Real secret import, runtime projection and local credential
+cleanup remain pending and disabled.
 
 ## Decision and preimplementation contract
 
@@ -84,12 +85,68 @@ evidence, failed disabled-state readback and failed cleanup. Full value-free
 operator receipts are at `/private/tmp/infisical-ce-canary-final-20270102.json`
 and `/private/tmp/infisical-ce-canary-disable-20270102.json`.
 
-Issue [#67](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/issues/67)
-remains open for a supported CE membership reconciler, a production canary
-matrix for all 13 projects and seven readers, and integration with migration
-acceptance. The legacy folder/environment scoped engine in Draft !220 remains
-blocked. No production secret values were imported or projected, no application
-was restarted, and no local credential was removed in this work.
+The later production rollout and independent readback are recorded below.
+Integration with migration acceptance remains pending. The legacy
+folder/environment scoped engine in Draft !220 remains blocked. No production
+secret values were imported or projected, no application was restarted, and no
+local credential was removed in this work.
+
+## Production rollout and independent acceptance
+
+The reviewed create-only adapter in
+[ops !278](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/278)
+was applied from `2027-01-02T03:54:17Z` to `03:56:30Z` with exact plan digest
+`78f54fdf756e6dd350db3cf6bf6349e7c3be9eebd96ea42b418dd22033a3858d`.
+The CLI required the live service image to match
+`infisical/infisical:v0.167.32@sha256:d557edb65d346e072f7ce5e75692a60482438dd9d11b9398c3d6be6c5c470336`.
+
+All 13 production projects were created with delete protection. Seven machine
+identities were created disabled with organization No Access. Each newly issued
+Universal Auth credential was stored directly over stdin in a concealed
+1Password `Homelab` API Credential item and read back in memory before the
+reader was enabled. The sole intended Viewer membership per project was
+audited before and after the synthetic matrix.
+
+Sixty-one synthetic targets covered every intended root/folder and a temporary
+second environment in every project. Across all seven readers, **427 read
+checks** and **183 create/update/delete denials** passed, with owner existence
+and unchanged-value witnesses. Two exact membership audits bring the receipt
+to **612 passed checks**. Synthetic keys and temporary environments were
+removed; every controller test token was revoked and its next read denied.
+
+A separate owner API readback then confirmed all 13 project IDs and delete
+protection, exactly one intended Viewer per project, seven enabled Universal
+Auth identities with org No Access, temporary environments absent and all 48
+intended root/folder locations empty. Metadata listing confirmed every recovery
+item exists in the `Homelab` vault. These readers can authenticate later, but
+they currently hold no production application values.
+
+| Operational reader | Infisical identity ID | 1Password Homelab recovery item ID |
+| --- | --- | --- |
+| `mi-gitlab-ci-sync-reader` | `3b915492-002c-4092-9096-db64850314b2` | `sr2cf4spdvu652d6ai4skc2i6u` |
+| `mi-mac-workstation-reader` | `ef0e207a-e0b9-4205-91f1-96e1ff2bd38d` | `lqiuobpvp5reppqh2p6d44goza` |
+| `mi-ops-platform-core-reader` | `6ee48f3c-edfc-4200-9ef2-4dcb295d6562` | `ru4o623xgwket3armjykmrr7n4` |
+| `mi-ops-swarm-apps-reader` | `4c3eb5f7-e8e0-4e00-b401-244e72e434ef` | `gknv7u5yacexnwlvjukpsapiwu` |
+| `mi-pi5-infra-materializer` | `ee8230de-0fae-48d2-8f4e-b4310ad1bfd0` | `cwcdeabgrm2xnfxuzujezden2q` |
+| `mi-vm110-dbops-reader` | `73b9ac17-1992-4b95-9271-45e8efac9f0b` | `2wgbsvdr2o2svbbc56wfgqit3y` |
+| `mi-vps-gateway-materializer` | `2e2c4c9d-fd8b-4d4b-934e-20a6e91f6603` | `q2nxg537k5iynjlxldagnqspfq` |
+
+Each recovery title is `automation - infisical - <reader> - prod`; its concealed
+field `credential` contains the Universal Auth bundle. Applications and agents
+must not call 1Password at runtime. Human administrator Logins remain in
+`Private`, separate from these machine recovery items.
+
+The [full value-free production receipt](evidence/2027-01-02-infisical-ce-production-boundary.json)
+contains all project IDs, recovery references and individual checks. Its SHA-256
+is `c085182e7b35b414302c32453a0990c3174b946f0652933ea9ce075e68a5f914`.
+The source was extracted into an independent CE-only main MR
+[ops !279](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/279)
+without the blocked legacy migration engine. Nineteen focused tests pass,
+including an assertion that extraction preserves the exact live plan digest.
+
+Next: integrate this CE boundary into the reviewed per-consumer import and
+projection path. A live boundary receipt alone must not unlock the legacy
+folder-scoped engine or trigger local cleanup.
 
 This private Markdown record is both human and agent readable. No public app
 documentation changes are needed because application behavior did not change.
