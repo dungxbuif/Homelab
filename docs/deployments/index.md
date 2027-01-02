@@ -4,6 +4,8 @@ Dated evidence records for the current runtime. Older records live in git histor
 
 ## Deployment evidence
 
+- [Production runner tag bridge — 2027-01-02](/docs/deployments/2027-01-02-production-runner-tag-bridge.md) — Actual runner metadata, coordinated selector merge gate and rollback before app recovery
+
 - [PgBouncer external-consumer preflight — 2027-01-02](/docs/deployments/2027-01-02-pgbouncer-external-consumer-preflight.md) — Live TLS/auth gap and acceptance gates before outside DB access
 - [PostgreSQL 16 → 18.7 sequential upgrade — 2027-01-01](/docs/deployments/2027-01-01-postgresql-18-7-upgrade.md) — Stage1 PG17.12 live PASS; GitLab 19 and PG18.7 gates remain
 - [GitLab Drive set ciphertext readback — 2027-01-01](/docs/deployments/2027-01-01-gitlab-drive-20270101T020515Z-ciphertext-readback.md) — Full encrypted-stream checksums, current producer status, and restore limits

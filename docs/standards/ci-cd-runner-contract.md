@@ -51,6 +51,20 @@ source-only dùng [Component Delivery Scope](./component-delivery-scope.md).
 - Không ghi runner token, password hay secret vào vault docs. Credential chỉ ở
   GitLab/1Password theo chuẩn secrets.
 
+## Runner tag transition — 2 January 2027
+
+The owner contract's target selector is `cd-production` on runner ID 10,
+described as `homelab-cd-production`. The initial API readback found the legacy
+`homelab-vm100-deploy` tag only; ops !157 had deliberately selected it. A
+coordinated bridge now retains that tag and adds `cd-production`, preserving
+protected refs, no untagged jobs, project locking and ops-only assignment.
+
+Source selectors move through [ops !268](https://gitlab.dungxbuif.com/homelab/homelab-ops/-/merge_requests/268).
+Keep both tags until new-source scheduling and queued-job review pass. The
+[current transition record](../deployments/2027-01-02-production-runner-tag-bridge.md)
+contains actual metadata, merge gates and rollback. Do not infer that the
+legacy tag has been removed or apps have been restored.
+
 ## Release contract (one user tag)
 
 The owner creates exactly one source release tag in the application repository:
