@@ -20,6 +20,43 @@ related_issues:
 
 # Four-App Keycloak OIDC Client Preparation & Ops Contract Alignment
 
+## Independent review correction plan
+
+Review of candidate `f2fdc76` found that the new MyPocket and Whiteboard
+public OIDC configuration probes were only defined and unit-tested; release
+verification did not call them. A release could therefore pass while the
+public login button advertised a different enabled state, mobile readiness,
+or Whiteboard connection from the declared runtime configuration. The
+correction will invoke the probes during actual deploy/verify health gates,
+compare MyPocket web/mobile readiness and Whiteboard's exact connection ID,
+and cover the call paths with regressions. Whiteboard rollback to an older
+image will retain its preexisting route probes, so an older recovery image
+without the new config endpoint is still usable. This is an ops verification
+change; no app API or public client configuration is changed.
+
+Current independent coordination evidence: all four fresh protected captures
+and baseline enrollments passed through ops !273/!276. Family apply #233
+then failed its public route gate and restored the exact stopped baseline.
+All four groups remain stopped pending route staging. The historical audit
+and receipt below describe the earlier observation time; they do not override
+the current #68 restoration record.
+
+Independent correction receipt: both probes are now invoked by deploy and
+verify health paths. MyPocket additionally compares strict web/mobile
+readiness booleans and its native public client/redirect; Whiteboard compares
+the exact configured connection ID and checks the dormant endpoint during
+isolated rehearsal. Regression tests prove a wrong advertised state blocks
+acceptance. The nine focused modules now pass **78 tests**.
+
+A fresh read-only Admin API and 1Password inspection independently verified
+all five live clients remain disabled, require PKCE `S256`, have exact
+callbacks, disallow non-code grants, and have `fullScopeAllowed=false`.
+All four confidential Keycloak secrets matched their `Homelab` recovery
+items in memory; no value was printed. The public MyPocket iOS client has
+no secret custody item, and canonical discovery returned HTTP 200. These
+checks do not establish a live application login; app restores and OIDC
+cutover remain open.
+
 ## 1. Pre-Implementation Live & Source Audit (2027-01-02)
 
 ### Live Keycloak `dungxbuif` Realm (Read-Only Admin API Verification)
